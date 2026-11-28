@@ -1,0 +1,54 @@
+[
+  {
+    "draws": 8,
+    "accuracy": 0,
+    "median_length": 10.5,
+    "p90_length": 22.0,
+    "length": 12.625,
+    "correct_count": 0,
+    "length_correct": null,
+    "cap_rate": 0,
+    "parse_failure": 0.125,
+    "mixed": 0,
+    "price": 0.0,
+    "gap": 3.7796874999999996,
+    "violation": 3.7796874999999996,
+    "score": 0.0,
+    "varying_groups": 0,
+    "prompts": [
+      "('*', ('/', ('number', 8), ('number', 18)), ('number', 16))",
+      "('/', ('number', 13), ('-', ('-', ('number', 13), ('number', 2)), ('number', 14)))"
+    ],
+    "step": 1,
+    "next_price": 0.021365483130189013,
+    "seconds": 5.920508500000324,
+    "allocated_mib": 1026.00439453125,
+    "reserved_mib": 1106.0
+  },
+  {
+    "draws": 8,
+    "accuracy": 0.375,
+    "median_length": 8.0,
+    "p90_length": 8.9,
+    "length": 7.875,
+    "correct_count": 3,
+    "length_correct": 8,
+    "cap_rate": 0,
+    "parse_failure": 0.125,
+    "mixed": 1,
+    "price": 0.021365483130189013,
+    "gap": -0.9703125000000004,
+    "violation": 0,
+    "score": 0.3773437491909135,
+    "varying_groups": 1,
+    "prompts": [
+      "('*', ('-', ('number', 9), ('number', 19)), ('number', 18))",
+      "('/', ('number', 7), ('number', 10))"
+    ],
+    "step": 2,
+    "next_price": 0.01588058646882176,
+    "seconds": 4.268146800000068,
+    "allocated_mib": 1005.09326171875,
+    "reserved_mib": 1072.0
+  }
+]

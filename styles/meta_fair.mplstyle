@@ -1,0 +1,65 @@
+# e-means Fig. 1, arXiv:2611.09501v1, measured at its printed PDF size.
+# Register the bundled OFL font with tools/meta_fair.py before using this file.
+# This is a derived profile, not an official or universal Meta style.
+font.family: Space Grotesk
+font.size: 6.95418
+font.weight: regular
+axes.titlesize: 8.11321
+axes.titleweight: regular
+axes.labelsize: 8.11321
+axes.labelpad: 2.31806
+axes.linewidth: 0.695418
+axes.edgecolor: black
+axes.labelcolor: black
+axes.facecolor: white
+axes.axisbelow: True
+axes.grid: True
+axes.spines.top: True
+axes.spines.right: True
+axes.prop_cycle: cycler('color', ['1f77b4', 'e8709b', 'd62728', '4b2e83'])
+xtick.labelsize: 6.95418
+ytick.labelsize: 6.95418
+xtick.color: black
+ytick.color: black
+xtick.direction: out
+ytick.direction: out
+xtick.major.size: 2.31806
+ytick.major.size: 2.31806
+xtick.major.width: 0.695418
+ytick.major.width: 0.695418
+# Optical correction for the full Google Fonts font / Type42 export, versus
+# the reference's Type3 subset metrics (validated in physical PDF points).
+xtick.major.pad: -0.34872
+ytick.major.pad: 1.738545
+xtick.minor.visible: False
+ytick.minor.visible: False
+grid.color: ededed
+grid.alpha: 1
+grid.linewidth: 0.579515
+grid.linestyle: -
+lines.linewidth: 1.15903
+lines.markersize: 3.013478
+lines.markeredgewidth: 1.15903
+lines.solid_capstyle: projecting
+lines.dash_capstyle: round
+legend.fontsize: 6.37466
+legend.frameon: False
+legend.borderpad: 0.4
+legend.labelspacing: 0.4
+legend.handlelength: 1.6
+legend.handletextpad: 0.6
+legend.columnspacing: 1.2
+figure.figsize: 6.5, 2.6666667
+figure.facecolor: white
+figure.dpi: 144
+figure.autolayout: False
+figure.constrained_layout.use: False
+savefig.dpi: 300
+savefig.facecolor: white
+savefig.transparent: False
+pdf.fonttype: 42
+ps.fonttype: 42
+# Outline text so standalone SVGs retain the exact typography on another PC.
+svg.fonttype: path
+svg.hashsalt: meta-fair-e-means-v1
+mathtext.fontset: dejavusans

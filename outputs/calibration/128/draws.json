@@ -1,0 +1,5122 @@
+[
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 4)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: -13.5",
+    "gold": "-17",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 4)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: -23.0",
+    "gold": "-17",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 4)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 17.0",
+    "gold": "-17",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 4)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: -11",
+    "gold": "-17",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 6), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 20",
+    "gold": "20",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 6), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 20.0",
+    "gold": "20",
+    "correct": 1,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 6), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 20",
+    "gold": "20",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 6), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 20",
+    "gold": "20",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 13), ('+', ('number', 16), ('number', 20))), ('number', 11))",
+    "difficulty": 3,
+    "text": "Final answer: -9",
+    "gold": "-34",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 13), ('+', ('number', 16), ('number', 20))), ('number', 11))",
+    "difficulty": 3,
+    "text": "Final answer: 3",
+    "gold": "-34",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 13), ('+', ('number', 16), ('number', 20))), ('number', 11))",
+    "difficulty": 3,
+    "text": "4",
+    "gold": "-34",
+    "correct": 0,
+    "parsed": true,
+    "length": 2,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 13), ('+', ('number', 16), ('number', 20))), ('number', 11))",
+    "difficulty": 3,
+    "text": "Final answer: 20",
+    "gold": "-34",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 2)), ('number', 20))",
+    "difficulty": 2,
+    "text": "Final answer: 16",
+    "gold": "40",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 2)), ('number', 20))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "40",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 2)), ('number', 20))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "40",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 2)), ('number', 20))",
+    "difficulty": 2,
+    "text": "Final answer: 20",
+    "gold": "40",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 5), ('number', 19)), ('/', ('number', 12), ('number', 12)))",
+    "difficulty": 3,
+    "text": "Final answer: 1.25",
+    "gold": "95",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 5), ('number', 19)), ('/', ('number', 12), ('number', 12)))",
+    "difficulty": 3,
+    "text": "Final answer: 5.833333",
+    "gold": "95",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 5), ('number', 19)), ('/', ('number', 12), ('number', 12)))",
+    "difficulty": 3,
+    "text": "Final answer: 7",
+    "gold": "95",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 5), ('number', 19)), ('/', ('number', 12), ('number', 12)))",
+    "difficulty": 3,
+    "text": "Final answer: 9",
+    "gold": "95",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('number', 18), ('*', ('number', 9), ('number', 10))), ('number', 14))",
+    "difficulty": 3,
+    "text": "Final answer: 21.0",
+    "gold": "71/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('number', 18), ('*', ('number', 9), ('number', 10))), ('number', 14))",
+    "difficulty": 3,
+    "text": "Final answer: 18.4",
+    "gold": "71/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('number', 18), ('*', ('number', 9), ('number', 10))), ('number', 14))",
+    "difficulty": 3,
+    "text": "Final answer: 12.400000",
+    "gold": "71/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 14,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('number', 18), ('*', ('number', 9), ('number', 10))), ('number', 14))",
+    "difficulty": 3,
+    "text": "Final answer: 22.0",
+    "gold": "71/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 1)), ('number', 19))",
+    "difficulty": 2,
+    "text": "The calculation ((4 - 1) * 19) is 41.",
+    "gold": "57",
+    "correct": 0,
+    "parsed": false,
+    "length": 19,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 1)), ('number', 19))",
+    "difficulty": 2,
+    "text": "Final answer: 58",
+    "gold": "57",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 1)), ('number', 19))",
+    "difficulty": 2,
+    "text": "The expression ((4 - 1) * 19) evaluates to 70.\n\nFinal answer: 70",
+    "gold": "57",
+    "correct": 0,
+    "parsed": true,
+    "length": 26,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 1)), ('number', 19))",
+    "difficulty": 2,
+    "text": "Final answer: 78",
+    "gold": "57",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('-', ('number', 3), ('number', 9)), ('number', 2)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 21",
+    "gold": "10",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('-', ('number', 3), ('number', 9)), ('number', 2)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 20.0",
+    "gold": "10",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('-', ('number', 3), ('number', 9)), ('number', 2)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 26",
+    "gold": "10",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('-', ('number', 3), ('number', 9)), ('number', 2)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 29",
+    "gold": "10",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 9), ('/', ('number', 15), ('number', 17)))",
+    "difficulty": 2,
+    "text": "Final answer: 15.0",
+    "gold": "51/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 9), ('/', ('number', 15), ('number', 17)))",
+    "difficulty": 2,
+    "text": "Final answer: 15.0",
+    "gold": "51/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 9), ('/', ('number', 15), ('number', 17)))",
+    "difficulty": 2,
+    "text": "Final answer: 3",
+    "gold": "51/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 9), ('/', ('number', 15), ('number', 17)))",
+    "difficulty": 2,
+    "text": "Final answer: 14.285714285714286",
+    "gold": "51/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 6), ('number', 13)), ('number', 5), ('number', 9))",
+    "difficulty": 3,
+    "text": "Final answer: 805.",
+    "gold": "855",
+    "correct": 0,
+    "parsed": false,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 6), ('number', 13)), ('number', 5), ('number', 9))",
+    "difficulty": 3,
+    "text": "Final answer: 8550",
+    "gold": "855",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 6), ('number', 13)), ('number', 5), ('number', 9))",
+    "difficulty": 3,
+    "text": "Final answer: 750",
+    "gold": "855",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 6), ('number', 13)), ('number', 5), ('number', 9))",
+    "difficulty": 3,
+    "text": "Final answer: 4500",
+    "gold": "855",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 7), ('number', 11))",
+    "difficulty": 1,
+    "text": "Final answer: 82",
+    "gold": "77",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 7), ('number', 11))",
+    "difficulty": 1,
+    "text": "Final answer: 77",
+    "gold": "77",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 7), ('number', 11))",
+    "difficulty": 1,
+    "text": "Final answer: 88",
+    "gold": "77",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 7), ('number', 11))",
+    "difficulty": 1,
+    "text": "Final answer: 84",
+    "gold": "77",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('-', ('number', 18), ('number', 12)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 0.4",
+    "gold": "1/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('-', ('number', 18), ('number', 12)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 0.25",
+    "gold": "1/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('-', ('number', 18), ('number', 12)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 0.5",
+    "gold": "1/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('-', ('number', 18), ('number', 12)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 0.5",
+    "gold": "1/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 1), ('number', 17)), ('number', 11), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 630",
+    "gold": "165/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 1), ('number', 17)), ('number', 11), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 303.588065005\u7f51\u8baf",
+    "gold": "165/17",
+    "correct": 0,
+    "parsed": false,
+    "length": 19,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 1), ('number', 17)), ('number', 11), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 225.000000000000",
+    "gold": "165/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 21,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 1), ('number', 17)), ('number', 11), ('number', 15))",
+    "difficulty": 3,
+    "text": "The given expression (((1 / 17) * 11) * 15) is already simplified and cannot be further reduced without additional information. The exact result of this expression is:\n\nFinal answer: 165",
+    "gold": "165/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 48,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 19), ('number', 7)), ('number', 10))",
+    "difficulty": 2,
+    "text": "Final answer: 95",
+    "gold": "120",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 19), ('number', 7)), ('number', 10))",
+    "difficulty": 2,
+    "text": "Final answer: 13",
+    "gold": "120",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 19), ('number', 7)), ('number', 10))",
+    "difficulty": 2,
+    "text": "The correct computation is as follows:\nFinal answer: 13",
+    "gold": "120",
+    "correct": 0,
+    "parsed": true,
+    "length": 14,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 19), ('number', 7)), ('number', 10))",
+    "difficulty": 2,
+    "text": "Final answer: 13.",
+    "gold": "120",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 15), ('number', 17))",
+    "difficulty": 1,
+    "text": "170",
+    "gold": "255",
+    "correct": 0,
+    "parsed": true,
+    "length": 4,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 15), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 255",
+    "gold": "255",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 15), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 255",
+    "gold": "255",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 15), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 255",
+    "gold": "255",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 10)), ('number', 8))",
+    "difficulty": 2,
+    "text": "Final answer: 88",
+    "gold": "112",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 10)), ('number', 8))",
+    "difficulty": 2,
+    "text": "Final answer: 92",
+    "gold": "112",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 10)), ('number', 8))",
+    "difficulty": 2,
+    "text": "Final answer: 100",
+    "gold": "112",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 10)), ('number', 8))",
+    "difficulty": 2,
+    "text": "Final answer: 92",
+    "gold": "112",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 15), ('number', 18)), ('number', 19))",
+    "difficulty": 2,
+    "text": "Final answer: 14.2222\n15 / 18 * 19 = 14.2222",
+    "gold": "95/6",
+    "correct": 0,
+    "parsed": false,
+    "length": 32,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 15), ('number', 18)), ('number', 19))",
+    "difficulty": 2,
+    "text": "Final answer: 11.25\n\nExplanation: \n15 divided by 18 equals approximately 0.8333..., 0.8333... multiplied by 19 is approximately 1.5557, so the final result is 11.25.",
+    "gold": "95/6",
+    "correct": 0,
+    "parsed": false,
+    "length": 66,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 15), ('number', 18)), ('number', 19))",
+    "difficulty": 2,
+    "text": "Final answer: 1.4285714285714286",
+    "gold": "95/6",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 15), ('number', 18)), ('number', 19))",
+    "difficulty": 2,
+    "text": "Final answer: 2.5",
+    "gold": "95/6",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 4), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 17",
+    "gold": "17",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 4), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 17",
+    "gold": "17",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 4), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 17",
+    "gold": "17",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 4), ('number', 13))",
+    "difficulty": 1,
+    "text": "The result of adding 4 and 13 is 17.0.",
+    "gold": "17",
+    "correct": 0,
+    "parsed": false,
+    "length": 18,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 16), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 1",
+    "gold": "1",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 16), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 1/2",
+    "gold": "1",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 16), ('number', 15))",
+    "difficulty": 1,
+    "text": "Let's perform the calculation step by step, keep the exact result as an integer, and end with 'Final answer: <number>' or just the number itself.\n\n### Step 1: Simplify the expression\nThe expression given is (16 - 15). Let's subtract 15 from 16 to get the result. We do not need to perform any calculation since we're just performing arithmetic operations.\n\n### Step 2: mental deduction = 1\nThus, final answer: 1.",
+    "gold": "1",
+    "correct": 0,
+    "parsed": false,
+    "length": 106,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 16), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 1",
+    "gold": "1",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 10))",
+    "difficulty": 1,
+    "text": "Final answer: 30",
+    "gold": "30",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 10))",
+    "difficulty": 1,
+    "text": "Final answer: 30",
+    "gold": "30",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 10))",
+    "difficulty": 1,
+    "text": "Final answer: 30",
+    "gold": "30",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 10))",
+    "difficulty": 1,
+    "text": "Final answer: 30",
+    "gold": "30",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('number', 2), ('number', 4)), ('-', ('number', 11), ('number', 1)))",
+    "difficulty": 3,
+    "text": "Final answer: 5",
+    "gold": "-2",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('number', 2), ('number', 4)), ('-', ('number', 11), ('number', 1)))",
+    "difficulty": 3,
+    "text": "1",
+    "gold": "-2",
+    "correct": 0,
+    "parsed": true,
+    "length": 2,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('number', 2), ('number', 4)), ('-', ('number', 11), ('number', 1)))",
+    "difficulty": 3,
+    "text": "Final answer: 3",
+    "gold": "-2",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('number', 2), ('number', 4)), ('-', ('number', 11), ('number', 1)))",
+    "difficulty": 3,
+    "text": "Final answer: 7",
+    "gold": "-2",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 2), ('number', 3)), ('number', 3))",
+    "difficulty": 2,
+    "text": "Final answer: 3.0",
+    "gold": "5/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 2), ('number', 3)), ('number', 3))",
+    "difficulty": 2,
+    "text": "Final answer: 3/3.42857142857...",
+    "gold": "5/3",
+    "correct": 0,
+    "parsed": false,
+    "length": 21,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 2), ('number', 3)), ('number', 3))",
+    "difficulty": 2,
+    "text": "Final answer: 3.333333333333333",
+    "gold": "5/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 22,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 2), ('number', 3)), ('number', 3))",
+    "difficulty": 2,
+    "text": "Final answer: 3.0",
+    "gold": "5/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 9), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 117",
+    "gold": "117",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 9), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 117",
+    "gold": "117",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 9), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 126",
+    "gold": "117",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 9), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 117",
+    "gold": "117",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 5))",
+    "difficulty": 1,
+    "text": "10.0",
+    "gold": "10",
+    "correct": 1,
+    "parsed": true,
+    "length": 5,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 5))",
+    "difficulty": 1,
+    "text": "Final answer: 10",
+    "gold": "10",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 5))",
+    "difficulty": 1,
+    "text": "The result of (5 + 5) is 10. Therefore, the final answer is: Final answer: 10.",
+    "gold": "10",
+    "correct": 0,
+    "parsed": false,
+    "length": 29,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 5))",
+    "difficulty": 1,
+    "text": "Final answer: 10",
+    "gold": "10",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 15), ('number', 19)), ('-', ('number', 4), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: -156",
+    "gold": "271",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 15), ('number', 19)), ('-', ('number', 4), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 0.",
+    "gold": "271",
+    "correct": 0,
+    "parsed": false,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 15), ('number', 19)), ('-', ('number', 4), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: -17",
+    "gold": "271",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 15), ('number', 19)), ('-', ('number', 4), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 20",
+    "gold": "271",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 256",
+    "gold": "256",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 256",
+    "gold": "256",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 256",
+    "gold": "256",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 256.",
+    "gold": "256",
+    "correct": 0,
+    "parsed": false,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 23",
+    "gold": "23",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 23",
+    "gold": "23",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 23",
+    "gold": "23",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 23",
+    "gold": "23",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('-', ('number', 14), ('number', 6)), ('number', 19)), ('number', 17))",
+    "difficulty": 3,
+    "text": "Final answer: 28.0",
+    "gold": "152/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('-', ('number', 14), ('number', 6)), ('number', 19)), ('number', 17))",
+    "difficulty": 3,
+    "text": "Final answer: 7.0941176470588235",
+    "gold": "152/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('-', ('number', 14), ('number', 6)), ('number', 19)), ('number', 17))",
+    "difficulty": 3,
+    "text": "Final answer: 14.285714285714286",
+    "gold": "152/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('-', ('number', 14), ('number', 6)), ('number', 19)), ('number', 17))",
+    "difficulty": 3,
+    "text": "Final answer: 9",
+    "gold": "152/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 272",
+    "gold": "272",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 17))",
+    "difficulty": 1,
+    "text": "17 * 16 = 272",
+    "gold": "272",
+    "correct": 0,
+    "parsed": false,
+    "length": 12,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 17))",
+    "difficulty": 1,
+    "text": "To solve the expression (17 * 16), we simply need to multiply the two numbers:\n\n17 * 16 = 272\n\nTherefore, the final answer is:\n\nFinal answer: 272",
+    "gold": "272",
+    "correct": 1,
+    "parsed": true,
+    "length": 48,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 272",
+    "gold": "272",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 20))",
+    "difficulty": 1,
+    "text": "Final answer: 27",
+    "gold": "27",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 20))",
+    "difficulty": 1,
+    "text": "Final answer: 27",
+    "gold": "27",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 20))",
+    "difficulty": 1,
+    "text": "Final answer: 27",
+    "gold": "27",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 20))",
+    "difficulty": 1,
+    "text": "Final answer: 27",
+    "gold": "27",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 1), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 13",
+    "gold": "13",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 1), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 13.0",
+    "gold": "13",
+    "correct": 1,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 1), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 13",
+    "gold": "13",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 1), ('number', 13))",
+    "difficulty": 1,
+    "text": "Final answer: 14",
+    "gold": "13",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 12))",
+    "difficulty": 1,
+    "text": "Final answer: 17",
+    "gold": "17",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 12))",
+    "difficulty": 1,
+    "text": "Final answer: 17",
+    "gold": "17",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 12))",
+    "difficulty": 1,
+    "text": "Final answer: 17",
+    "gold": "17",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 12))",
+    "difficulty": 1,
+    "text": "Final answer: 17.",
+    "gold": "17",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('-', ('number', 17), ('number', 5)))",
+    "difficulty": 2,
+    "text": "Final answer: 17",
+    "gold": "5",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('-', ('number', 17), ('number', 5)))",
+    "difficulty": 2,
+    "text": "Final answer: 4",
+    "gold": "5",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('-', ('number', 17), ('number', 5)))",
+    "difficulty": 2,
+    "text": "Final answer: 8",
+    "gold": "5",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('-', ('number', 17), ('number', 5)))",
+    "difficulty": 2,
+    "text": "Final answer: 8",
+    "gold": "5",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 15), ('number', 12)), ('number', 10)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 0.125",
+    "gold": "1/60",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 15), ('number', 12)), ('number', 10)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 0.333334",
+    "gold": "1/60",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 15), ('number', 12)), ('number', 10)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 0.333333",
+    "gold": "1/60",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 15), ('number', 12)), ('number', 10)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 0.5",
+    "gold": "1/60",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 17), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 35",
+    "gold": "35",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 17), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 35",
+    "gold": "35",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 17), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 35",
+    "gold": "35",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 17), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 35",
+    "gold": "35",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 2), ('number', 7)), ('number', 3), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 33",
+    "gold": "16",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 2), ('number', 7)), ('number', 3), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 28",
+    "gold": "16",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 2), ('number', 7)), ('number', 3), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 26.0",
+    "gold": "16",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 2), ('number', 7)), ('number', 3), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 32.0",
+    "gold": "16",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 5), ('number', 11)), ('number', 15))",
+    "difficulty": 2,
+    "text": "Given the expression \\(15 + (5 - 11)\\), follow the order of operations, which dictates that we first perform the subtraction inside the parentheses. Here's the step-by-step process:\n\n1. Compute the expression inside the parentheses first:\n   \\[\n   5 - 11 = -6\n   \\]\n\n2. Now apply the result to the next operation:\n   \\[\n   15 + (-6) = 15 - 6 = 9\n   \\]\n\nSo, the final answer is:\n\\[\n\\boxed{9}\n\\]",
+    "gold": "9",
+    "correct": 0,
+    "parsed": false,
+    "length": 121,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 5), ('number', 11)), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 10",
+    "gold": "9",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 5), ('number', 11)), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 4",
+    "gold": "9",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 5), ('number', 11)), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 8",
+    "gold": "9",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('-', ('number', 11), ('number', 12)), ('*', ('number', 6), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: -0.5333333333333333",
+    "gold": "-1/108",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('/', ('-', ('number', 11), ('number', 12)), ('*', ('number', 6), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: -0.16666666666666666",
+    "gold": "-1/108",
+    "correct": 0,
+    "parsed": true,
+    "length": 24,
+    "capped": false
+  },
+  {
+    "id": "('/', ('-', ('number', 11), ('number', 12)), ('*', ('number', 6), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 0.444444",
+    "gold": "-1/108",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('-', ('number', 11), ('number', 12)), ('*', ('number', 6), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: -1/6",
+    "gold": "-1/108",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 11), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: -3",
+    "gold": "-3",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 11), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: -3",
+    "gold": "-3",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 11), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: -3",
+    "gold": "-3",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 11), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: -3",
+    "gold": "-3",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 7), ('number', 14)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: -19",
+    "gold": "-24",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 7), ('number', 14)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: -15",
+    "gold": "-24",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 7), ('number', 14)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: -5",
+    "gold": "-24",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 7), ('number', 14)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: -12.5",
+    "gold": "-24",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('-', ('number', 19), ('number', 8)), ('number', 2)), ('number', 20))",
+    "difficulty": 3,
+    "text": "Final answer: 4.5",
+    "gold": "13/20",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('-', ('number', 19), ('number', 8)), ('number', 2)), ('number', 20))",
+    "difficulty": 3,
+    "text": "Final answer: 8.5",
+    "gold": "13/20",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('-', ('number', 19), ('number', 8)), ('number', 2)), ('number', 20))",
+    "difficulty": 3,
+    "text": "Final answer: 4.5",
+    "gold": "13/20",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('-', ('number', 19), ('number', 8)), ('number', 2)), ('number', 20))",
+    "difficulty": 3,
+    "text": "Final answer: 2.5",
+    "gold": "13/20",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 10), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 33",
+    "gold": "33",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 10), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 43.",
+    "gold": "33",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 10), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 39",
+    "gold": "33",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 10), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 33",
+    "gold": "33",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 14), ('*', ('number', 13), ('number', 17)))",
+    "difficulty": 2,
+    "text": "Final answer: 0.23080627450980392",
+    "gold": "14/221",
+    "correct": 0,
+    "parsed": true,
+    "length": 24,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 14), ('*', ('number', 13), ('number', 17)))",
+    "difficulty": 2,
+    "text": "Final answer: 0.18523809523809523",
+    "gold": "14/221",
+    "correct": 0,
+    "parsed": true,
+    "length": 24,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 14), ('*', ('number', 13), ('number', 17)))",
+    "difficulty": 2,
+    "text": "Final answer: 0.2857143",
+    "gold": "14/221",
+    "correct": 0,
+    "parsed": true,
+    "length": 14,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 14), ('*', ('number', 13), ('number', 17)))",
+    "difficulty": 2,
+    "text": "1.4285714285714286",
+    "gold": "14/221",
+    "correct": 0,
+    "parsed": true,
+    "length": 19,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('number', 7), ('number', 8)), ('number', 9))",
+    "difficulty": 2,
+    "text": "Final answer: 4",
+    "gold": "6",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('number', 7), ('number', 8)), ('number', 9))",
+    "difficulty": 2,
+    "text": "Final answer: 1",
+    "gold": "6",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('number', 7), ('number', 8)), ('number', 9))",
+    "difficulty": 2,
+    "text": "Final answer: 0",
+    "gold": "6",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('number', 7), ('number', 8)), ('number', 9))",
+    "difficulty": 2,
+    "text": "Final answer: 0",
+    "gold": "6",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 16)), ('number', 1), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 9",
+    "gold": "9",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 16)), ('number', 1), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 18.0",
+    "gold": "9",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 16)), ('number', 1), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 9.0",
+    "gold": "9",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 16)), ('number', 1), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 16.0",
+    "gold": "9",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 20))",
+    "difficulty": 1,
+    "text": "1.1 Final answer: 1.1",
+    "gold": "11/20",
+    "correct": 0,
+    "parsed": true,
+    "length": 11,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 20))",
+    "difficulty": 1,
+    "text": "1.1",
+    "gold": "11/20",
+    "correct": 0,
+    "parsed": true,
+    "length": 4,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 20))",
+    "difficulty": 1,
+    "text": "1.1",
+    "gold": "11/20",
+    "correct": 0,
+    "parsed": true,
+    "length": 4,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 20))",
+    "difficulty": 1,
+    "text": "Final answer: 0.55",
+    "gold": "11/20",
+    "correct": 1,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 18), ('*', ('+', ('number', 5), ('number', 11)), ('number', 9)))",
+    "difficulty": 3,
+    "text": "Final answer: 2.857142857142857",
+    "gold": "1/8",
+    "correct": 0,
+    "parsed": true,
+    "length": 22,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 18), ('*', ('+', ('number', 5), ('number', 11)), ('number', 9)))",
+    "difficulty": 3,
+    "text": "Final answer: 13",
+    "gold": "1/8",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 18), ('*', ('+', ('number', 5), ('number', 11)), ('number', 9)))",
+    "difficulty": 3,
+    "text": "Final answer: 16.5",
+    "gold": "1/8",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 18), ('*', ('+', ('number', 5), ('number', 11)), ('number', 9)))",
+    "difficulty": 3,
+    "text": "Final answer: 2.5",
+    "gold": "1/8",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 16)), ('number', 14))",
+    "difficulty": 2,
+    "text": "Final answer: 62",
+    "gold": "-168",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 16)), ('number', 14))",
+    "difficulty": 2,
+    "text": "Final answer: 416",
+    "gold": "-168",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 16)), ('number', 14))",
+    "difficulty": 2,
+    "text": "Final answer: 124.0",
+    "gold": "-168",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 16)), ('number', 14))",
+    "difficulty": 2,
+    "text": "Final answer: 48",
+    "gold": "-168",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 10), ('number', 20)), ('number', 13))",
+    "difficulty": 2,
+    "text": "Final answer: 365",
+    "gold": "390",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 10), ('number', 20)), ('number', 13))",
+    "difficulty": 2,
+    "text": "Final answer: 370",
+    "gold": "390",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 10), ('number', 20)), ('number', 13))",
+    "difficulty": 2,
+    "text": "Final answer: 360",
+    "gold": "390",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 10), ('number', 20)), ('number', 13))",
+    "difficulty": 2,
+    "text": "Final answer: 360",
+    "gold": "390",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 6), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 48",
+    "gold": "48",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 6), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 48",
+    "gold": "48",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 6), ('number', 8))",
+    "difficulty": 1,
+    "text": "42",
+    "gold": "48",
+    "correct": 0,
+    "parsed": true,
+    "length": 3,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 6), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 48",
+    "gold": "48",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12))",
+    "difficulty": 1,
+    "text": "Final answer: 48",
+    "gold": "48",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12))",
+    "difficulty": 1,
+    "text": "Final answer: 48",
+    "gold": "48",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12))",
+    "difficulty": 1,
+    "text": "Final answer: 96",
+    "gold": "48",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12))",
+    "difficulty": 1,
+    "text": "The multiplication of the base values 4 and 12 is 48. Final answer: 48",
+    "gold": "48",
+    "correct": 1,
+    "parsed": true,
+    "length": 24,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 52",
+    "gold": "48",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 16))",
+    "difficulty": 1,
+    "text": "16 * 3 = 48",
+    "gold": "48",
+    "correct": 0,
+    "parsed": false,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 48",
+    "gold": "48",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 48",
+    "gold": "48",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 13), ('number', 19))",
+    "difficulty": 1,
+    "text": "The result of the expression (13 / 19) is a fractional number. Therefore, the final answer is: Final answer: 0.6315789523809523",
+    "gold": "13/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 48,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 13), ('number', 19))",
+    "difficulty": 1,
+    "text": "The result of 13/19 is a fraction. However, in most contexts, when asked for a precise result, we typically round the fraction to its decimal form. \n\n13 / 19 as a decimal is approximately 0.6894. \n\nFinal answer: 0.6894",
+    "gold": "13/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 68,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 13), ('number', 19))",
+    "difficulty": 1,
+    "text": "The result of (13 / 19) is:\n\n1.05263157894737\n\nThe answer is 1.05263157894737",
+    "gold": "13/19",
+    "correct": 0,
+    "parsed": false,
+    "length": 51,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 13), ('number', 19))",
+    "difficulty": 1,
+    "text": "Final answer: 0.63.",
+    "gold": "13/19",
+    "correct": 0,
+    "parsed": false,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 118",
+    "gold": "816",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 925",
+    "gold": "816",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12), ('number', 17))",
+    "difficulty": 2,
+    "text": "160",
+    "gold": "816",
+    "correct": 0,
+    "parsed": true,
+    "length": 4,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 96",
+    "gold": "816",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 13), ('number', 10)), ('/', ('number', 14), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 4.555...",
+    "gold": "7/3",
+    "correct": 0,
+    "parsed": false,
+    "length": 11,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 13), ('number', 10)), ('/', ('number', 14), ('number', 18)))",
+    "difficulty": 3,
+    "text": "1 Final answer: 1",
+    "gold": "7/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 13), ('number', 10)), ('/', ('number', 14), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 0.833333",
+    "gold": "7/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 13), ('number', 10)), ('/', ('number', 14), ('number', 18)))",
+    "difficulty": 3,
+    "text": "The result of the expression ((14 / 18) * (13 - 10)) is 9.500000.",
+    "gold": "7/3",
+    "correct": 0,
+    "parsed": false,
+    "length": 34,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 11), ('number', 15))",
+    "difficulty": 2,
+    "text": "The final answer: 660",
+    "gold": "660",
+    "correct": 1,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 11), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 660",
+    "gold": "660",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 11), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 660",
+    "gold": "660",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 11), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 660",
+    "gold": "660",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('-', ('+', ('number', 16), ('number', 17)), ('number', 16)))",
+    "difficulty": 3,
+    "text": "Final answer: 4.5",
+    "gold": "19/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('-', ('+', ('number', 16), ('number', 17)), ('number', 16)))",
+    "difficulty": 3,
+    "text": "Final answer: 1",
+    "gold": "19/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('-', ('+', ('number', 16), ('number', 17)), ('number', 16)))",
+    "difficulty": 3,
+    "text": "0.8375",
+    "gold": "19/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('-', ('+', ('number', 16), ('number', 17)), ('number', 16)))",
+    "difficulty": 3,
+    "text": "Final answer: 1",
+    "gold": "19/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('-', ('number', 5), ('number', 13)), ('number', 1)), ('number', 14))",
+    "difficulty": 3,
+    "text": "Final answer: 83",
+    "gold": "-112",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('-', ('number', 5), ('number', 13)), ('number', 1)), ('number', 14))",
+    "difficulty": 3,
+    "text": "Final answer: 42.0",
+    "gold": "-112",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('-', ('number', 5), ('number', 13)), ('number', 1)), ('number', 14))",
+    "difficulty": 3,
+    "text": "Final answer: ReferenceError: Math.floor is not defined\n\nExplanation: The operations inside the parentheses are not supported by JavaScript's Math.floor function. Since no Math.floor function is present in the code (you don't have an eval or similar function like Math.floor), it's impossible to evaluate each part of the expression using only Basic Script operations.",
+    "gold": "-112",
+    "correct": 0,
+    "parsed": false,
+    "length": 70,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('-', ('number', 5), ('number', 13)), ('number', 1)), ('number', 14))",
+    "difficulty": 3,
+    "text": "Final answer: 78",
+    "gold": "-112",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 7))",
+    "difficulty": 1,
+    "text": "Final answer: 14",
+    "gold": "14",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 7))",
+    "difficulty": 1,
+    "text": "7 + 7 = 14 Final answer: 14\nThought: The answer is the sum of two 7s, which is 14.",
+    "gold": "14",
+    "correct": 0,
+    "parsed": false,
+    "length": 35,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 7))",
+    "difficulty": 1,
+    "text": "Final answer: 14",
+    "gold": "14",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 7))",
+    "difficulty": 1,
+    "text": "The computation (7 + 7) is an integer.\n\nFinal answer: 14",
+    "gold": "14",
+    "correct": 1,
+    "parsed": true,
+    "length": 19,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 36",
+    "gold": "36",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "text": "18 * 2 = 36.0",
+    "gold": "36",
+    "correct": 0,
+    "parsed": false,
+    "length": 12,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 36.",
+    "gold": "36",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 36",
+    "gold": "36",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 1.375",
+    "gold": "11/8",
+    "correct": 1,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 8))",
+    "difficulty": 1,
+    "text": "The answer is: 1 Julian Day - 5008392600.000000. Final answer: 0.000000118234375",
+    "gold": "11/8",
+    "correct": 0,
+    "parsed": true,
+    "length": 50,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 1.125",
+    "gold": "11/8",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 1.375",
+    "gold": "11/8",
+    "correct": 1,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 12), ('number', 18)), ('number', 12))",
+    "difficulty": 2,
+    "text": "Final answer: 24",
+    "gold": "6",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 12), ('number', 18)), ('number', 12))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 12), ('number', 18)), ('number', 12))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 12), ('number', 18)), ('number', 12))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 14), ('number', 19)), ('number', 12)), ('number', 13))",
+    "difficulty": 3,
+    "text": "Final answer: 0.25",
+    "gold": "-5/156",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 14), ('number', 19)), ('number', 12)), ('number', 13))",
+    "difficulty": 3,
+    "text": "Final answer: 0.38461538461538463",
+    "gold": "-5/156",
+    "correct": 0,
+    "parsed": true,
+    "length": 24,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 14), ('number', 19)), ('number', 12)), ('number', 13))",
+    "difficulty": 3,
+    "text": "Final answer: 0.6785714285714286",
+    "gold": "-5/156",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 14), ('number', 19)), ('number', 12)), ('number', 13))",
+    "difficulty": 3,
+    "text": "Final answer: 0.25",
+    "gold": "-5/156",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 15",
+    "gold": "15",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 15",
+    "gold": "15",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 15.0",
+    "gold": "15",
+    "correct": 1,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 14))",
+    "difficulty": 1,
+    "text": "15",
+    "gold": "15",
+    "correct": 1,
+    "parsed": true,
+    "length": 3,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 2.",
+    "gold": "2",
+    "correct": 0,
+    "parsed": false,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 2",
+    "gold": "2",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 2",
+    "gold": "2",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 15))",
+    "difficulty": 1,
+    "text": "The expression (17 - 15) equals 2.",
+    "gold": "2",
+    "correct": 0,
+    "parsed": false,
+    "length": 15,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('*', ('number', 6), ('number', 9)), ('number', 10)), ('number', 1))",
+    "difficulty": 3,
+    "text": "Final answer: 60.0",
+    "gold": "64",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('*', ('number', 6), ('number', 9)), ('number', 10)), ('number', 1))",
+    "difficulty": 3,
+    "text": "Final answer: 53.5",
+    "gold": "64",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('*', ('number', 6), ('number', 9)), ('number', 10)), ('number', 1))",
+    "difficulty": 3,
+    "text": "Final answer: 50",
+    "gold": "64",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('*', ('number', 6), ('number', 9)), ('number', 10)), ('number', 1))",
+    "difficulty": 3,
+    "text": "Final answer: 50.5",
+    "gold": "64",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('number', 5), ('number', 18)), ('-', ('number', 13), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 8",
+    "gold": "95",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('number', 5), ('number', 18)), ('-', ('number', 13), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 85",
+    "gold": "95",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('number', 5), ('number', 18)), ('-', ('number', 13), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 42",
+    "gold": "95",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('number', 5), ('number', 18)), ('-', ('number', 13), ('number', 18)))",
+    "difficulty": 3,
+    "text": "Final answer: 29",
+    "gold": "95",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 3), ('number', 18)), ('number', 15), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: **15**\n\nThis is an example of performing arithmetic operations involving negative numbers within parentheses and higher order operations.",
+    "gold": "18",
+    "correct": 0,
+    "parsed": false,
+    "length": 26,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 3), ('number', 18)), ('number', 15), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 17.0",
+    "gold": "18",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 3), ('number', 18)), ('number', 15), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 15",
+    "gold": "18",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 3), ('number', 18)), ('number', 15), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 12.",
+    "gold": "18",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 12), ('-', ('number', 4), ('number', 6)))",
+    "difficulty": 2,
+    "text": "The expression \\((12 / (4 - 6))\\) simplifies to \\((12 / -2) = -6\\). The exact number is \\(-6\\), and the working is simply multiplying 12 by the reciprocal of 4 - 6, which simplifies to 2.",
+    "gold": "-6",
+    "correct": 0,
+    "parsed": false,
+    "length": 66,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 12), ('-', ('number', 4), ('number', 6)))",
+    "difficulty": 2,
+    "text": "Final answer: 1.2",
+    "gold": "-6",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 12), ('-', ('number', 4), ('number', 6)))",
+    "difficulty": 2,
+    "text": "Final answer: 0.5",
+    "gold": "-6",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 12), ('-', ('number', 4), ('number', 6)))",
+    "difficulty": 2,
+    "text": "Final answer: 1.2",
+    "gold": "-6",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 10), ('number', 16)), ('number', 11)), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 2.772727272727273",
+    "gold": "-3/44",
+    "correct": 0,
+    "parsed": true,
+    "length": 22,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 10), ('number', 16)), ('number', 11)), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 0.627273",
+    "gold": "-3/44",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 10), ('number', 16)), ('number', 11)), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 1.0625",
+    "gold": "-3/44",
+    "correct": 0,
+    "parsed": true,
+    "length": 11,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 10), ('number', 16)), ('number', 11)), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 0.554545",
+    "gold": "-3/44",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 17), ('number', 17)), ('number', 7), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 38",
+    "gold": "304",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 17), ('number', 17)), ('number', 7), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 325.",
+    "gold": "304",
+    "correct": 0,
+    "parsed": false,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 17), ('number', 17)), ('number', 7), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 299.",
+    "gold": "304",
+    "correct": 0,
+    "parsed": false,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 17), ('number', 17)), ('number', 7), ('number', 8))",
+    "difficulty": 3,
+    "text": "Final answer: 346",
+    "gold": "304",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: -0",
+    "gold": "0",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 0",
+    "gold": "0",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 14))",
+    "difficulty": 1,
+    "text": "14 - 14 = 0\n\nFinal answer: 0",
+    "gold": "0",
+    "correct": 1,
+    "parsed": true,
+    "length": 16,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 14))",
+    "difficulty": 1,
+    "text": "Final answer: 0",
+    "gold": "0",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 9)), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 22.0",
+    "gold": "30",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 9)), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 25",
+    "gold": "30",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 9)), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 24",
+    "gold": "30",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 9)), ('number', 15))",
+    "difficulty": 2,
+    "text": "Final answer: 20.0",
+    "gold": "30",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 20",
+    "gold": "20",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 20",
+    "gold": "20",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 20",
+    "gold": "20",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 20.",
+    "gold": "20",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 12), ('number', 10)), ('-', ('number', 20), ('number', 20)))",
+    "difficulty": 3,
+    "text": "Final answer: 0",
+    "gold": "2",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 12), ('number', 10)), ('-', ('number', 20), ('number', 20)))",
+    "difficulty": 3,
+    "text": "Final answer: 0",
+    "gold": "2",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 12), ('number', 10)), ('-', ('number', 20), ('number', 20)))",
+    "difficulty": 3,
+    "text": "Final answer: 2",
+    "gold": "2",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 12), ('number', 10)), ('-', ('number', 20), ('number', 20)))",
+    "difficulty": 3,
+    "text": "Final answer: 1",
+    "gold": "2",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 13), ('number', 20)), ('/', ('number', 9), ('number', 3)))",
+    "difficulty": 3,
+    "text": "Final answer: 20.0",
+    "gold": "11",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 13), ('number', 20)), ('/', ('number', 9), ('number', 3)))",
+    "difficulty": 3,
+    "text": "Final answer: 12.0",
+    "gold": "11",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 13), ('number', 20)), ('/', ('number', 9), ('number', 3)))",
+    "difficulty": 3,
+    "text": "Final answer: 3",
+    "gold": "11",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 13), ('number', 20)), ('/', ('number', 9), ('number', 3)))",
+    "difficulty": 3,
+    "text": "Final answer: 14.083333",
+    "gold": "11",
+    "correct": 0,
+    "parsed": true,
+    "length": 14,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 5), ('number', 6), ('number', 9))",
+    "difficulty": 2,
+    "text": "Final answer: 90",
+    "gold": "270",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 5), ('number', 6), ('number', 9))",
+    "difficulty": 2,
+    "text": "Final answer: 315",
+    "gold": "270",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 5), ('number', 6), ('number', 9))",
+    "difficulty": 2,
+    "text": "The answer: 900",
+    "gold": "270",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 5), ('number', 6), ('number', 9))",
+    "difficulty": 2,
+    "text": "Final answer: 225",
+    "gold": "270",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('/', ('number', 8), ('-', ('number', 2), ('number', 8))), ('number', 12))",
+    "difficulty": 3,
+    "text": "Final answer: -8",
+    "gold": "-40/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('/', ('number', 8), ('-', ('number', 2), ('number', 8))), ('number', 12))",
+    "difficulty": 3,
+    "text": "Final answer: 19.5",
+    "gold": "-40/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('/', ('number', 8), ('-', ('number', 2), ('number', 8))), ('number', 12))",
+    "difficulty": 3,
+    "text": "Final answer: 8.5",
+    "gold": "-40/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('/', ('number', 8), ('-', ('number', 2), ('number', 8))), ('number', 12))",
+    "difficulty": 3,
+    "text": "Final answer: -8",
+    "gold": "-40/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('number', 9), ('number', 11)), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 2",
+    "gold": "4",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('number', 9), ('number', 11)), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 0",
+    "gold": "4",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('number', 9), ('number', 11)), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 4",
+    "gold": "4",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('number', 9), ('number', 11)), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 4",
+    "gold": "4",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 8), ('*', ('number', 7), ('number', 16)))",
+    "difficulty": 2,
+    "text": "Final answer: 11",
+    "gold": "-104",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 8), ('*', ('number', 7), ('number', 16)))",
+    "difficulty": 2,
+    "text": "Final answer: 1",
+    "gold": "-104",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 8), ('*', ('number', 7), ('number', 16)))",
+    "difficulty": 2,
+    "text": "Final answer: 86",
+    "gold": "-104",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 8), ('*', ('number', 7), ('number', 16)))",
+    "difficulty": 2,
+    "text": "Final answer: 35",
+    "gold": "-104",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 8))",
+    "difficulty": 1,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 28",
+    "gold": "28",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 28",
+    "gold": "28",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 17))",
+    "difficulty": 1,
+    "text": "The final answer: 28",
+    "gold": "28",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 28",
+    "gold": "28",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 20), ('number', 7)), ('number', 3), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 30",
+    "gold": "31",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 20), ('number', 7)), ('number', 3), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 25",
+    "gold": "31",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 20), ('number', 7)), ('number', 3), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 41",
+    "gold": "31",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('-', ('number', 20), ('number', 7)), ('number', 3), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 42",
+    "gold": "31",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('/', ('number', 15), ('number', 4)), ('number', 10)), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 35.0",
+    "gold": "45/2",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('/', ('number', 15), ('number', 4)), ('number', 10)), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 60",
+    "gold": "45/2",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('/', ('number', 15), ('number', 4)), ('number', 10)), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 4.5",
+    "gold": "45/2",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('*', ('/', ('number', 15), ('number', 4)), ('number', 10)), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 25\n\nExplanation:\n(10 * (15 / 4)) - 15 = (10 * 3.75) - 15 = 37.5 - 15 = 22.5",
+    "gold": "45/2",
+    "correct": 0,
+    "parsed": false,
+    "length": 56,
+    "capped": false
+  },
+  {
+    "id": "('-', ('/', ('number', 11), ('number', 16)), ('number', 11))",
+    "difficulty": 2,
+    "text": "Final answer: 0.625",
+    "gold": "-165/16",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('-', ('/', ('number', 11), ('number', 16)), ('number', 11))",
+    "difficulty": 2,
+    "text": "Final answer: .00625",
+    "gold": "-165/16",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('-', ('/', ('number', 11), ('number', 16)), ('number', 11))",
+    "difficulty": 2,
+    "text": "Final answer: 0.0625",
+    "gold": "-165/16",
+    "correct": 0,
+    "parsed": true,
+    "length": 11,
+    "capped": false
+  },
+  {
+    "id": "('-', ('/', ('number', 11), ('number', 16)), ('number', 11))",
+    "difficulty": 2,
+    "text": "Final answer: 0.125",
+    "gold": "-165/16",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 1))",
+    "difficulty": 1,
+    "text": "Final answer: 16",
+    "gold": "16",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 1))",
+    "difficulty": 1,
+    "text": "Final answer: 16",
+    "gold": "16",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 1))",
+    "difficulty": 1,
+    "text": "4",
+    "gold": "16",
+    "correct": 0,
+    "parsed": true,
+    "length": 2,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 1))",
+    "difficulty": 1,
+    "text": "16.8",
+    "gold": "16",
+    "correct": 0,
+    "parsed": true,
+    "length": 5,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 16), ('/', ('number', 20), ('number', 6)))",
+    "difficulty": 2,
+    "text": "Final answer: 6.833333",
+    "gold": "38/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 16), ('/', ('number', 20), ('number', 6)))",
+    "difficulty": 2,
+    "text": "Final answer: 8.0",
+    "gold": "38/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 16), ('/', ('number', 20), ('number', 6)))",
+    "difficulty": 2,
+    "text": "Final answer: 3.0",
+    "gold": "38/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 16), ('/', ('number', 20), ('number', 6)))",
+    "difficulty": 2,
+    "text": "Final answer: 4.4",
+    "gold": "38/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 20), ('number', 20)), ('-', ('number', 11), ('number', 20)))",
+    "difficulty": 3,
+    "text": "Final answer: 10.0",
+    "gold": "-40/9",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 20), ('number', 20)), ('-', ('number', 11), ('number', 20)))",
+    "difficulty": 3,
+    "text": "Final answer: 5",
+    "gold": "-40/9",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 20), ('number', 20)), ('-', ('number', 11), ('number', 20)))",
+    "difficulty": 3,
+    "text": "Final answer: 11.0",
+    "gold": "-40/9",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('+', ('number', 20), ('number', 20)), ('-', ('number', 11), ('number', 20)))",
+    "difficulty": 3,
+    "text": "Final answer: 1.1285714285714286",
+    "gold": "-40/9",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 2))",
+    "difficulty": 1,
+    "text": "Final answer: 9",
+    "gold": "19/2",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 2))",
+    "difficulty": 1,
+    "text": "Final answer: 9.5",
+    "gold": "19/2",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 2))",
+    "difficulty": 1,
+    "text": "Final answer: 9",
+    "gold": "19/2",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 2))",
+    "difficulty": 1,
+    "text": "Final answer: 9.5",
+    "gold": "19/2",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 18)), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: -15",
+    "gold": "-29",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 18)), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: 1.",
+    "gold": "-29",
+    "correct": 0,
+    "parsed": false,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 18)), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: -12",
+    "gold": "-29",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 18)), ('number', 16))",
+    "difficulty": 2,
+    "text": "Final answer: -23",
+    "gold": "-29",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 16), ('number', 20)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 452",
+    "gold": "612",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 16), ('number', 20)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Let's compute it step-by-step:\n\n(17 * (16 + 20)) = (17 * 36) = 592\n\nFinal answer: 592",
+    "gold": "612",
+    "correct": 0,
+    "parsed": true,
+    "length": 43,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 16), ('number', 20)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 632",
+    "gold": "612",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 16), ('number', 20)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 420",
+    "gold": "612",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 11), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 204",
+    "gold": "198",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 11), ('number', 18))",
+    "difficulty": 1,
+    "text": "108",
+    "gold": "198",
+    "correct": 0,
+    "parsed": true,
+    "length": 4,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 11), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 204.0",
+    "gold": "198",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 11), ('number', 18))",
+    "difficulty": 1,
+    "text": "Final answer: 204",
+    "gold": "198",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('+', ('number', 1), ('number', 10)), ('number', 16)), ('number', 3))",
+    "difficulty": 3,
+    "text": "Final answer: 640",
+    "gold": "179",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('+', ('number', 1), ('number', 10)), ('number', 16)), ('number', 3))",
+    "difficulty": 3,
+    "text": "Final answer: 93. final answer: 93",
+    "gold": "179",
+    "correct": 0,
+    "parsed": false,
+    "length": 14,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('+', ('number', 1), ('number', 10)), ('number', 16)), ('number', 3))",
+    "difficulty": 3,
+    "text": "Final answer: 405  \nThe exact computation yields: 3 + ((1 + 10) * 16) = 3 + (11 * 16) = 3 + 176 = 179.",
+    "gold": "179",
+    "correct": 0,
+    "parsed": false,
+    "length": 55,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('+', ('number', 1), ('number', 10)), ('number', 16)), ('number', 3))",
+    "difficulty": 3,
+    "text": "Final answer: 85",
+    "gold": "179",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 27. \n\n(11 + 16) = 27\n\nThis can be written as: 11 + 16 = 27 (since the question is asking for one exact number)",
+    "gold": "27",
+    "correct": 0,
+    "parsed": false,
+    "length": 50,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 27",
+    "gold": "27",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 27",
+    "gold": "27",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 27",
+    "gold": "27",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 5))",
+    "difficulty": 1,
+    "text": "Final answer: 3.8",
+    "gold": "19/5",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 5))",
+    "difficulty": 1,
+    "text": "Final answer: 3.8",
+    "gold": "19/5",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 5))",
+    "difficulty": 1,
+    "text": "Final answer: 3.8",
+    "gold": "19/5",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 5))",
+    "difficulty": 1,
+    "text": "Final answer: 3.8",
+    "gold": "19/5",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('number', 4), ('number', 7)), ('number', 5))",
+    "difficulty": 2,
+    "text": "Final answer: 0.4343",
+    "gold": "4/35",
+    "correct": 0,
+    "parsed": true,
+    "length": 11,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('number', 4), ('number', 7)), ('number', 5))",
+    "difficulty": 2,
+    "text": "Final answer: 4/35",
+    "gold": "4/35",
+    "correct": 1,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('number', 4), ('number', 7)), ('number', 5))",
+    "difficulty": 2,
+    "text": "Final answer: 1/35",
+    "gold": "4/35",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('/', ('number', 4), ('number', 7)), ('number', 5))",
+    "difficulty": 2,
+    "text": "Final answer: 0.49285714285714285",
+    "gold": "4/35",
+    "correct": 0,
+    "parsed": true,
+    "length": 24,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('number', 6), ('/', ('number', 6), ('number', 5))), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 21.0",
+    "gold": "20",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('number', 6), ('/', ('number', 6), ('number', 5))), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 9.142857\n\n15 + (6 / (6 / 5)) = 15 + (6 / (6 / 5)) = 15 + (5.8) = 20.8",
+    "gold": "20",
+    "correct": 0,
+    "parsed": false,
+    "length": 56,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('number', 6), ('/', ('number', 6), ('number', 5))), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 21.5",
+    "gold": "20",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('number', 6), ('/', ('number', 6), ('number', 5))), ('number', 15))",
+    "difficulty": 3,
+    "text": "Final answer: 13.25",
+    "gold": "20",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: 11",
+    "gold": "-11",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: -11",
+    "gold": "-11",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 16))",
+    "difficulty": 1,
+    "text": "5 - 16 = -11",
+    "gold": "-11",
+    "correct": 0,
+    "parsed": false,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 16))",
+    "difficulty": 1,
+    "text": "Final answer: -11",
+    "gold": "-11",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('/', ('number', 4), ('number', 10)), ('number', 11)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 78.0",
+    "gold": "1026/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('/', ('number', 4), ('number', 10)), ('number', 11)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 90.0",
+    "gold": "1026/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('/', ('number', 4), ('number', 10)), ('number', 11)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 524.0",
+    "gold": "1026/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('/', ('number', 4), ('number', 10)), ('number', 11)), ('number', 18))",
+    "difficulty": 3,
+    "text": "Final answer: 328.0",
+    "gold": "1026/5",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 4), ('+', ('number', 4), ('number', 15))), ('number', 1))",
+    "difficulty": 3,
+    "text": "Final answer: 4",
+    "gold": "4/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 4), ('+', ('number', 4), ('number', 15))), ('number', 1))",
+    "difficulty": 3,
+    "text": "Final answer: 6.5",
+    "gold": "4/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 4), ('+', ('number', 4), ('number', 15))), ('number', 1))",
+    "difficulty": 3,
+    "text": "Final answer: 19.0",
+    "gold": "4/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 4), ('+', ('number', 4), ('number', 15))), ('number', 1))",
+    "difficulty": 3,
+    "text": "15.0",
+    "gold": "4/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 5,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 4), ('number', 17)), ('-', ('number', 19), ('number', 3)))",
+    "difficulty": 3,
+    "text": "Final answer: 6",
+    "gold": "17/4",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 4), ('number', 17)), ('-', ('number', 19), ('number', 3)))",
+    "difficulty": 3,
+    "text": "11",
+    "gold": "17/4",
+    "correct": 0,
+    "parsed": true,
+    "length": 3,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 4), ('number', 17)), ('-', ('number', 19), ('number', 3)))",
+    "difficulty": 3,
+    "text": "Final answer: 24",
+    "gold": "17/4",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 4), ('number', 17)), ('-', ('number', 19), ('number', 3)))",
+    "difficulty": 3,
+    "text": "Final answer: 7",
+    "gold": "17/4",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('-', ('number', 18), ('number', 17)), ('number', 13)), ('number', 3))",
+    "difficulty": 3,
+    "text": "Final answer: 4.5",
+    "gold": "11",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('-', ('number', 18), ('number', 17)), ('number', 13)), ('number', 3))",
+    "difficulty": 3,
+    "text": "Final answer: 0",
+    "gold": "11",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('-', ('number', 18), ('number', 17)), ('number', 13)), ('number', 3))",
+    "difficulty": 3,
+    "text": "Final answer: 6",
+    "gold": "11",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('-', ('number', 18), ('number', 17)), ('number', 13)), ('number', 3))",
+    "difficulty": 3,
+    "text": "Final answer: 4",
+    "gold": "11",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 2), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 21",
+    "gold": "21",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 2), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 21",
+    "gold": "21",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 2), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 20.5",
+    "gold": "21",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 2), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 20",
+    "gold": "21",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 2), ('number', 6)), ('number', 1), ('number', 16))",
+    "difficulty": 3,
+    "text": "Final answer: 48",
+    "gold": "-64",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 2), ('number', 6)), ('number', 1), ('number', 16))",
+    "difficulty": 3,
+    "text": "Final answer: 100.0",
+    "gold": "-64",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 2), ('number', 6)), ('number', 1), ('number', 16))",
+    "difficulty": 3,
+    "text": "Final answer: 28.",
+    "gold": "-64",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('number', 2), ('number', 6)), ('number', 1), ('number', 16))",
+    "difficulty": 3,
+    "text": "Final answer: 30",
+    "gold": "-64",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 20), ('/', ('number', 10), ('number', 3)))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "50/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 20), ('/', ('number', 10), ('number', 3)))",
+    "difficulty": 2,
+    "text": "Final answer: 15",
+    "gold": "50/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 20), ('/', ('number', 10), ('number', 3)))",
+    "difficulty": 2,
+    "text": "Final answer: 15.0",
+    "gold": "50/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 20), ('/', ('number', 10), ('number', 3)))",
+    "difficulty": 2,
+    "text": "Final answer: 5.333333",
+    "gold": "50/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('*', ('number', 10), ('number', 19)), ('number', 18)), ('number', 4))",
+    "difficulty": 3,
+    "text": "Final answer: 704",
+    "gold": "688",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('*', ('number', 10), ('number', 19)), ('number', 18)), ('number', 4))",
+    "difficulty": 3,
+    "text": "Final answer: 164",
+    "gold": "688",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('*', ('number', 10), ('number', 19)), ('number', 18)), ('number', 4))",
+    "difficulty": 3,
+    "text": "Final answer: 720",
+    "gold": "688",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('-', ('*', ('number', 10), ('number', 19)), ('number', 18)), ('number', 4))",
+    "difficulty": 3,
+    "text": "Final answer: 512",
+    "gold": "688",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 19), ('number', 3))",
+    "difficulty": 1,
+    "text": "Final answer: 16",
+    "gold": "16",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 19), ('number', 3))",
+    "difficulty": 1,
+    "text": "16",
+    "gold": "16",
+    "correct": 1,
+    "parsed": true,
+    "length": 3,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 19), ('number', 3))",
+    "difficulty": 1,
+    "text": "Final answer: Final answer: 16",
+    "gold": "16",
+    "correct": 0,
+    "parsed": false,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 19), ('number', 3))",
+    "difficulty": 1,
+    "text": "16",
+    "gold": "16",
+    "correct": 1,
+    "parsed": true,
+    "length": 3,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 12), ('number', 2)), ('number', 1))",
+    "difficulty": 2,
+    "text": "Final answer: 6.0",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 12), ('number', 2)), ('number', 1))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 12), ('number', 2)), ('number', 1))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 12), ('number', 2)), ('number', 1))",
+    "difficulty": 2,
+    "text": "Final answer: 6",
+    "gold": "6",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 8), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 136",
+    "gold": "136",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 8), ('number', 17))",
+    "difficulty": 1,
+    "text": "The correct answer is: Final answer: 136",
+    "gold": "136",
+    "correct": 1,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 8), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 136",
+    "gold": "136",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 8), ('number', 17))",
+    "difficulty": 1,
+    "text": "The result of the calculation \\(8 \\times 17\\) is 136.0.",
+    "gold": "136",
+    "correct": 0,
+    "parsed": false,
+    "length": 22,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 6), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 24",
+    "gold": "24",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 6), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 24",
+    "gold": "24",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 6), ('number', 17))",
+    "difficulty": 2,
+    "text": "The calculation ((6 + 1) + 17) without any work or solving for an exact number is: Final answer: 24.",
+    "gold": "24",
+    "correct": 0,
+    "parsed": false,
+    "length": 32,
+    "capped": false
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 6), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 24",
+    "gold": "24",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('*', ('number', 14), ('number', 20)))",
+    "difficulty": 2,
+    "text": "Final answer: 19/280",
+    "gold": "19/280",
+    "correct": 1,
+    "parsed": true,
+    "length": 11,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('*', ('number', 14), ('number', 20)))",
+    "difficulty": 2,
+    "text": "Final answer: 14.5\n\nWorking:\n19 / (14 * 20) = 19 / 280 \u2248 0.0657 (rounded to 6 decimal places)",
+    "gold": "19/280",
+    "correct": 0,
+    "parsed": false,
+    "length": 49,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('*', ('number', 14), ('number', 20)))",
+    "difficulty": 2,
+    "text": "1.9235294117647059",
+    "gold": "19/280",
+    "correct": 0,
+    "parsed": true,
+    "length": 19,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 19), ('*', ('number', 14), ('number', 20)))",
+    "difficulty": 2,
+    "text": "Final answer: 0.428571",
+    "gold": "19/280",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 4), ('number', 4))",
+    "difficulty": 1,
+    "text": "Final answer: 1.0",
+    "gold": "1",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 4), ('number', 4))",
+    "difficulty": 1,
+    "text": "Final answer: 1/1",
+    "gold": "1",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 4), ('number', 4))",
+    "difficulty": 1,
+    "text": "Final answer: 1",
+    "gold": "1",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 4), ('number', 4))",
+    "difficulty": 1,
+    "text": "The expression (4 / 4) evaluates to 1, which is an integer. Therefore, the final answer is: Final answer: 1.",
+    "gold": "1",
+    "correct": 0,
+    "parsed": false,
+    "length": 32,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 17), ('number', 11))",
+    "difficulty": 1,
+    "text": "Final answer: 1.636363",
+    "gold": "17/11",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 17), ('number', 11))",
+    "difficulty": 1,
+    "text": "Final answer: 1.5454545454545454",
+    "gold": "17/11",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 17), ('number', 11))",
+    "difficulty": 1,
+    "text": "Final answer: 1.63637",
+    "gold": "17/11",
+    "correct": 0,
+    "parsed": true,
+    "length": 12,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 17), ('number', 11))",
+    "difficulty": 1,
+    "text": "Final answer: 1.636363",
+    "gold": "17/11",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 9), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 3/5",
+    "gold": "3/5",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 9), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 0.6",
+    "gold": "3/5",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 9), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: \\(\\frac{3}{5}\\)",
+    "gold": "3/5",
+    "correct": 0,
+    "parsed": false,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 9), ('number', 15))",
+    "difficulty": 1,
+    "text": "Final answer: 0.6",
+    "gold": "3/5",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: -12",
+    "gold": "-12",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: -12",
+    "gold": "-12",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: -12",
+    "gold": "-12",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: \"-12\"",
+    "gold": "-12",
+    "correct": 0,
+    "parsed": false,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 13)), ('number', 2))",
+    "difficulty": 2,
+    "text": "Final answer: 32",
+    "gold": "34",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 13)), ('number', 2))",
+    "difficulty": 2,
+    "text": "Final answer: 138",
+    "gold": "34",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 13)), ('number', 2))",
+    "difficulty": 2,
+    "text": "Final answer: 118",
+    "gold": "34",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 13)), ('number', 2))",
+    "difficulty": 2,
+    "text": "Final answer: 120",
+    "gold": "34",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 4), ('number', 9)), ('number', 2))",
+    "difficulty": 2,
+    "text": "Final answer: 44",
+    "gold": "38",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 4), ('number', 9)), ('number', 2))",
+    "difficulty": 2,
+    "text": "Final answer: 43",
+    "gold": "38",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 4), ('number', 9)), ('number', 2))",
+    "difficulty": 2,
+    "text": "Final answer: 45",
+    "gold": "38",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 4), ('number', 9)), ('number', 2))",
+    "difficulty": 2,
+    "text": "Final answer: 45",
+    "gold": "38",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('*', ('number', 7), ('number', 15)), ('number', 9)), ('number', 16))",
+    "difficulty": 3,
+    "text": "Final answer: 189",
+    "gold": "560/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('*', ('number', 7), ('number', 15)), ('number', 9)), ('number', 16))",
+    "difficulty": 3,
+    "text": "Final answer: 144.51428571428572",
+    "gold": "560/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('*', ('number', 7), ('number', 15)), ('number', 9)), ('number', 16))",
+    "difficulty": 3,
+    "text": "Final answer: 130",
+    "gold": "560/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('*', ('number', 7), ('number', 15)), ('number', 9)), ('number', 16))",
+    "difficulty": 3,
+    "text": "Final answer: 194.0",
+    "gold": "560/3",
+    "correct": 0,
+    "parsed": true,
+    "length": 10,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('*', ('number', 1), ('number', 16)), ('number', 17)), ('number', 6))",
+    "difficulty": 3,
+    "text": "Final answer: 8",
+    "gold": "118/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('*', ('number', 1), ('number', 16)), ('number', 17)), ('number', 6))",
+    "difficulty": 3,
+    "text": "Final answer: 5.2941176470588235",
+    "gold": "118/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('*', ('number', 1), ('number', 16)), ('number', 17)), ('number', 6))",
+    "difficulty": 3,
+    "text": "Final answer: 10.294117647058823",
+    "gold": "118/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('+', ('/', ('*', ('number', 1), ('number', 16)), ('number', 17)), ('number', 6))",
+    "difficulty": 3,
+    "text": "Final answer: 15",
+    "gold": "118/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 18), ('number', 17))",
+    "difficulty": 1,
+    "text": "```plaintext\nFinal answer: 1\n```",
+    "gold": "1",
+    "correct": 0,
+    "parsed": false,
+    "length": 11,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 18), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 1",
+    "gold": "1",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 18), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: 1",
+    "gold": "1",
+    "correct": 1,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 18), ('number', 17))",
+    "difficulty": 1,
+    "text": "Final answer: -1",
+    "gold": "1",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 15), ('-', ('number', 12), ('/', ('number', 14), ('number', 19))))",
+    "difficulty": 3,
+    "text": "Final answer: 0.805794.",
+    "gold": "71/19",
+    "correct": 0,
+    "parsed": false,
+    "length": 14,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 15), ('-', ('number', 12), ('/', ('number', 14), ('number', 19))))",
+    "difficulty": 3,
+    "text": "Final answer: 0.25",
+    "gold": "71/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 15), ('-', ('number', 12), ('/', ('number', 14), ('number', 19))))",
+    "difficulty": 3,
+    "text": "Final answer: 9.25",
+    "gold": "71/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('-', ('number', 15), ('-', ('number', 12), ('/', ('number', 14), ('number', 19))))",
+    "difficulty": 3,
+    "text": "Final answer: 1.457895",
+    "gold": "71/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 13,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 18)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 18.0",
+    "gold": "18",
+    "correct": 1,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 18)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 18",
+    "gold": "18",
+    "correct": 1,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 18)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 1.5",
+    "gold": "18",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 18)), ('number', 18))",
+    "difficulty": 2,
+    "text": "Final answer: 18.0",
+    "gold": "18",
+    "correct": 1,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 95",
+    "gold": "204",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 214",
+    "gold": "204",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 193",
+    "gold": "204",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 342",
+    "gold": "204",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 20), ('/', ('number', 19), ('number', 18)))",
+    "difficulty": 2,
+    "text": "Final answer: 20 / (19 / 18) = 20 / 1.75 = 20 / (1 + 0.75) = 20 / 10.75 = 0.69230769231...",
+    "gold": "360/19",
+    "correct": 0,
+    "parsed": false,
+    "length": 67,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 20), ('/', ('number', 19), ('number', 18)))",
+    "difficulty": 2,
+    "text": "Final answer: 20",
+    "gold": "360/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 20), ('/', ('number', 19), ('number', 18)))",
+    "difficulty": 2,
+    "text": "Final answer: 20.0",
+    "gold": "360/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('/', ('number', 20), ('/', ('number', 19), ('number', 18)))",
+    "difficulty": 2,
+    "text": "Final answer: 20.0",
+    "gold": "360/19",
+    "correct": 0,
+    "parsed": true,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 3), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 153",
+    "gold": "153",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 3), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 189",
+    "gold": "153",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 3), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 282",
+    "gold": "153",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 3), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 153",
+    "gold": "153",
+    "correct": 1,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 6), ('number', 15)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 48.235294117647058823529411764705882353",
+    "gold": "90/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 44,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 6), ('number', 15)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 9",
+    "gold": "90/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 6,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 6), ('number', 15)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 6.857142857142858",
+    "gold": "90/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 22,
+    "capped": false
+  },
+  {
+    "id": "('/', ('*', ('number', 6), ('number', 15)), ('number', 17))",
+    "difficulty": 2,
+    "text": "Final answer: 3.7058823529411765",
+    "gold": "90/17",
+    "correct": 0,
+    "parsed": true,
+    "length": 23,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('*', ('number', 7), ('number', 14)), ('number', 9)), ('number', 2))",
+    "difficulty": 3,
+    "text": "Final answer: 66",
+    "gold": "105",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('*', ('number', 7), ('number', 14)), ('number', 9)), ('number', 2))",
+    "difficulty": 3,
+    "text": "Final answer: 85",
+    "gold": "105",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('*', ('number', 7), ('number', 14)), ('number', 9)), ('number', 2))",
+    "difficulty": 3,
+    "text": "Final answer: 52",
+    "gold": "105",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('-', ('+', ('*', ('number', 7), ('number', 14)), ('number', 9)), ('number', 2))",
+    "difficulty": 3,
+    "text": "Final answer: 58",
+    "gold": "105",
+    "correct": 0,
+    "parsed": true,
+    "length": 7,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 14))",
+    "difficulty": 2,
+    "text": "Final answer: 225",
+    "gold": "201",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 14))",
+    "difficulty": 2,
+    "text": "Final answer: 239",
+    "gold": "201",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 14))",
+    "difficulty": 2,
+    "text": "Final answer: 219.",
+    "gold": "201",
+    "correct": 0,
+    "parsed": false,
+    "length": 9,
+    "capped": false
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 14))",
+    "difficulty": 2,
+    "text": "Final answer: 222",
+    "gold": "201",
+    "correct": 0,
+    "parsed": true,
+    "length": 8,
+    "capped": false
+  }
+]

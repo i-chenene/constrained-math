@@ -1,0 +1,22 @@
+model = "Qwen/Qwen2.5-0.5B-Instruct"
+revision = "7ae557604adf67be50417f59c2c2f167def9a775"
+data_seed = 2026
+seed = 42
+groupsize = 4
+caps = [64, 128]
+budget_fraction = 0.8
+min_mixed = 0.20
+max_cap_rate = 0.05
+steps = 64
+prompts_per_step = 2
+lr = 0.00005
+rank = 8
+alpha = 16
+eta = 0.05
+[prices]
+accuracy = 0.0
+fixed01 = 0.1
+fixed03 = 0.3
+fixed10 = 1.0
+adaptive = 0.0
+

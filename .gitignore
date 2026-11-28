@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+outputs/model/
+outputs/**/checkpoint-*/
+outputs/**/adapter/
+outputs/**/README.md
+

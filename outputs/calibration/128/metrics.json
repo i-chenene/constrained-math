@@ -1,0 +1,53 @@
+{
+  "all": {
+    "draws": 512,
+    "accuracy": 0.2890625,
+    "median_length": 8.0,
+    "p90_length": 20.8,
+    "length": 10.9609375,
+    "correct_count": 148,
+    "length_correct": 7.6824324324324325,
+    "cap_rate": 0,
+    "parse_failure": 0.103515625,
+    "mixed": 0.3125
+  },
+  "1": {
+    "draws": 172,
+    "accuracy": 0.686046511627907,
+    "median_length": 7.0,
+    "p90_length": 13.0,
+    "length": 10.436046511627907,
+    "correct_count": 118,
+    "length_correct": 7.779661016949152,
+    "cap_rate": 0,
+    "parse_failure": 0.13372093023255813,
+    "mixed": 0.6744186046511628
+  },
+  "2": {
+    "draws": 172,
+    "accuracy": 0.1569767441860465,
+    "median_length": 8.0,
+    "p90_length": 21.9,
+    "length": 11.453488372093023,
+    "correct_count": 27,
+    "length_correct": 7.37037037037037,
+    "cap_rate": 0,
+    "parse_failure": 0.08139534883720931,
+    "mixed": 0.20930232558139536
+  },
+  "3": {
+    "draws": 168,
+    "accuracy": 0.017857142857142856,
+    "median_length": 8.0,
+    "p90_length": 22.3,
+    "length": 10.994047619047619,
+    "correct_count": 3,
+    "length_correct": 6.666666666666667,
+    "cap_rate": 0,
+    "parse_failure": 0.09523809523809523,
+    "mixed": 0.047619047619047616
+  },
+  "seconds": 60.196386300000086,
+  "allocated_mib": 1102.83056640625,
+  "reserved_mib": 1182.0
+}

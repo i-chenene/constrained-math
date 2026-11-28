@@ -1,0 +1,23 @@
+{
+  "cap": 64,
+  "levels": [
+    1,
+    2,
+    3
+  ],
+  "budget": 8.8453125,
+  "metrics": {
+    "draws": 512,
+    "accuracy": 0.294921875,
+    "median_length": 8.0,
+    "p90_length": 22.0,
+    "length": 11.056640625,
+    "correct_count": 151,
+    "length_correct": 7.317880794701987,
+    "cap_rate": 0.0234375,
+    "parse_failure": 0.123046875,
+    "mixed": 0.2578125
+  },
+  "config": "aee98975f963bd259bd944068cae31795b4bff4e07ccc36ad8ab82cde455ce12",
+  "data": "ee4da00a2f05f0d7a20fbe6c2fc3d93adc791a99909e97709e9df8ae8c981da9"
+}

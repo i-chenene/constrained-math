@@ -1,0 +1,770 @@
+[
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 4)), ('number', 18))",
+    "difficulty": 2,
+    "answer": "-17",
+    "prompt": "Compute ((5 - 4) - 18). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 6), ('number', 14))",
+    "difficulty": 1,
+    "answer": "20",
+    "prompt": "Compute (14 + 6). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('-', ('number', 13), ('+', ('number', 16), ('number', 20))), ('number', 11))",
+    "difficulty": 3,
+    "answer": "-34",
+    "prompt": "Compute ((13 - (20 + 16)) - 11). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 2)), ('number', 20))",
+    "difficulty": 2,
+    "answer": "40",
+    "prompt": "Compute (20 * (4 - 2)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('*', ('number', 5), ('number', 19)), ('/', ('number', 12), ('number', 12)))",
+    "difficulty": 3,
+    "answer": "95",
+    "prompt": "Compute ((5 * 19) / (12 / 12)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('/', ('number', 18), ('*', ('number', 9), ('number', 10))), ('number', 14))",
+    "difficulty": 3,
+    "answer": "71/5",
+    "prompt": "Compute (14 + (18 / (9 * 10))). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 1)), ('number', 19))",
+    "difficulty": 2,
+    "answer": "57",
+    "prompt": "Compute ((4 - 1) * 19). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('-', ('-', ('number', 3), ('number', 9)), ('number', 2)), ('number', 18))",
+    "difficulty": 3,
+    "answer": "10",
+    "prompt": "Compute (((3 - 9) - 2) + 18). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 9), ('/', ('number', 15), ('number', 17)))",
+    "difficulty": 2,
+    "answer": "51/5",
+    "prompt": "Compute (9 / (15 / 17)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('+', ('number', 6), ('number', 13)), ('number', 5), ('number', 9))",
+    "difficulty": 3,
+    "answer": "855",
+    "prompt": "Compute (((13 + 6) * 9) * 5). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 7), ('number', 11))",
+    "difficulty": 1,
+    "answer": "77",
+    "prompt": "Compute (11 * 7). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('-', ('number', 18), ('number', 12)), ('number', 18))",
+    "difficulty": 2,
+    "answer": "1/3",
+    "prompt": "Compute ((18 - 12) / 18). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('number', 1), ('number', 17)), ('number', 11), ('number', 15))",
+    "difficulty": 3,
+    "answer": "165/17",
+    "prompt": "Compute (((1 / 17) * 11) * 15). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('-', ('number', 19), ('number', 7)), ('number', 10))",
+    "difficulty": 2,
+    "answer": "120",
+    "prompt": "Compute ((19 - 7) * 10). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 15), ('number', 17))",
+    "difficulty": 1,
+    "answer": "255",
+    "prompt": "Compute (17 * 15). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 10)), ('number', 8))",
+    "difficulty": 2,
+    "answer": "112",
+    "prompt": "Compute (8 * (10 + 4)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('number', 15), ('number', 18)), ('number', 19))",
+    "difficulty": 2,
+    "answer": "95/6",
+    "prompt": "Compute ((15 / 18) * 19). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 4), ('number', 13))",
+    "difficulty": 1,
+    "answer": "17",
+    "prompt": "Compute (4 + 13). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 16), ('number', 15))",
+    "difficulty": 1,
+    "answer": "1",
+    "prompt": "Compute (16 - 15). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 10))",
+    "difficulty": 1,
+    "answer": "30",
+    "prompt": "Compute (3 * 10). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('*', ('number', 2), ('number', 4)), ('-', ('number', 11), ('number', 1)))",
+    "difficulty": 3,
+    "answer": "-2",
+    "prompt": "Compute ((2 * 4) - (11 - 1)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('+', ('number', 2), ('number', 3)), ('number', 3))",
+    "difficulty": 2,
+    "answer": "5/3",
+    "prompt": "Compute ((2 + 3) / 3). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 9), ('number', 13))",
+    "difficulty": 1,
+    "answer": "117",
+    "prompt": "Compute (13 * 9). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 5))",
+    "difficulty": 1,
+    "answer": "10",
+    "prompt": "Compute (5 + 5). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('*', ('number', 15), ('number', 19)), ('-', ('number', 4), ('number', 18)))",
+    "difficulty": 3,
+    "answer": "271",
+    "prompt": "Compute ((4 - 18) + (15 * 19)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 16))",
+    "difficulty": 1,
+    "answer": "256",
+    "prompt": "Compute (16 * 16). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 16))",
+    "difficulty": 1,
+    "answer": "23",
+    "prompt": "Compute (7 + 16). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('*', ('-', ('number', 14), ('number', 6)), ('number', 19)), ('number', 17))",
+    "difficulty": 3,
+    "answer": "152/17",
+    "prompt": "Compute (((14 - 6) * 19) / 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 16), ('number', 17))",
+    "difficulty": 1,
+    "answer": "272",
+    "prompt": "Compute (17 * 16). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 20))",
+    "difficulty": 1,
+    "answer": "27",
+    "prompt": "Compute (20 + 7). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 1), ('number', 13))",
+    "difficulty": 1,
+    "answer": "13",
+    "prompt": "Compute (13 * 1). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 5), ('number', 12))",
+    "difficulty": 1,
+    "answer": "17",
+    "prompt": "Compute (12 + 5). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 17), ('-', ('number', 17), ('number', 5)))",
+    "difficulty": 2,
+    "answer": "5",
+    "prompt": "Compute (17 - (17 - 5)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 15), ('number', 12)), ('number', 10)), ('number', 18))",
+    "difficulty": 3,
+    "answer": "1/60",
+    "prompt": "Compute (((15 - 12) / 10) / 18). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 17), ('number', 18))",
+    "difficulty": 1,
+    "answer": "35",
+    "prompt": "Compute (18 + 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('-', ('number', 2), ('number', 7)), ('number', 3), ('number', 18))",
+    "difficulty": 3,
+    "answer": "16",
+    "prompt": "Compute ((3 + (2 - 7)) + 18). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('-', ('number', 5), ('number', 11)), ('number', 15))",
+    "difficulty": 2,
+    "answer": "9",
+    "prompt": "Compute (15 + (5 - 11)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('-', ('number', 11), ('number', 12)), ('*', ('number', 6), ('number', 18)))",
+    "difficulty": 3,
+    "answer": "-1/108",
+    "prompt": "Compute ((11 - 12) / (18 * 6)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 11), ('number', 14))",
+    "difficulty": 1,
+    "answer": "-3",
+    "prompt": "Compute (11 - 14). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('-', ('number', 7), ('number', 14)), ('number', 17))",
+    "difficulty": 2,
+    "answer": "-24",
+    "prompt": "Compute ((7 - 14) - 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('+', ('-', ('number', 19), ('number', 8)), ('number', 2)), ('number', 20))",
+    "difficulty": 3,
+    "answer": "13/20",
+    "prompt": "Compute (((19 - 8) + 2) / 20). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 10), ('number', 16))",
+    "difficulty": 2,
+    "answer": "33",
+    "prompt": "Compute ((7 + 16) + 10). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 14), ('*', ('number', 13), ('number', 17)))",
+    "difficulty": 2,
+    "answer": "14/221",
+    "prompt": "Compute (14 / (13 * 17)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('+', ('number', 7), ('number', 8)), ('number', 9))",
+    "difficulty": 2,
+    "answer": "6",
+    "prompt": "Compute ((8 + 7) - 9). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 16)), ('number', 1), ('number', 8))",
+    "difficulty": 3,
+    "answer": "9",
+    "prompt": "Compute (8 * (1 * (18 / 16))). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 20))",
+    "difficulty": 1,
+    "answer": "11/20",
+    "prompt": "Compute (11 / 20). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 18), ('*', ('+', ('number', 5), ('number', 11)), ('number', 9)))",
+    "difficulty": 3,
+    "answer": "1/8",
+    "prompt": "Compute (18 / ((11 + 5) * 9)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('-', ('number', 4), ('number', 16)), ('number', 14))",
+    "difficulty": 2,
+    "answer": "-168",
+    "prompt": "Compute ((4 - 16) * 14). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('+', ('number', 10), ('number', 20)), ('number', 13))",
+    "difficulty": 2,
+    "answer": "390",
+    "prompt": "Compute (13 * (20 + 10)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 6), ('number', 8))",
+    "difficulty": 1,
+    "answer": "48",
+    "prompt": "Compute (8 * 6). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12))",
+    "difficulty": 1,
+    "answer": "48",
+    "prompt": "Compute (4 * 12). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 16))",
+    "difficulty": 1,
+    "answer": "48",
+    "prompt": "Compute (16 * 3). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 13), ('number', 19))",
+    "difficulty": 1,
+    "answer": "13/19",
+    "prompt": "Compute (13 / 19). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 12), ('number', 17))",
+    "difficulty": 2,
+    "answer": "816",
+    "prompt": "Compute (12 * (4 * 17)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('-', ('number', 13), ('number', 10)), ('/', ('number', 14), ('number', 18)))",
+    "difficulty": 3,
+    "answer": "7/3",
+    "prompt": "Compute ((14 / 18) * (13 - 10)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 4), ('number', 11), ('number', 15))",
+    "difficulty": 2,
+    "answer": "660",
+    "prompt": "Compute ((4 * 11) * 15). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 19), ('-', ('+', ('number', 16), ('number', 17)), ('number', 16)))",
+    "difficulty": 3,
+    "answer": "19/17",
+    "prompt": "Compute (19 / ((16 + 17) - 16)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('-', ('number', 5), ('number', 13)), ('number', 1)), ('number', 14))",
+    "difficulty": 3,
+    "answer": "-112",
+    "prompt": "Compute (((5 - 13) / 1) * 14). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 7), ('number', 7))",
+    "difficulty": 1,
+    "answer": "14",
+    "prompt": "Compute (7 + 7). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "answer": "36",
+    "prompt": "Compute (18 * 2). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 11), ('number', 8))",
+    "difficulty": 1,
+    "answer": "11/8",
+    "prompt": "Compute (11 / 8). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('-', ('number', 12), ('number', 18)), ('number', 12))",
+    "difficulty": 2,
+    "answer": "6",
+    "prompt": "Compute (12 + (12 - 18)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 14), ('number', 19)), ('number', 12)), ('number', 13))",
+    "difficulty": 3,
+    "answer": "-5/156",
+    "prompt": "Compute (((14 - 19) / 12) / 13). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 14))",
+    "difficulty": 1,
+    "answer": "15",
+    "prompt": "Compute (14 + 1). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 15))",
+    "difficulty": 1,
+    "answer": "2",
+    "prompt": "Compute (17 - 15). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('+', ('*', ('number', 6), ('number', 9)), ('number', 10)), ('number', 1))",
+    "difficulty": 3,
+    "answer": "64",
+    "prompt": "Compute ((10 + (6 * 9)) / 1). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('*', ('number', 5), ('number', 18)), ('-', ('number', 13), ('number', 18)))",
+    "difficulty": 3,
+    "answer": "95",
+    "prompt": "Compute ((5 * 18) - (13 - 18)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('-', ('number', 3), ('number', 18)), ('number', 15), ('number', 18))",
+    "difficulty": 3,
+    "answer": "18",
+    "prompt": "Compute (15 + ((3 - 18) + 18)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 12), ('-', ('number', 4), ('number', 6)))",
+    "difficulty": 2,
+    "answer": "-6",
+    "prompt": "Compute (12 / (4 - 6)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('/', ('-', ('number', 10), ('number', 16)), ('number', 11)), ('number', 8))",
+    "difficulty": 3,
+    "answer": "-3/44",
+    "prompt": "Compute (((10 - 16) / 11) / 8). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('*', ('number', 17), ('number', 17)), ('number', 7), ('number', 8))",
+    "difficulty": 3,
+    "answer": "304",
+    "prompt": "Compute ((17 * 17) + (7 + 8)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 14))",
+    "difficulty": 1,
+    "answer": "0",
+    "prompt": "Compute (14 - 14). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 9)), ('number', 15))",
+    "difficulty": 2,
+    "answer": "30",
+    "prompt": "Compute (15 * (18 / 9)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 2), ('number', 18))",
+    "difficulty": 1,
+    "answer": "20",
+    "prompt": "Compute (18 + 2). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('-', ('number', 12), ('number', 10)), ('-', ('number', 20), ('number', 20)))",
+    "difficulty": 3,
+    "answer": "2",
+    "prompt": "Compute ((12 - 10) - (20 - 20)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('+', ('number', 13), ('number', 20)), ('/', ('number', 9), ('number', 3)))",
+    "difficulty": 3,
+    "answer": "11",
+    "prompt": "Compute ((13 + 20) / (9 / 3)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 5), ('number', 6), ('number', 9))",
+    "difficulty": 2,
+    "answer": "270",
+    "prompt": "Compute (9 * (6 * 5)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('/', ('number', 8), ('-', ('number', 2), ('number', 8))), ('number', 12))",
+    "difficulty": 3,
+    "answer": "-40/3",
+    "prompt": "Compute ((8 / (2 - 8)) - 12). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('+', ('number', 9), ('number', 11)), ('number', 16))",
+    "difficulty": 2,
+    "answer": "4",
+    "prompt": "Compute ((11 + 9) - 16). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 8), ('*', ('number', 7), ('number', 16)))",
+    "difficulty": 2,
+    "answer": "-104",
+    "prompt": "Compute (8 - (16 * 7)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 14), ('number', 8))",
+    "difficulty": 1,
+    "answer": "6",
+    "prompt": "Compute (14 - 8). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 17))",
+    "difficulty": 1,
+    "answer": "28",
+    "prompt": "Compute (11 + 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('-', ('number', 20), ('number', 7)), ('number', 3), ('number', 15))",
+    "difficulty": 3,
+    "answer": "31",
+    "prompt": "Compute (3 + (15 + (20 - 7))). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('*', ('/', ('number', 15), ('number', 4)), ('number', 10)), ('number', 15))",
+    "difficulty": 3,
+    "answer": "45/2",
+    "prompt": "Compute ((10 * (15 / 4)) - 15). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('/', ('number', 11), ('number', 16)), ('number', 11))",
+    "difficulty": 2,
+    "answer": "-165/16",
+    "prompt": "Compute ((11 / 16) - 11). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 17), ('number', 1))",
+    "difficulty": 1,
+    "answer": "16",
+    "prompt": "Compute (17 - 1). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 16), ('/', ('number', 20), ('number', 6)))",
+    "difficulty": 2,
+    "answer": "38/3",
+    "prompt": "Compute (16 - (20 / 6)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('+', ('number', 20), ('number', 20)), ('-', ('number', 11), ('number', 20)))",
+    "difficulty": 3,
+    "answer": "-40/9",
+    "prompt": "Compute ((20 + 20) / (11 - 20)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 2))",
+    "difficulty": 1,
+    "answer": "19/2",
+    "prompt": "Compute (19 / 2). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('-', ('number', 5), ('number', 18)), ('number', 16))",
+    "difficulty": 2,
+    "answer": "-29",
+    "prompt": "Compute ((5 - 18) - 16). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('+', ('number', 16), ('number', 20)), ('number', 17))",
+    "difficulty": 2,
+    "answer": "612",
+    "prompt": "Compute (17 * (16 + 20)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 11), ('number', 18))",
+    "difficulty": 1,
+    "answer": "198",
+    "prompt": "Compute (11 * 18). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('*', ('+', ('number', 1), ('number', 10)), ('number', 16)), ('number', 3))",
+    "difficulty": 3,
+    "answer": "179",
+    "prompt": "Compute (3 + ((1 + 10) * 16)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 11), ('number', 16))",
+    "difficulty": 1,
+    "answer": "27",
+    "prompt": "Compute (11 + 16). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 19), ('number', 5))",
+    "difficulty": 1,
+    "answer": "19/5",
+    "prompt": "Compute (19 / 5). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('/', ('number', 4), ('number', 7)), ('number', 5))",
+    "difficulty": 2,
+    "answer": "4/35",
+    "prompt": "Compute ((4 / 7) / 5). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('/', ('number', 6), ('/', ('number', 6), ('number', 5))), ('number', 15))",
+    "difficulty": 3,
+    "answer": "20",
+    "prompt": "Compute (15 + (6 / (6 / 5))). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 16))",
+    "difficulty": 1,
+    "answer": "-11",
+    "prompt": "Compute (5 - 16). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('+', ('/', ('number', 4), ('number', 10)), ('number', 11)), ('number', 18))",
+    "difficulty": 3,
+    "answer": "1026/5",
+    "prompt": "Compute (((4 / 10) + 11) * 18). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('number', 4), ('+', ('number', 4), ('number', 15))), ('number', 1))",
+    "difficulty": 3,
+    "answer": "4/19",
+    "prompt": "Compute (1 * (4 / (4 + 15))). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('*', ('number', 4), ('number', 17)), ('-', ('number', 19), ('number', 3)))",
+    "difficulty": 3,
+    "answer": "17/4",
+    "prompt": "Compute ((17 * 4) / (19 - 3)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('+', ('-', ('number', 18), ('number', 17)), ('number', 13)), ('number', 3))",
+    "difficulty": 3,
+    "answer": "11",
+    "prompt": "Compute ((13 + (18 - 17)) - 3). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 2), ('number', 18))",
+    "difficulty": 2,
+    "answer": "21",
+    "prompt": "Compute (18 + (1 + 2)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('-', ('number', 2), ('number', 6)), ('number', 1), ('number', 16))",
+    "difficulty": 3,
+    "answer": "-64",
+    "prompt": "Compute (1 * ((2 - 6) * 16)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 20), ('/', ('number', 10), ('number', 3)))",
+    "difficulty": 2,
+    "answer": "50/3",
+    "prompt": "Compute (20 - (10 / 3)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('-', ('*', ('number', 10), ('number', 19)), ('number', 18)), ('number', 4))",
+    "difficulty": 3,
+    "answer": "688",
+    "prompt": "Compute (((19 * 10) - 18) * 4). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 19), ('number', 3))",
+    "difficulty": 1,
+    "answer": "16",
+    "prompt": "Compute (19 - 3). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('number', 12), ('number', 2)), ('number', 1))",
+    "difficulty": 2,
+    "answer": "6",
+    "prompt": "Compute ((12 / 2) * 1). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 8), ('number', 17))",
+    "difficulty": 1,
+    "answer": "136",
+    "prompt": "Compute (8 * 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('number', 1), ('number', 6), ('number', 17))",
+    "difficulty": 2,
+    "answer": "24",
+    "prompt": "Compute ((6 + 1) + 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 19), ('*', ('number', 14), ('number', 20)))",
+    "difficulty": 2,
+    "answer": "19/280",
+    "prompt": "Compute (19 / (14 * 20)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 4), ('number', 4))",
+    "difficulty": 1,
+    "answer": "1",
+    "prompt": "Compute (4 / 4). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 17), ('number', 11))",
+    "difficulty": 1,
+    "answer": "17/11",
+    "prompt": "Compute (17 / 11). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 9), ('number', 15))",
+    "difficulty": 1,
+    "answer": "3/5",
+    "prompt": "Compute (9 / 15). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 5), ('number', 17))",
+    "difficulty": 1,
+    "answer": "-12",
+    "prompt": "Compute (5 - 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('+', ('number', 4), ('number', 13)), ('number', 2))",
+    "difficulty": 2,
+    "answer": "34",
+    "prompt": "Compute ((4 + 13) * 2). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('*', ('number', 4), ('number', 9)), ('number', 2))",
+    "difficulty": 2,
+    "answer": "38",
+    "prompt": "Compute (2 + (4 * 9)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('*', ('number', 7), ('number', 15)), ('number', 9)), ('number', 16))",
+    "difficulty": 3,
+    "answer": "560/3",
+    "prompt": "Compute (16 * ((15 * 7) / 9)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('/', ('*', ('number', 1), ('number', 16)), ('number', 17)), ('number', 6))",
+    "difficulty": 3,
+    "answer": "118/17",
+    "prompt": "Compute (6 + ((16 * 1) / 17)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 18), ('number', 17))",
+    "difficulty": 1,
+    "answer": "1",
+    "prompt": "Compute (18 - 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('number', 15), ('-', ('number', 12), ('/', ('number', 14), ('number', 19))))",
+    "difficulty": 3,
+    "answer": "71/19",
+    "prompt": "Compute (15 - (12 - (14 / 19))). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('/', ('number', 18), ('number', 18)), ('number', 18))",
+    "difficulty": 2,
+    "answer": "18",
+    "prompt": "Compute (18 * (18 / 18)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 17))",
+    "difficulty": 2,
+    "answer": "204",
+    "prompt": "Compute (17 + (11 * 17)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('number', 20), ('/', ('number', 19), ('number', 18)))",
+    "difficulty": 2,
+    "answer": "360/19",
+    "prompt": "Compute (20 / (19 / 18)). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('*', ('number', 3), ('number', 3), ('number', 17))",
+    "difficulty": 2,
+    "answer": "153",
+    "prompt": "Compute ((17 * 3) * 3). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('/', ('*', ('number', 6), ('number', 15)), ('number', 17))",
+    "difficulty": 2,
+    "answer": "90/17",
+    "prompt": "Compute ((15 * 6) / 17). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('-', ('+', ('*', ('number', 7), ('number', 14)), ('number', 9)), ('number', 2))",
+    "difficulty": 3,
+    "answer": "105",
+    "prompt": "Compute (((14 * 7) + 9) - 2). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  },
+  {
+    "id": "('+', ('*', ('number', 11), ('number', 17)), ('number', 14))",
+    "difficulty": 2,
+    "answer": "201",
+    "prompt": "Compute ((17 * 11) + 14). Give one exact number (integer, fraction or decimal). Keep any working brief. End with 'Final answer: <number>', or give just the number."
+  }
+]
