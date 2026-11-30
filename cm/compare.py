@@ -1,4 +1,4 @@
-"""Plot observed data. Select a fixed price on validation and compare paired test draws."""
+"""Plot observed data. Select a fixed price on validation and compare the arms."""
 import argparse
 import matplotlib
 matplotlib.use("Agg")
@@ -46,24 +46,6 @@ def calibration():
     finish(fig, OUT / "figures/calibration.png")
 
 
-def intervals(draws, other, budget, seed):
-    def grouped(rows):
-        groups = {}
-        for r in rows:
-            groups.setdefault(r["id"], []).append([r["correct"], r["length"]])
-        return {k: np.mean(v, axis=0) for k, v in groups.items()}
-    a, b = grouped(draws), grouped(other)
-    if a.keys() != b.keys():
-        raise ValueError("Evaluation prompts differ.")
-    keys = sorted(a)
-    x, y = np.array([a[k] for k in keys]), np.array([b[k] for k in keys])
-    idx = np.random.default_rng(seed).integers(len(x), size=(2000, len(x)))
-    def report(values):
-        return dict(estimate=float(values.mean()), ci95=np.quantile(values[idx].mean(axis=1), [.025, .975]).tolist())
-    return dict(accuracy=report(x[:, 0]), gap=report(x[:, 1]-budget),
-                delta_accuracy=report(x[:, 0]-y[:, 0]), delta_length=report(x[:, 1]-y[:, 1]))
-
-
 def compare(seed, split, smoke):
     chosen = selection()
     budget = chosen["budget"]
@@ -92,10 +74,7 @@ def compare(seed, split, smoke):
         metrics = read(folder / "metrics.json")
         if metrics["selection"] != chosen:
             raise ValueError("Evaluation protocol mismatch.")
-        rows = read(folder / "draws.json")
-        reference = read(target / (winner or "base") / "draws.json")
-        ci = intervals(rows, reference, budget, seed)
-        result["arms"][arm] = dict(metrics=metrics, paired_reference=winner or "base", uncertainty=ci)
+        result["arms"][arm] = dict(metrics=metrics)
         if arm != "base":
             steps = read(runs / arm / "steps.json")
             run = read(runs / arm / "result.json")

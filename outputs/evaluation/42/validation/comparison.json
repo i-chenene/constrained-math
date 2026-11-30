@@ -104,37 +104,6 @@
           "config": "aee98975f963bd259bd944068cae31795b4bff4e07ccc36ad8ab82cde455ce12",
           "data": "ee4da00a2f05f0d7a20fbe6c2fc3d93adc791a99909e97709e9df8ae8c981da9"
         }
-      },
-      "paired_reference": "fixed01",
-      "uncertainty": {
-        "accuracy": {
-          "estimate": 0.2734375,
-          "ci95": [
-            0.210888671875,
-            0.3359375
-          ]
-        },
-        "gap": {
-          "estimate": 1.590234375,
-          "ci95": [
-            0.7638671874999998,
-            2.52783203125
-          ]
-        },
-        "delta_accuracy": {
-          "estimate": 0.005859375,
-          "ci95": [
-            -0.033203125,
-            0.048828125
-          ]
-        },
-        "delta_length": {
-          "estimate": 3.703125,
-          "ci95": [
-            2.78505859375,
-            4.6524414062499995
-          ]
-        }
       }
     },
     "accuracy": {
@@ -214,37 +183,6 @@
           },
           "config": "aee98975f963bd259bd944068cae31795b4bff4e07ccc36ad8ab82cde455ce12",
           "data": "ee4da00a2f05f0d7a20fbe6c2fc3d93adc791a99909e97709e9df8ae8c981da9"
-        }
-      },
-      "paired_reference": "fixed01",
-      "uncertainty": {
-        "accuracy": {
-          "estimate": 0.380859375,
-          "ci95": [
-            0.302734375,
-            0.458984375
-          ]
-        },
-        "gap": {
-          "estimate": 0.7132812499999996,
-          "ci95": [
-            -0.05429687500000019,
-            1.5747070312499996
-          ]
-        },
-        "delta_accuracy": {
-          "estimate": 0.11328125,
-          "ci95": [
-            0.06640625,
-            0.1640625
-          ]
-        },
-        "delta_length": {
-          "estimate": 2.826171875,
-          "ci95": [
-            1.980322265625,
-            3.7441894531249997
-          ]
         }
       },
       "training": {
@@ -332,37 +270,6 @@
           "data": "ee4da00a2f05f0d7a20fbe6c2fc3d93adc791a99909e97709e9df8ae8c981da9"
         }
       },
-      "paired_reference": "fixed01",
-      "uncertainty": {
-        "accuracy": {
-          "estimate": 0.267578125,
-          "ci95": [
-            0.19921875,
-            0.33984375
-          ]
-        },
-        "gap": {
-          "estimate": -2.1128906249999995,
-          "ci95": [
-            -2.3296874999999995,
-            -1.8374023437500004
-          ]
-        },
-        "delta_accuracy": {
-          "estimate": 0.0,
-          "ci95": [
-            0.0,
-            0.0
-          ]
-        },
-        "delta_length": {
-          "estimate": 0.0,
-          "ci95": [
-            0.0,
-            0.0
-          ]
-        }
-      },
       "training": {
         "seconds": 257.70046479999974,
         "peak_allocated_mib": 1133.0185546875,
@@ -446,37 +353,6 @@
           },
           "config": "aee98975f963bd259bd944068cae31795b4bff4e07ccc36ad8ab82cde455ce12",
           "data": "ee4da00a2f05f0d7a20fbe6c2fc3d93adc791a99909e97709e9df8ae8c981da9"
-        }
-      },
-      "paired_reference": "fixed01",
-      "uncertainty": {
-        "accuracy": {
-          "estimate": 0.248046875,
-          "ci95": [
-            0.177734375,
-            0.31840820312499973
-          ]
-        },
-        "gap": {
-          "estimate": -2.1324218749999995,
-          "ci95": [
-            -2.4469726562499994,
-            -1.728125
-          ]
-        },
-        "delta_accuracy": {
-          "estimate": -0.01953125,
-          "ci95": [
-            -0.048828125,
-            0.0078125
-          ]
-        },
-        "delta_length": {
-          "estimate": -0.01953125,
-          "ci95": [
-            -0.44140625,
-            0.44731445312499973
-          ]
         }
       },
       "training": {
@@ -564,37 +440,6 @@
           "data": "ee4da00a2f05f0d7a20fbe6c2fc3d93adc791a99909e97709e9df8ae8c981da9"
         }
       },
-      "paired_reference": "fixed01",
-      "uncertainty": {
-        "accuracy": {
-          "estimate": 0.255859375,
-          "ci95": [
-            0.189404296875,
-            0.32231445312499973
-          ]
-        },
-        "gap": {
-          "estimate": -2.3570312499999995,
-          "ci95": [
-            -2.4957519531249996,
-            -2.2027343749999995
-          ]
-        },
-        "delta_accuracy": {
-          "estimate": -0.01171875,
-          "ci95": [
-            -0.03515625,
-            0.01171875
-          ]
-        },
-        "delta_length": {
-          "estimate": -0.244140625,
-          "ci95": [
-            -0.539208984375,
-            -0.029296875
-          ]
-        }
-      },
       "training": {
         "seconds": 238.5526680999992,
         "peak_allocated_mib": 1133.0185546875,
@@ -678,37 +523,6 @@
           },
           "config": "aee98975f963bd259bd944068cae31795b4bff4e07ccc36ad8ab82cde455ce12",
           "data": "ee4da00a2f05f0d7a20fbe6c2fc3d93adc791a99909e97709e9df8ae8c981da9"
-        }
-      },
-      "paired_reference": "fixed01",
-      "uncertainty": {
-        "accuracy": {
-          "estimate": 0.267578125,
-          "ci95": [
-            0.197265625,
-            0.337890625
-          ]
-        },
-        "gap": {
-          "estimate": -2.3667968749999995,
-          "ci95": [
-            -2.4800781249999995,
-            -2.2496093749999995
-          ]
-        },
-        "delta_accuracy": {
-          "estimate": 0.0,
-          "ci95": [
-            -0.0234375,
-            0.0234375
-          ]
-        },
-        "delta_length": {
-          "estimate": -0.25390625,
-          "ci95": [
-            -0.541015625,
-            -0.0625
-          ]
         }
       },
       "training": {

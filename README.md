@@ -1,128 +1,71 @@
 # ConstrainedMath
 
-I built ConstrainedMath to understand one idea from Weiqin Chen et al.’s 2025 paper, *ConstrainedSQL: Training LLMs for Text2SQL via Constrained Reinforcement Learning*. When a model keeps missing a constraint, can we let the training loop learn how much that constraint should count? I reproduced the primal-dual update on a task I could check exactly and run on my RTX 3060 Ti. Qwen2.5-0.5B-Instruct solves arithmetic problems, and each extra token has a price. [Original paper](https://arxiv.org/abs/2511.09693)
+I built ConstrainedMath to understand one idea from Weiqin Chen et al.'s 2025 paper, [*ConstrainedSQL: Training LLMs for Text2SQL via Constrained Reinforcement Learning*](https://arxiv.org/abs/2511.09693). When a model keeps missing a constraint, can we let the training loop learn how much that constraint should count? I reproduced the primal-dual update on a task I could check exactly and run on my RTX 3060 Ti. Qwen2.5-0.5B-Instruct solves arithmetic problems, and each extra token has a price.
 
 ## What I took from ConstrainedSQL
 
-Chen et al. reward a SQL query when it returns the correct result. They also track properties such as whether the query executes and whether the response is long enough. Each constraint gets its own Lagrange multiplier. Two panels from their training curves show why those signals are worth measuring separately.
+Chen et al. reward a SQL query when it returns the correct result. They also add constraints, such as whether the query executes and whether the response is long enough, and each constraint gets its own Lagrange multiplier that is updated during training.
 
-| SQL result reward | Length constraint satisfaction |
-|:---:|:---:|
-| <img src="https://arxiv.org/html/2511.09693v1/result.svg" width="270" alt="ConstrainedSQL Figure 1a, SQL result reward during training"> | <img src="https://arxiv.org/html/2511.09693v1/length.svg" width="270" alt="ConstrainedSQL Figure 1d, satisfaction of the minimum response length during training"> |
+I keep a single constraint and flip its direction: the mean number of generated tokens has to stay under a budget. Each answer is scored as
 
-*Chen et al. (2025), Figure 1(a, d), hosted on arXiv. The right panel tracks how often responses satisfy the paper’s length criterion.* [Full figure and caption](https://arxiv.org/html/2511.09693v1#S4.F1)
+```
+reward = correct - price * (tokens / budget - 1)
+```
 
-In my version, the length constraint goes in the other direction. I check the final number using exact arithmetic and count how many tokens the model generates. It can spend more tokens on a difficult problem if it saves enough on easier ones. I compare a price learned during training with three fixed prices and an accuracy-only baseline. LACONIC studies this question directly on reasoning models. Here I use a linear cost so that every extra token has the same marginal price within a rollout batch. [LACONIC](https://arxiv.org/html/2602.14468v1) · [Derivation and protocol](THEORY.md)
+and after each optimizer step the adaptive price follows the mean length of the batch:
+
+```
+price = max(0, price + 0.05 * (mean_tokens / budget - 1))
+```
+
+The cost is linear, so the model can spend more tokens on a hard problem if it saves enough on easier ones. [LACONIC](https://arxiv.org/abs/2602.14468) studies the same question on reasoning models, but only charges for tokens above the budget. I compare the adaptive price with three fixed prices (0.1, 0.3 and 1.0) and an accuracy-only baseline.
 
 ## Five-arm validation results
 
-Each arm used 64 optimizer steps, the same training prompts and seed 42. Validation sampled four answers to each of 128 held-out problems. The budget was 8.8453 generated tokens on average.
+Each arm used 64 optimizer steps, the same training prompts and seed 42. Validation sampled four answers to each of 128 held-out problems, and the budget was 8.85 tokens.
 
 ![Correct answers and mean tokens for each policy. The vertical line marks the token budget.](outputs/evaluation/42/validation/accuracy_length.png)
 
-Training on accuracy alone gave 195 correct answers out of 512, up from 140 for the original model. Its answers averaged 9.56 tokens, above the budget of 8.85.
+Training on accuracy alone gave 195 correct answers out of 512, up from 140 for the original model. Its answers averaged 9.56 tokens, above the budget. The adaptive run and the best fixed price (0.1) both solved 137 out of 512, with 6.48 and 6.73 tokens per answer. On this seed, both methods shortened the answers and neither improved accuracy over the original model. All the numbers are in [comparison.json](outputs/evaluation/42/validation/comparison.json).
 
-The adaptive run and the best fixed price (0.1) both solved 137 out of 512. The adaptive run used 6.48 tokens per answer on average and the fixed price used 6.73. On this seed, both methods shortened the answers and neither improved accuracy over the original model. [Validation results](outputs/evaluation/42/validation/comparison.json) · [Accuracy versus length](outputs/evaluation/42/validation/tradeoff.pdf)
+![Adaptive multiplier over 64 updates, with a separate batch length trace for each training run.](outputs/evaluation/42/validation/training.png)
 
-## Local pilot
+The adaptive price peaks at 0.16 around step 22, then drops back to zero and stays there from step 45, once the batches are well under the budget ([step log](outputs/runs/42/adaptive/steps.json)).
 
-![Calibration by number of arithmetic operations, showing accuracy, groups with mixed correctness, and cap hits at 64 and 128 tokens.](outputs/figures/calibration.png)
+## Setup
 
-*The middle panel helped me judge whether GRPO had anything to learn from. A mixed group contains both correct and incorrect answers to the same question. At three operations, the initial model almost always got all four attempts wrong. The right panel uses a smaller scale. With a cap of 128, every answer ended before the cap.*
-
-The first local run used a GeForce RTX 3060 Ti (8 GiB), native Windows, CUDA-enabled PyTorch 2.8.0 and BF16 LoRA. Calibration used 128 problems at each cap.
-
-| Cap | Correct / 512 | Mean tokens | Mean tokens if correct | Mixed groups / 128 | Cap hits | Seconds | Peak allocated / reserved (MiB) |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 64 | 151 | 11.06 | 7.32 | 33 | 12 | 53.7 | 1083 / 1182 |
-| 128 | 148 | 10.96 | 7.68 | 40 | 0 | 60.2 | 1103 / 1182 |
-
-The registered rule selected all three difficulties, cap 64 and a mean budget of 8.8453125 tokens. At this cap, 143 correct draws fit individually within the budget. The one-, two- and three-operation accuracies were 125/172, 25/172 and 1/168. The verifier rejected 63/512 draws as unparseable, including a correct answer to 4 + 13 written as a prose sentence. Most correct outputs were short final answers. This pilot measures answer accuracy and visible length.
-
-The two-step adaptive smoke run used 11.95 s including checkpoint handling within the training sessions, with peaks of 1026 MiB allocated and 1106 MiB reserved. The first step had eight wrong answers and zero reward gradient. Its mean length of 12.625 raised the price from 0 to 0.0213655. After checkpoint reload the second step averaged 7.875 tokens, reducing the price to 0.0158806. Its pre-clipping gradient norm was 2.3144 and 48 of 96 adapter tensors changed. These timings exclude process startup and model loading. [Calibration figure](outputs/figures/calibration.pdf) · [Smoke step log](outputs/smoke/42/adaptive/steps.json)
-
-On the validation split, the base model scored 140/512 at 10.44 tokens and the smoke adapter scored 141/512 at 11.18 tokens. Both mean lengths exceeded the budget. [Smoke validation comparison](outputs/smoke-evaluation/42/validation/comparison.json) · [Training trace](outputs/smoke-evaluation/42/validation/training.pdf)
+- Problems are arithmetic expressions with one to three operations (+, -, *, /) on integers from 1 to 20. No expression appears twice, even with the operands of + or * reordered or regrouped. The splits hold 128 calibration, 512 train, 128 validation and 256 test problems.
+- An answer counts if its final number is exactly right: an integer, fraction or decimal, alone or after `Final answer:`.
+- The budget was fixed before training at 0.8 times the original model's mean length on the calibration split (11.06 tokens), with a 64-token cap.
+- Training uses GRPO from TRL 0.24.0 with LoRA rank 8, two prompts with four answers each per step, no KL penalty and sampling at temperature 1.
+- Everything ran on an RTX 3060 Ti (8 GB) under native Windows. Each run took about four to five minutes, and PyTorch's peak reserved memory stayed under 1.5 GiB. A two-step smoke run with a checkpoint reload ([outputs/smoke](outputs/smoke/42/adaptive/steps.json)) matches the first two steps of the full adaptive run.
 
 ## Run on Windows
 
-The uv lock targets Windows x64, Python 3.11 and the CUDA 12.8 build of PyTorch. Run these PowerShell commands from the repository root. Model loading uses the pinned Hugging Face revision and the local Hub cache, or a snapshot under `outputs/model/<revision>/`.
+The uv lock targets Windows x64, Python 3.11 and the CUDA 12.8 build of PyTorch, and the code needs a CUDA GPU with BF16 support. `outputs/` already contains the splits, the calibration and the seed 42 results (logs and metrics, not the adapters), so use a new seed to rerun the comparison:
 
 ```powershell
 uv sync --locked
-uv run python -m unittest -v
-uv run python -m cm.data
-uv run python -m cm.evaluate calibrate
-uv run python -m cm.compare calibration
-```
-
-Calibration samples four answers per question at caps 64 and 128. Selection tries the smallest cap first, then the widest eligible mix of difficulty levels, with lexicographic order to break ties. It requires at least one correct completion within the proposed budget. The selected mix is applied to every split. Inspect the saved draws and parser failures alongside the summary before training.
-
-### Smoke test with checkpoint recovery
-
-```powershell
-uv run python -m cm.train --arm adaptive --smoke --pause-after-one
-uv run python -m cm.train --arm adaptive --smoke --resume outputs/smoke/42/adaptive/checkpoint-1
-foreach ($arm in 'base','adaptive') {
-    uv run python -m cm.evaluate evaluate --arm $arm --smoke
-}
-uv run python -m cm.compare validation --smoke
-```
-
-The smoke test stops after two optimizer steps. Its files are separate from the 64-step runs. On an existing machine that already has the smoke outputs, use another explicitly recorded seed with `--seed` on all four commands and adjust the checkpoint path.
-
-### Five full runs
-
-These commands use the saved calibration decision. The base evaluation provides step zero for the accuracy-only comparison. Check its validation progress and gradient norms before interpreting constrained runs.
-
-```powershell
-$seed = 42
+$seed = 43
 uv run python -m cm.evaluate evaluate --arm base --seed $seed
 foreach ($arm in 'accuracy','fixed01','fixed03','fixed10','adaptive') {
     uv run python -m cm.train --arm $arm --seed $seed
-    if ($LASTEXITCODE) { throw "Training failed for $arm" }
     uv run python -m cm.evaluate evaluate --arm $arm --seed $seed
-    if ($LASTEXITCODE) { throw "Validation failed for $arm" }
 }
 uv run python -m cm.compare validation --seed $seed
 ```
 
-Read `outputs/evaluation/42/validation/comparison.json` before opening the test split. It selects the most accurate feasible fixed arm on validation (shorter mean breaks a tie). A null choice means the grid failed to bracket the budget. Any revised grid or protocol requires a separately recorded campaign. After freezing choices, run:
-
-```powershell
-foreach ($arm in 'base','accuracy','fixed01','fixed03','fixed10','adaptive') {
-    uv run python -m cm.evaluate evaluate --split test --arm $arm --seed $seed
-    if ($LASTEXITCODE) { throw "Test evaluation failed for $arm" }
-}
-uv run python -m cm.compare test --seed $seed
-```
-
-For additional paired seeds, repeat the full commands with e.g. 43 and 44. Keep the original calibration decision. Resume an interrupted training run with `--resume outputs/runs/42/adaptive/checkpoint-16` using its own arm, seed and last complete checkpoint.
+To start from scratch, run `cm.data`, `cm.evaluate calibrate` and `cm.compare calibration` first. I haven't used the test split yet: the fixed price to compare against is picked on validation, then each arm is evaluated once with `--split test`.
 
 ## Code and outputs
 
 | Path | Purpose |
 |---|---|
-| `cm/data.py`, `cm/rewards.py` | Canonical arithmetic splits, exact answer parser, token counting and projected dual step |
-| `cm/model.py`, `cm/common.py` | Frozen model revision, LoRA, decoder, configuration and JSON I/O |
-| `cm/evaluate.py` | Calibration and four-draw evaluation with per-problem records |
-| `cm/train.py` | TRL training, step-level statistics and dual checkpoint state |
-| `cm/compare.py` | Calibration plot, trade-off plot, training traces and validation summaries |
-| `outputs/data`, `outputs/calibration` | Generated splits, raw calibration draws, metrics and selected budget |
-| `outputs/runs/<seed>/<arm>` | Per-step logs, checkpoints, final adapter and timings |
-| `outputs/evaluation/<seed>/<split>` | Raw outputs, uncertainty and comparison figures |
-| `outputs/smoke`, `outputs/smoke-evaluation` | Hardware and pipeline verification only |
-
-The task accepts a bare signed integer, fraction or finite decimal, or the same value following a unique terminal “Final answer:” marker. A correct final number earns credit even after invalid working. Strict parsing can reject mathematically correct text. Canonical keys group operand permutations of addition and multiplication, including regrouping. Different expressions may legitimately have the same numerical answer.
-
-## Training details
-
-![Adaptive multiplier over 64 updates, with a separate batch length trace for each training run.](outputs/evaluation/42/validation/training.png)
-
-*The lower panels show batch lengths on the same scale. The dotted line marks the budget. Its first batch averaged 12.625 tokens against a budget of 8.8453, so the price rose from zero to 0.0214. The next batch averaged 7.875 and the price fell to 0.0159. Each move uses all eight sampled lengths, including the wrong answers.* [Adaptive step log](outputs/runs/42/adaptive/steps.json)
-
-The policy samples categorically at temperature one from the full vocabulary with a single tokenizer EOS. The model card's sampling overrides are cleared for training and evaluation. Peak allocated and reserved memory are PyTorch allocator counters. They exclude driver allocations and other Windows processes.
-
-In the pinned TRL 0.24.0 source, `_generate_single_turn` on the Transformers path strips the prompt and masks through the first EOS. `_calculate_rewards` receives those unpadded IDs. TRL computes group sample standard deviation on the combined scalar score and divides centered scores by that deviation plus 0.0001. The explicit GRPO loss averages within each completion. Eight draws are scored together and consumed in eight gradient microsteps. One optimizer-step callback consumes their mean length. Only this callback changes the price. Every Trainer checkpoint includes `dual.json` with the matching price, step history and protocol signature. The sampler, optimizer and RNG use the standard Trainer checkpoint. [TRL v0.24.0 implementation](https://github.com/huggingface/trl/blob/v0.24.0/trl/trainer/grpo_trainer.py)
-
-
-Figures use the Space Grotesk typography, color palette and Matplotlib profile from the research report. The font license is bundled in `styles/fonts/`. Each plot is exported as PNG, PDF and SVG from saved metrics.
+| `experiment.toml` | Model revision, budget rule, prices and training settings |
+| `cm/data.py` | Arithmetic problems and splits |
+| `cm/rewards.py` | Answer parser, token count, reward and price update |
+| `cm/model.py`, `cm/common.py` | Model loading, LoRA, sampling settings and JSON helpers |
+| `cm/evaluate.py` | Calibration and evaluation with four answers per problem |
+| `cm/train.py` | GRPO training, with a callback that updates the price after each step |
+| `cm/compare.py` | Figures and `comparison.json` |
+| `outputs/` | Splits, calibration, training logs, evaluation draws and metrics |
