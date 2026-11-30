@@ -1,6 +1,6 @@
 # ConstrainedMath
 
-I built ConstrainedMath to understand one idea from Weiqin Chen et al.’s 2025 paper, *ConstrainedSQL: Training LLMs for Text2SQL via Constrained Reinforcement Learning*. When a model keeps missing a constraint, can we let the training loop learn how much that constraint should count? I reproduced the primal–dual update on a task I could check exactly and run on my RTX 3060 Ti. Qwen2.5-0.5B-Instruct solves arithmetic problems, and each extra token has a price. [Original paper](https://arxiv.org/abs/2511.09693)
+I built ConstrainedMath to understand one idea from Weiqin Chen et al.’s 2025 paper, *ConstrainedSQL: Training LLMs for Text2SQL via Constrained Reinforcement Learning*. When a model keeps missing a constraint, can we let the training loop learn how much that constraint should count? I reproduced the primal-dual update on a task I could check exactly and run on my RTX 3060 Ti. Qwen2.5-0.5B-Instruct solves arithmetic problems, and each extra token has a price. [Original paper](https://arxiv.org/abs/2511.09693)
 
 ## What I took from ConstrainedSQL
 
@@ -12,32 +12,23 @@ Chen et al. reward a SQL query when it returns the correct result. They also tra
 
 *Chen et al. (2025), Figure 1(a, d), hosted on arXiv. The right panel tracks how often responses satisfy the paper’s length criterion.* [Full figure and caption](https://arxiv.org/html/2511.09693v1#S4.F1)
 
-In my version, the length constraint goes in the other direction. The model earns one point for a correct final number and has a budget on **average** completion length. It can spend more tokens on a difficult problem if it saves enough on easier ones. I compare a price learned during training with three fixed prices and an accuracy-only baseline. LACONIC studies this question directly on reasoning models. Here I use a linear cost so that every extra token has the same marginal price within a rollout batch. [LACONIC](https://arxiv.org/html/2602.14468v1) · [Derivation and protocol](THEORY.md)
+In my version, the length constraint goes in the other direction. I check the final number using exact arithmetic and count how many tokens the model generates. It can spend more tokens on a difficult problem if it saves enough on easier ones. I compare a price learned during training with three fixed prices and an accuracy-only baseline. LACONIC studies this question directly on reasoning models. Here I use a linear cost so that every extra token has the same marginal price within a rollout batch. [LACONIC](https://arxiv.org/html/2602.14468v1) · [Derivation and protocol](THEORY.md)
 
 ## Five-arm validation results
 
 Each arm used 64 optimizer steps, the same training prompts and seed 42. Validation sampled four answers to each of 128 held-out problems. The budget was 8.8453 generated tokens on average.
 
-![Validation accuracy versus mean generated tokens for the initial model and five training arms, with the budget marked by a vertical line.](outputs/evaluation/42/validation/accuracy_length.png)
+![Correct answers and mean tokens for each policy. The vertical line marks the token budget.](outputs/evaluation/42/validation/accuracy_length.png)
 
-*Points to the left of the dashed line meet the budget. Training on accuracy alone solved the most problems. Among the policies within budget, the adaptive price and the fixed price of 0.1 each gave 137 correct answers.*
+Training on accuracy alone gave 195 correct answers out of 512, up from 140 for the original model. Its answers averaged 9.56 tokens, above the budget of 8.85.
 
-| Policy | Correct / 512 | Accuracy | Mean tokens | Within budget |
-|---|---:|---:|---:|:---:|
-| Initial | 140 | 27.34% | 10.44 | No |
-| Accuracy only | 195 | 38.09% | 9.56 | No |
-| Fixed 0.1 | 137 | 26.76% | 6.73 | Yes |
-| Fixed 0.3 | 127 | 24.80% | 6.71 | Yes |
-| Fixed 1.0 | 131 | 25.59% | 6.49 | Yes |
-| Adaptive | 137 | 26.76% | 6.48 | Yes |
-
-Validation selected the fixed price 0.1. The adaptive arm tied its observed accuracy and used 0.254 fewer tokens per answer. The paired 95% prompt-bootstrap intervals were [−2.34, +2.34] percentage points for accuracy and [−0.541, −0.063] tokens for length. These intervals describe variation across validation problems for one training seed. The same split selected the fixed comparator. Test evaluation is pending. [Per-problem draws and comparison](outputs/evaluation/42/validation/comparison.json) · [Accuracy versus length](outputs/evaluation/42/validation/accuracy_length.pdf) · [Price and length by step](outputs/evaluation/42/validation/training.pdf)
+The adaptive run and the best fixed price (0.1) both solved 137 out of 512. The adaptive run used 6.48 tokens per answer on average and the fixed price used 6.73. On this seed, both methods shortened the answers and neither improved accuracy over the original model. [Validation results](outputs/evaluation/42/validation/comparison.json) · [Accuracy versus length](outputs/evaluation/42/validation/tradeoff.pdf)
 
 ## Local pilot
 
 ![Calibration by number of arithmetic operations, showing accuracy, groups with mixed correctness, and cap hits at 64 and 128 tokens.](outputs/figures/calibration.png)
 
-*The middle panel helped me judge whether GRPO had anything to learn from. A mixed group contains both correct and incorrect answers to the same question. At three operations, the initial model almost always got all four attempts wrong.*
+*The middle panel helped me judge whether GRPO had anything to learn from. A mixed group contains both correct and incorrect answers to the same question. At three operations, the initial model almost always got all four attempts wrong. The right panel uses a smaller scale. With a cap of 128, every answer ended before the cap.*
 
 The first local run used a GeForce RTX 3060 Ti (8 GiB), native Windows, CUDA-enabled PyTorch 2.8.0 and BF16 LoRA. Calibration used 128 problems at each cap.
 
@@ -50,7 +41,7 @@ The registered rule selected all three difficulties, cap 64 and a mean budget of
 
 The two-step adaptive smoke run used 11.95 s including checkpoint handling within the training sessions, with peaks of 1026 MiB allocated and 1106 MiB reserved. The first step had eight wrong answers and zero reward gradient. Its mean length of 12.625 raised the price from 0 to 0.0213655. After checkpoint reload the second step averaged 7.875 tokens, reducing the price to 0.0158806. Its pre-clipping gradient norm was 2.3144 and 48 of 96 adapter tensors changed. These timings exclude process startup and model loading. [Calibration figure](outputs/figures/calibration.pdf) · [Smoke step log](outputs/smoke/42/adaptive/steps.json)
 
-On the validation split, the base model scored 140/512 at 10.44 tokens and the smoke adapter scored 141/512 at 11.18 tokens. The paired prompt-bootstrap interval for the accuracy difference was −2.93 to +3.32 percentage points. Both mean lengths exceeded the budget. [Smoke validation comparison](outputs/smoke-evaluation/42/validation/comparison.json) · [Training trace](outputs/smoke-evaluation/42/validation/training.pdf)
+On the validation split, the base model scored 140/512 at 10.44 tokens and the smoke adapter scored 141/512 at 11.18 tokens. Both mean lengths exceeded the budget. [Smoke validation comparison](outputs/smoke-evaluation/42/validation/comparison.json) · [Training trace](outputs/smoke-evaluation/42/validation/training.pdf)
 
 ## Run on Windows
 
@@ -115,7 +106,7 @@ For additional paired seeds, repeat the full commands with e.g. 43 and 44. Keep 
 | `cm/model.py`, `cm/common.py` | Frozen model revision, LoRA, decoder, configuration and JSON I/O |
 | `cm/evaluate.py` | Calibration and four-draw evaluation with per-problem records |
 | `cm/train.py` | TRL training, step-level statistics and dual checkpoint state |
-| `cm/compare.py` | Calibration plot, trade-off plot, training traces and paired prompt bootstrap intervals |
+| `cm/compare.py` | Calibration plot, trade-off plot, training traces and validation summaries |
 | `outputs/data`, `outputs/calibration` | Generated splits, raw calibration draws, metrics and selected budget |
 | `outputs/runs/<seed>/<arm>` | Per-step logs, checkpoints, final adapter and timings |
 | `outputs/evaluation/<seed>/<split>` | Raw outputs, uncertainty and comparison figures |
@@ -125,9 +116,9 @@ The task accepts a bare signed integer, fraction or finite decimal, or the same 
 
 ## Training details
 
-![Token price and observed batch mean length over 64 optimizer steps for all five training arms.](outputs/evaluation/42/validation/training.png)
+![Adaptive multiplier over 64 updates, with a separate batch length trace for each training run.](outputs/evaluation/42/validation/training.png)
 
-*Follow the adaptive curve across the two panels. Its first batch averaged 12.625 tokens against a budget of 8.8453, so the price rose from zero to 0.0214. The next batch averaged 7.875 and the price fell to 0.0159. Each move uses all eight sampled lengths, including the wrong answers.* [Adaptive step log](outputs/runs/42/adaptive/steps.json)
+*The lower panels show batch lengths on the same scale. The dotted line marks the budget. Its first batch averaged 12.625 tokens against a budget of 8.8453, so the price rose from zero to 0.0214. The next batch averaged 7.875 and the price fell to 0.0159. Each move uses all eight sampled lengths, including the wrong answers.* [Adaptive step log](outputs/runs/42/adaptive/steps.json)
 
 The policy samples categorically at temperature one from the full vocabulary with a single tokenizer EOS. The model card's sampling overrides are cleared for training and evaluation. Peak allocated and reserved memory are PyTorch allocator counters. They exclude driver allocations and other Windows processes.
 

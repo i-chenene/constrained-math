@@ -12,14 +12,15 @@ ARMS = {
     "base": ("Initial policy", "#555555", "x"),
     "accuracy": ("Accuracy only", "#1f77b4", "o"),
     "fixed01": ("Fixed 0.1", "#e8709b", "^"),
-    "fixed03": ("Fixed 0.3", "#c05a00", "v"),
-    "fixed10": ("Fixed 1.0", "#d62728", "D"),
+    "fixed03": ("Fixed 0.3", "#c65982", "v"),
+    "fixed10": ("Fixed 1.0", "#984060", "D"),
     "adaptive": ("Adaptive", "#4b2e83", "s"),
 }
 
 
 def finish(fig, path):
-    fig.tight_layout()
+    if not fig.get_constrained_layout():
+        fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     for suffix in [".pdf", ".png", ".svg"]:
         fig.savefig(path.with_suffix(suffix), bbox_inches="tight")
@@ -27,16 +28,21 @@ def finish(fig, path):
 
 
 def calibration():
-    fig, axes = plt.subplots(1, 3, figsize=(6.5, 2.35), sharey=True)
-    for cap in CFG["caps"]:
+    fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.45))
+    for j, cap in enumerate(CFG["caps"]):
         data = read(OUT / f"calibration/{cap}/metrics.json")
-        for axis, metric, title in zip(axes, ["accuracy", "mixed", "cap_rate"],
-                                      ["Answer accuracy", "Mixed-correctness groups", "Cap hits"]):
-            axis.plot([1, 2, 3], [data[str(i)][metric] for i in (1, 2, 3)],
-                      marker="o" if cap == 64 else "s", label=f"{cap} tokens")
-            axis.set(title=title, xlabel="Operations", xticks=[1, 2, 3], ylim=(-0.03, 1.03))
-    axes[0].set_ylabel("Fraction")
-    axes[-1].legend()
+        for ax, metric, title in zip(axes, ["accuracy", "mixed", "cap_rate"],
+                                     ["Correct answers", "Mixed groups", "Reached token cap"]):
+            levels = np.arange(1, 4)
+            ax.bar(levels + (j - 0.5) * 0.34, [100 * data[str(i)][metric] for i in levels],
+                   width=0.32, color=["#1f77b4", "#e8709b"][j], label=f"Cap {cap}")
+            ax.set(xticks=levels, xlabel="Operations", title=title)
+            ax.grid(axis="x", visible=False)
+            ax.yaxis.set_major_formatter("{x:g}%")
+    for ax in axes[:2]:
+        ax.set_ylim(0, 80)
+    axes[-1].set_ylim(0, 5)
+    axes[0].legend()
     finish(fig, OUT / "figures/calibration.png")
 
 
@@ -80,8 +86,7 @@ def compare(seed, split, smoke):
     else:
         winner = max(feasible, key=lambda a: (val[a]["accuracy"], -val[a]["length"])) if feasible else None
     result = dict(seed=seed, validation_fixed_choice=winner, budget=budget, selection=chosen, arms={})
-    fig, ax = plt.subplots(figsize=(4.3, 2.65))
-    dynamics, axes = plt.subplots(2, 1, figsize=(5.2, 3.4), sharex=True)
+    traces = {}
     for arm in ["base", *arms]:
         folder = target / arm
         metrics = read(folder / "metrics.json")
@@ -89,38 +94,71 @@ def compare(seed, split, smoke):
             raise ValueError("Evaluation protocol mismatch.")
         rows = read(folder / "draws.json")
         reference = read(target / (winner or "base") / "draws.json")
-        obs = metrics["all"]
         ci = intervals(rows, reference, budget, seed)
         result["arms"][arm] = dict(metrics=metrics, paired_reference=winner or "base", uncertainty=ci)
-        name, color, marker = ARMS[arm]
-        def errors(key):
-            low, high = ci[key]["ci95"]
-            center = ci[key]["estimate"]
-            return [[center-low], [high-center]]
-        ax.errorbar(obs["length"], obs["accuracy"], xerr=errors("gap"), yerr=errors("accuracy"),
-                    label=name, color=color, marker=marker, capsize=2, linestyle="none")
         if arm != "base":
             steps = read(runs / arm / "steps.json")
             run = read(runs / arm / "result.json")
             result["arms"][arm]["training"] = {
                 key: run[key] for key in ("seconds", "peak_allocated_mib", "peak_reserved_mib")
             }
-            indices = [r["step"] for r in steps]
-            axes[0].plot([0, *indices], [steps[0]["price"], *(r["next_price"] for r in steps)],
-                         marker=marker, color=color, label=name)
-            axes[1].plot(indices, [r["length"] for r in steps], marker=marker, color=color)
-    axes[1].axhline(budget, color="grey", linestyle="--")
-    axes[0].set_ylabel("Token price per budget")
-    axes[1].set(ylabel="Mean generated tokens", xlabel="Optimizer step")
-    axes[0].legend()
-    ax.axvline(budget, color="grey", linestyle="--", label="Budget")
-    label = "Smoke test" if smoke else split.capitalize()
-    ax.set(xlabel="Mean generated tokens", ylabel="Answer accuracy", title=f"{label} · {split} · seed {seed}")
-    ax.legend()
+            traces[arm] = steps
     save(target / "comparison.json", result)
-    finish(fig, target / "accuracy_length.png")
-    finish(dynamics, target / "training.png")
+    plot_comparison(result["arms"], budget, target)
+    plot_training(traces, budget, target)
     print("Validation fixed choice:", winner)
+
+
+def plot_comparison(results, budget, target):
+    fig, axes = plt.subplots(1, 2, sharey=True, figsize=(7.1, 2.9))
+    plane, scatter = plt.subplots(figsize=(4.8, 2.8))
+    for y, (arm, result) in enumerate(results.items()):
+        name, color, marker = ARMS[arm]
+        obs = result["metrics"]["all"]
+        for ax, value, label in zip(axes, [obs["accuracy"] * 100, obs["length"]],
+                                    [f'{obs["correct_count"]}/{obs["draws"]}', f'{obs["length"]:.2f}']):
+            ax.barh(y, value, height=0.46, color=color)
+            ax.annotate(label, (value, y), xytext=(4, 0), textcoords="offset points", va="center")
+        scatter.plot(obs["length"], 100 * obs["accuracy"], marker=marker, color=color,
+                     linestyle="none", label=name)
+    axes[0].set_yticks(range(len(results)), [ARMS[a][0] for a in results])
+    axes[0].invert_yaxis()
+    axes[0].set_title("Correct answers")
+    axes[0].xaxis.set_major_formatter("{x:g}%")
+    axes[1].set_title(f"Mean tokens (budget {budget:.2f})")
+    axes[1].axvline(budget, color="#555555", linestyle=":", linewidth=1)
+    for ax in axes:
+        ax.set_xlim(0, ax.get_xlim()[1] * 1.24)
+        ax.grid(axis="y", visible=False)
+    scatter.axvline(budget, color="#555555", linestyle=":", label="Budget")
+    scatter.set(xlabel="Mean generated tokens", ylabel="Accuracy (%)")
+    scatter.legend(loc="center left", bbox_to_anchor=(1, 0.5))
+    finish(plane, target / "tradeoff.png")
+    finish(fig, target / "accuracy_length.png")
+
+
+def plot_training(traces, budget, target):
+    fig = plt.figure(figsize=(7.1, 3.75), layout="constrained")
+    grid = fig.add_gridspec(2, len(traces))
+    price = fig.add_subplot(grid[0, :])
+    adaptive = traces["adaptive"]
+    price.step([0] + [r["step"] for r in adaptive],
+               [adaptive[0]["price"]] + [r["next_price"] for r in adaptive],
+               where="post", color=ARMS["adaptive"][1])
+    price.set(title="Adaptive multiplier after each update", ylabel="Token price",
+              xlim=(0, len(adaptive)))
+    top = max(r["length"] for rows in traces.values() for r in rows) * 1.08
+    for i, (arm, rows) in enumerate(traces.items()):
+        ax = fig.add_subplot(grid[1, i])
+        name, color, _ = ARMS[arm]
+        ax.plot([r["step"] for r in rows], [r["length"] for r in rows], color=color, linewidth=1)
+        ax.axhline(budget, linestyle=":", color="#555555", linewidth=1)
+        ax.set(title=name, ylim=(0, top), xticks=[1, len(rows)], xlabel="Step")
+        if i == 0:
+            ax.set_ylabel("Tokens per answer")
+        else:
+            ax.tick_params(labelleft=False)
+    finish(fig, target / "training.png")
 
 
 if __name__ == "__main__":
