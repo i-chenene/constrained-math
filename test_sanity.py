@@ -1,7 +1,7 @@
 import unittest
 from fractions import Fraction
 from cm.common import CFG, OUT, read
-from cm.rewards import answer, next_price, tokens
+from cm.rewards import answer, lagrangian_score, next_price, tokens
 
 
 class Sanity(unittest.TestCase):
@@ -21,6 +21,17 @@ class Sanity(unittest.TestCase):
         self.assertAlmostEqual(next_price(0.0, 48, 40, .05), .01)
         self.assertEqual(next_price(.01, 0, 40, .05), 0)
         self.assertEqual(next_price(.4, 40, 40, .05), .4)
+
+    def test_marginal_token_price(self):
+        short = lagrangian_score(correct=1, length=20, budget=40, price=.5)
+        long = lagrangian_score(correct=1, length=40, budget=40, price=.5)
+        self.assertEqual(short - long, 20 * .5 / 40)
+        self.assertEqual(lagrangian_score(1, 80, 40, 0), 1)
+
+    def test_identical_overbudget_draws(self):
+        scores = [lagrangian_score(0, 80, 40, .5) for _ in range(4)]
+        self.assertEqual([s - sum(scores)/4 for s in scores], [0.0] * 4)
+        self.assertAlmostEqual(next_price(.5, 80, 40, .05), .55)
 
     def test_saved_smoke_steps(self):
         folder = OUT / "smoke" / str(CFG["seed"]) / "adaptive"

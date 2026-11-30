@@ -51,6 +51,17 @@ def summarize(rows):
                 mixed=mean(min(g) != max(g) for g in groups.values()))
 
 
+def relative_excess(tokens, budget):
+    """Signed constraint residual, measured in multiples of the mean token budget."""
+    return tokens / budget - 1.0
+
+
+def lagrangian_score(correct, length, budget, price):
+    """One draw of r - λc. One extra generated token costs λ/B reward units."""
+    return correct - price * relative_excess(length, budget)
+
+
 def next_price(price, mean_tokens, budget, eta):
-    return max(0.0, price + eta * (mean_tokens / budget - 1.0))
+    """Projected dual descent: dL/dλ = -E[c], so overspending increases λ."""
+    return max(0.0, price + eta * relative_excess(mean_tokens, budget))
 

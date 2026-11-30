@@ -13,7 +13,7 @@ from trl import GRPOConfig, GRPOTrainer
 from .common import CFG, CONFIG, OUT, fingerprint, read, save, selection
 from .model import chat, decoding, load, lora
 from .rewards import answer as parse
-from .rewards import next_price, record, summarize
+from .rewards import lagrangian_score, next_price, record, summarize
 
 
 class StepLog(TrainerCallback):
@@ -49,6 +49,7 @@ class StepLog(TrainerCallback):
         row = self.batch
         self.batch = None
         if self.adaptive:
+            # Group centering removes the mean. The dual needs the raw rollout mean.
             self.price = next_price(self.price, row["length"], self.budget, CFG["eta"])
         torch.cuda.synchronize()
         row.update(step=state.global_step, next_price=self.price, seconds=perf_counter()-self.started,
@@ -103,8 +104,12 @@ def train(args):
                 if r["difficulty"] in chosen["levels"]]
 
     def shaped_reward(completions, completion_ids, answer, **kwargs):
-        return [int(parse(c[0]["content"]) == Fraction(gold)) - log.price * (len(ids)/log.budget - 1)
-                for c, ids, gold in zip(completions, completion_ids, answer, strict=True)]
+        scores = []
+        for completion, ids, gold in zip(completions, completion_ids, answer, strict=True):
+            correct = int(parse(completion[0]["content"]) == Fraction(gold))
+            scores.append(lagrangian_score(correct, len(ids), log.budget, log.price))
+        # TRL centers and scales these combined scores within each prompt group.
+        return scores
 
     batch = CFG["groupsize"] * CFG["prompts_per_step"]
     config = GRPOConfig(
