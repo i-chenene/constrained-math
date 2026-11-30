@@ -1,10 +1,26 @@
 # ConstrainedMath
 
-A single-GPU experiment on exact arithmetic with Qwen2.5-0.5B-Instruct. Does adapting the price of a generated token yield better accuracy at a target mean length than choosing a fixed price on validation? [THEORY.md](THEORY.md) derives the objective and the GRPO approximation. [experiment.toml](experiment.toml) defines the shared pilot settings.
+I built ConstrainedMath to understand one idea from Weiqin Chen et al.’s 2025 paper, *ConstrainedSQL: Training LLMs for Text2SQL via Constrained Reinforcement Learning*. When a model keeps missing a constraint, can we let the training loop learn how much that constraint should count? I reproduced the primal–dual update on a task I could check exactly and run on my RTX 3060 Ti. Qwen2.5-0.5B-Instruct solves arithmetic problems, and each extra token has a price. [Original paper](https://arxiv.org/abs/2511.09693)
+
+## What I took from ConstrainedSQL
+
+Chen et al. reward a SQL query when it returns the correct result. They also track properties such as whether the query executes and whether the response is long enough. Each constraint gets its own Lagrange multiplier. Two panels from their training curves show why those signals are worth measuring separately.
+
+| SQL result reward | Length constraint satisfaction |
+|:---:|:---:|
+| <img src="https://arxiv.org/html/2511.09693v1/result.svg" width="270" alt="ConstrainedSQL Figure 1a, SQL result reward during training"> | <img src="https://arxiv.org/html/2511.09693v1/length.svg" width="270" alt="ConstrainedSQL Figure 1d, satisfaction of the minimum response length during training"> |
+
+*Chen et al. (2025), Figure 1(a, d), hosted on arXiv. The right panel tracks how often responses satisfy the paper’s length criterion.* [Full figure and caption](https://arxiv.org/html/2511.09693v1#S4.F1)
+
+In my version, the length constraint goes in the other direction. The model earns one point for a correct final number and has a budget on **average** completion length. It can spend more tokens on a difficult problem if it saves enough on easier ones. I compare a price learned during training with three fixed prices and an accuracy-only baseline. LACONIC studies this question directly on reasoning models. Here I use a linear cost so that every extra token has the same marginal price within a rollout batch. [LACONIC](https://arxiv.org/html/2602.14468v1) · [Derivation and protocol](THEORY.md)
 
 ## Five-arm validation results
 
 Each arm used 64 optimizer steps, the same training prompts and seed 42. Validation sampled four answers to each of 128 held-out problems. The budget was 8.8453 generated tokens on average.
+
+![Validation accuracy versus mean generated tokens for the initial model and five training arms, with the budget marked by a vertical line.](outputs/evaluation/42/validation/accuracy_length.png)
+
+*Points to the left of the dashed line meet the budget. Training on accuracy alone solved the most problems. Among the policies within budget, the adaptive price and the fixed price of 0.1 each gave 137 correct answers.*
 
 | Policy | Correct / 512 | Accuracy | Mean tokens | Within budget |
 |---|---:|---:|---:|:---:|
@@ -18,6 +34,10 @@ Each arm used 64 optimizer steps, the same training prompts and seed 42. Validat
 Validation selected the fixed price 0.1. The adaptive arm tied its observed accuracy and used 0.254 fewer tokens per answer. The paired 95% prompt-bootstrap intervals were [−2.34, +2.34] percentage points for accuracy and [−0.541, −0.063] tokens for length. These intervals describe variation across validation problems for one training seed. The same split selected the fixed comparator. Test evaluation is pending. [Per-problem draws and comparison](outputs/evaluation/42/validation/comparison.json) · [Accuracy versus length](outputs/evaluation/42/validation/accuracy_length.pdf) · [Price and length by step](outputs/evaluation/42/validation/training.pdf)
 
 ## Local pilot
+
+![Calibration by number of arithmetic operations, showing accuracy, groups with mixed correctness, and cap hits at 64 and 128 tokens.](outputs/figures/calibration.png)
+
+*The middle panel helped me judge whether GRPO had anything to learn from. A mixed group contains both correct and incorrect answers to the same question. At three operations, the initial model almost always got all four attempts wrong.*
 
 The first local run used a GeForce RTX 3060 Ti (8 GiB), native Windows, CUDA-enabled PyTorch 2.8.0 and BF16 LoRA. Calibration used 128 problems at each cap.
 
@@ -104,6 +124,10 @@ For additional paired seeds, repeat the full commands with e.g. 43 and 44. Keep 
 The task accepts a bare signed integer, fraction or finite decimal, or the same value following a unique terminal “Final answer:” marker. A correct final number earns credit even after invalid working. Strict parsing can reject mathematically correct text. Canonical keys group operand permutations of addition and multiplication, including regrouping. Different expressions may legitimately have the same numerical answer.
 
 ## Training details
+
+![Token price and observed batch mean length over 64 optimizer steps for all five training arms.](outputs/evaluation/42/validation/training.png)
+
+*Follow the adaptive curve across the two panels. Its first batch averaged 12.625 tokens against a budget of 8.8453, so the price rose from zero to 0.0214. The next batch averaged 7.875 and the price fell to 0.0159. Each move uses all eight sampled lengths, including the wrong answers.* [Adaptive step log](outputs/runs/42/adaptive/steps.json)
 
 The policy samples categorically at temperature one from the full vocabulary with a single tokenizer EOS. The model card's sampling overrides are cleared for training and evaluation. Peak allocated and reserved memory are PyTorch allocator counters. They exclude driver allocations and other Windows processes.
 
