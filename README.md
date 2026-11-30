@@ -2,6 +2,21 @@
 
 A single-GPU experiment on exact arithmetic with Qwen2.5-0.5B-Instruct. Does adapting the price of a generated token yield better accuracy at a target mean length than choosing a fixed price on validation? [THEORY.md](THEORY.md) derives the objective and the GRPO approximation. [experiment.toml](experiment.toml) defines the shared pilot settings.
 
+## Five-arm validation results
+
+Each arm used 64 optimizer steps, the same training prompts and seed 42. Validation sampled four answers to each of 128 held-out problems. The budget was 8.8453 generated tokens on average.
+
+| Policy | Correct / 512 | Accuracy | Mean tokens | Within budget |
+|---|---:|---:|---:|:---:|
+| Initial | 140 | 27.34% | 10.44 | No |
+| Accuracy only | 195 | 38.09% | 9.56 | No |
+| Fixed 0.1 | 137 | 26.76% | 6.73 | Yes |
+| Fixed 0.3 | 127 | 24.80% | 6.71 | Yes |
+| Fixed 1.0 | 131 | 25.59% | 6.49 | Yes |
+| Adaptive | 137 | 26.76% | 6.48 | Yes |
+
+Validation selected the fixed price 0.1. The adaptive arm tied its observed accuracy and used 0.254 fewer tokens per answer. The paired 95% prompt-bootstrap intervals were [−2.34, +2.34] percentage points for accuracy and [−0.541, −0.063] tokens for length. These intervals describe variation across validation problems for one training seed. The same split selected the fixed comparator. Test evaluation is pending. [Per-problem draws and comparison](outputs/evaluation/42/validation/comparison.json) · [Accuracy versus length](outputs/evaluation/42/validation/accuracy_length.pdf) · [Price and length by step](outputs/evaluation/42/validation/training.pdf)
+
 ## Local pilot
 
 The first local run used a GeForce RTX 3060 Ti (8 GiB), native Windows, CUDA-enabled PyTorch 2.8.0 and BF16 LoRA. Calibration used 128 problems at each cap.
@@ -15,7 +30,7 @@ The registered rule selected all three difficulties, cap 64 and a mean budget of
 
 The two-step adaptive smoke run used 11.95 s including checkpoint handling within the training sessions, with peaks of 1026 MiB allocated and 1106 MiB reserved. The first step had eight wrong answers and zero reward gradient. Its mean length of 12.625 raised the price from 0 to 0.0213655. After checkpoint reload the second step averaged 7.875 tokens, reducing the price to 0.0158806. Its pre-clipping gradient norm was 2.3144 and 48 of 96 adapter tensors changed. These timings exclude process startup and model loading. [Calibration figure](outputs/figures/calibration.pdf) · [Smoke step log](outputs/smoke/42/adaptive/steps.json)
 
-On the validation split, the base model scored 140/512 at 10.44 tokens and the smoke adapter scored 141/512 at 11.18 tokens. The paired prompt-bootstrap interval for the accuracy difference was −2.93 to +3.32 percentage points. Both mean lengths exceeded the budget. The five-arm experiment and sealed test evaluation are pending. [Validation comparison](outputs/smoke-evaluation/42/validation/comparison.json) · [Training trace](outputs/smoke-evaluation/42/validation/training.pdf)
+On the validation split, the base model scored 140/512 at 10.44 tokens and the smoke adapter scored 141/512 at 11.18 tokens. The paired prompt-bootstrap interval for the accuracy difference was −2.93 to +3.32 percentage points. Both mean lengths exceeded the budget. [Smoke validation comparison](outputs/smoke-evaluation/42/validation/comparison.json) · [Training trace](outputs/smoke-evaluation/42/validation/training.pdf)
 
 ## Run on Windows
 
