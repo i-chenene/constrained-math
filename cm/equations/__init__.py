@@ -1,1 +1,1 @@
-"""French word problems with one positive integer unknown."""
+"""Translate French word problems into equations, systems and inequalities."""

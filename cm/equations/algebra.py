@@ -135,12 +135,15 @@ def parse(text):
     return Equation(tuple(sorted((a.key, b.key))), a.tex + "=" + b.tex, roots, (left, right))
 
 
-def score(prediction, equation, answer, alternatives=()):
+def score(prediction, equation, answer, alternatives=(), domain=None):
     """Compare with annotated models, never infer fidelity from a shared root."""
+    if domain is not None or type(answer) is not int:
+        from .relations import score_model
+        return score_model(prediction, equation, answer, alternatives, domain)
     try:
         eq = parse(prediction.strip())
     except ValueError:
-        return dict(valid=False, unique=False, setup=False, correct=False, structure=False,
+        return dict(valid=False, unique=False, solved=False, setup=False, correct=False, structure=False,
                     form=False, answer_only=False)
     references = [parse(text) for text in (equation, *alternatives)]
     correct = eq.answer == answer
@@ -148,6 +151,7 @@ def score(prediction, equation, answer, alternatives=()):
     # For a reference such as x=6+12, simplifying the sides erases the entire
     # calculation. In that case require the original arithmetic tree.
     match = structure or (not eq.isolated and any(eq.form == ref.form for ref in references))
-    return dict(valid=True, unique=eq.answer is not None, setup=not eq.isolated,
+    return dict(valid=True, unique=eq.answer is not None, solved=eq.answer is not None,
+                setup=not eq.isolated,
                 correct=correct, structure=structure, form=correct and match,
                 answer_only=correct and not match)

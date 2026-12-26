@@ -3,9 +3,59 @@ from fractions import Fraction
 from random import Random
 
 from cm.equations.algebra import parse, score
+from cm.equations.relations import solve_model
+from sympy import FiniteSet, Interval, Range, Rational, sqrt
 
 
 class AlgebraTests(unittest.TestCase):
+    def test_exact_decimal_and_fraction(self):
+        self.assertEqual(solve_model("0.3x=1").solutions, FiniteSet(Rational(10, 3)))
+        self.assertEqual(solve_model("0.1x=-0.25").solutions, FiniteSet(Rational(-5, 2)))
+        self.assertEqual(solve_model("x^2=2;x>0").solutions, FiniteSet(sqrt(2)))
+        self.assertTrue(score("2x=0.5", "2x=1/2", "x=1/4")["form"])
+        self.assertFalse(score("3x=0.999999", "3x=1", "x=1/3")["correct"])
+
+    def test_intervals(self):
+        self.assertEqual(solve_model("1<2x<=6").solutions, Interval.Lopen(Rational(1,2), 3))
+        self.assertEqual(solve_model("1<2x<=6", {"x":"integer"}).solutions, Range(1,4))
+        self.assertEqual(solve_model("1/(x-2)>0").solutions, Interval.open(2, float("inf")))
+        hole = solve_model("(x-1)/(x-1)>0")
+        self.assertNotIn(1, hole.solutions)
+        self.assertIn(0, hole.solutions)
+        self.assertFalse(score("x<=3", "2x<6", "x<3")["correct"])
+        self.assertTrue(score("6>2*x", "2x<6", "x<3")["form"])
+        self.assertFalse(score("x=2", "2x<6", "x<3")["correct"])
+        self.assertTrue(score("x<=2", "2x<6", "x<3", domain={"x":"integer"})["correct"])
+
+    def test_systems(self):
+        gold = "2x+y=7;x-y=2"
+        answer = "x=3, y=1"
+        self.assertTrue(score("2=x-y;7=y+2*x", gold, answer)["form"])
+        self.assertFalse(score("x=3;y=1", gold, answer)["setup"])
+        self.assertFalse(score("x=3", gold, answer)["correct"])
+        self.assertFalse(score("y=3;x=1", gold, answer)["correct"])
+        self.assertEqual(solve_model("x*y=24;(x+1.5)y=28.8").solutions,
+                         FiniteSet((Rational(15,2), Rational(16,5))))
+        self.assertEqual(solve_model("x+y=10;x*y=16").solutions, FiniteSet((2,8),(8,2)))
+        self.assertEqual(solve_model("x+y=10;x*y=16;x>y").solutions, FiniteSet((8,2)))
+        self.assertEqual(solve_model("x+y=2;x/y=1;y=0").solutions, FiniteSet())
+        self.assertEqual(solve_model("x/y=1;x+y=0").solutions, FiniteSet())
+
+    def test_domain_and_finite_lattice(self):
+        self.assertEqual(solve_model("2x=1", {"x":"integer"}).solutions, FiniteSet())
+        self.assertEqual(solve_model("x^2=4", {"x":"real, x<0"}).solutions, FiniteSet(-2))
+        domain = dict.fromkeys(("x","y"),"positive integer")
+        self.assertEqual(solve_model("30x+50y=530", domain).solutions,
+                         FiniteSet((1,10),(6,7),(11,4),(16,1)))
+        self.assertTrue(score("x^2=4","x^2=4","x=-2 or x=2")["correct"])
+        self.assertFalse(score("x=2","x^2=4","x=-2 or x=2")["correct"])
+
+    def test_unsupported_relations(self):
+        for bad in ["x+y=1", "x=1/0", "x^999=0", "x=foo()", "x=1;print(1)",
+                    "x=__import__('os')", "x=2**3", "x="+"9"*400, "x=x", "x=>2"]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                solve_model(bad)
+
     def test_age(self):
         eq = parse("42+x=2*(12+x)")
         self.assertEqual(eq.latex, "42+x=2(12+x)")
