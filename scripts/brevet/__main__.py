@@ -2,7 +2,8 @@
 import importlib
 import sys
 
-STAGES = ("crawl", "download", "exercises", "filtering", "build", "solvability", "annotate", "statistics")
+STAGES = ("crawl", "download", "exercises", "filtering", "build", "solvability", "annotate",
+          "splits", "statistics")
 
 
 def main():

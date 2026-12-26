@@ -1,4 +1,4 @@
-"""Stage 10: every figure quoted in the report, recomputed from the data files.
+"""Stage 11: every figure quoted in the report, recomputed from the data files.
 
 Writes reports/statistics.json.
 """
@@ -20,6 +20,7 @@ from .exercises import EXERCISES
 from .filtering import FILTER_LOG
 from .selection import load
 from .solvability import SOLVABILITY, letters
+from .splits import TRAINING
 
 OUT = REPORTS / "statistics.json"
 CORRECTIONS = ANNOTATIONS / "corrections.jsonl"  # annotated answers against the published corrections
@@ -146,6 +147,11 @@ def collect():
             "with_remark": sum(bool(r["remark"]) for r in solved),
             "formulations": ranked(map(formulation, solved))},
         "annotations": annotated([r for r in read_jsonl(FILE) if r.get("answer")]),
+        "splits": {name: {"problems": len(rows), "groups": len({r["group"] for r in rows}),
+                          "types": ranked(r["family"] for r in rows),
+                          "years": [min(r["source"]["year"] for r in rows), max(r["source"]["year"] for r in rows)]}
+                   for name in ("train", "validation", "test")
+                   for rows in [[r for r in read_jsonl(TRAINING) if r["split"] == name]]},
     }
 
 

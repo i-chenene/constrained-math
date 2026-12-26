@@ -79,15 +79,23 @@
       "near": 3
     },
     "reviewed_pairs": {
+      "same exercise with other numbers": 150,
       "same problem in other words": 16,
       "different problems": 1
     },
-    "families": 781,
+    "families": 641,
     "family_sizes": {
-      "1": 729,
-      "2": 46,
-      "3": 4,
-      "4": 2
+      "1": 554,
+      "2": 50,
+      "3": 15,
+      "4": 10,
+      "5": 3,
+      "6": 2,
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "15": 1,
+      "19": 1
     },
     "entries_reprinted_in_other_exams": 24
   },
@@ -197,6 +205,50 @@
       "same": 123,
       "differs": 7,
       "not covered": 2
+    }
+  },
+  "splits": {
+    "train": {
+      "problems": 531,
+      "groups": 408,
+      "types": {
+        "système": 253,
+        "équation du premier degré": 188,
+        "inéquation": 65,
+        "équation du second degré ou plus": 25
+      },
+      "years": [
+        1951,
+        2026
+      ]
+    },
+    "validation": {
+      "problems": 93,
+      "groups": 80,
+      "types": {
+        "système": 45,
+        "équation du premier degré": 33,
+        "inéquation": 11,
+        "équation du second degré ou plus": 4
+      },
+      "years": [
+        1951,
+        2023
+      ]
+    },
+    "test": {
+      "problems": 121,
+      "groups": 111,
+      "types": {
+        "équation du premier degré": 61,
+        "système": 24,
+        "équation du second degré ou plus": 21,
+        "inéquation": 15
+      },
+      "years": [
+        2008,
+        2026
+      ]
     }
   }
 }

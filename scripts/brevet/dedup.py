@@ -4,7 +4,8 @@ The same problem is often printed by several académies. Four relations are kept
 exact     same wording and numbers once case, accents, spaces and LaTeX layout are ignored
 near      word 3-gram Jaccard similarity of at least NEAR, with the same numbers
 reworded  same data and same question in other words, confirmed by reading (see REVIEWED)
-family    same scenario (similarity of at least FAMILY once numbers are masked) or same exercise
+family    same scenario (similarity of at least FAMILY once numbers are masked), same exercise, or
+          same situation and calculation with other numbers, confirmed by reading (see REVIEWED)
 
 Two questions of one exercise share their statement but ask different things. They always
 belong to one family and are never duplicates.
@@ -17,7 +18,7 @@ from .common import ANNOTATIONS, read_jsonl
 from .crawl import ascii_fold
 
 REVIEWED = ANNOTATIONS / "duplicates.jsonl"
-SAME, DIFFERENT = "same problem in other words", "different problems"
+SAME, DIFFERENT, VARIANT = "same problem in other words", "different problems", "same exercise with other numbers"
 NEAR = 0.7
 FAMILY = 0.35
 OCCURRENCE = 0.7
@@ -97,11 +98,12 @@ class Groups:
             self.owners[a] |= self.owners[b]
 
 
-def cluster(texts, owners, reviewed=(), distinct=()):
+def cluster(texts, owners, reviewed=(), distinct=(), variants=()):
     """For each text: head of its duplicate group, head of its family, relation to the group head.
 
     owners[i] names the exercise of text i. reviewed lists index pairs confirmed by reading,
-    distinct the pairs with similar wording that reading showed to be different problems.
+    distinct the pairs with similar wording that reading showed to be different problems, variants the
+    pairs that belong to one family without being duplicates.
     The head is the first text of the group, so callers sort the texts by preference.
     """
     duplicates, families = Groups(len(texts), owners), Groups(len(texts))
@@ -118,6 +120,8 @@ def cluster(texts, owners, reviewed=(), distinct=()):
             duplicates.join(i, j)
     for i, j in reviewed:
         duplicates.join(i, j)
+    for i, j in variants:
+        families.join(i, j)
     out = []
     for i in range(len(texts)):
         head = duplicates.find(i)
@@ -157,9 +161,9 @@ def question_key(row):
 
 
 def load_reviewed(rows):
-    """Reviewed pairs as indices into the given selection rows: (same problem, different problems)."""
+    """Reviewed pairs as indices into the given selection rows: (same problem, different, variants)."""
     position = {question_key(r): i for i, r in enumerate(rows)}
-    found = {SAME: [], DIFFERENT: []}
+    found = {SAME: [], DIFFERENT: [], VARIANT: []}
     for r in read_jsonl(REVIEWED):
         found[r["relation"]].append((position[r["a"]], position[r["b"]]))
-    return found[SAME], found[DIFFERENT]
+    return found[SAME], found[DIFFERENT], found[VARIANT]
