@@ -101,6 +101,12 @@ The problems are in `data/processed/dataset.jsonl`. `provenance.jsonl`, next to 
 
 The evaluation gives one score per type, and that’s how to read it. The test problems all date from 2008 or later, and 31 of them describe a sequence of operations on a number, against 5 in the training split.
 
+To train on Google Colab, upload `scripts/colab.ipynb`, choose an A100 GPU and run every cell. The notebook asks once for an archive with the committed code and the training file, which this command creates.
+
+```
+git -c core.autocrlf=false archive --format=zip --prefix=data/processed/ --add-file=data/processed/training.jsonl --prefix= -o data/colab/constrained-math.zip HEAD cm experiment.toml pyproject.toml uv.lock
+```
+
 A model (Claude) selected the problems and wrote the annotations: the meaning and domain of each unknown, the equations, and the full solution set. I accepted them without checking them one by one, so they aren’t independent human labels. For 130 problems, the published corrections allow a comparison. They give the same answer in 123 cases. In the other seven, the correction contains a slip, uses a different number from the statement, or writes a strict inequality where the question allows equality.
 
 The `data` folder isn’t in this repository. APMEP asks for the authors’ permission before anyone redistributes their LaTeX files, and commercial use isn’t allowed. The checks and limitations are in `reports/rapport_dataset.md`, in French, which stays local too because Git ignores it.
