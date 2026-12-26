@@ -21,6 +21,22 @@ class CorpusTests(unittest.TestCase):
         self.assertEqual(splits["train"][0]["equation"], "42+x=2*(12+x)")
         self.assertFalse(splits["test"])
 
+    def test_extended_rows(self):
+        system = dict(question="Deux nombres", group="a", split="train",
+                      equations=["2x+y=7", "x-y=2"], variables={"x":"premier","y":"second"},
+                      domain={"x":"integer","y":"integer"}, answer="x=3, y=1")
+        inequality = dict(question="Prix", group="b", split="validation",
+                          equations=["3x<10"], domain={"x":"nonnegative integer"},
+                          answer="0<=x<=3")
+        splits = self.load(self.example, system, inequality)
+        self.assertEqual(splits["train"][1]["equation"], "2x+y=7;x-y=2")
+        for change in (dict(answer="x=3, y=2"), dict(answer="x=3"), dict(annotation_status="pending"),
+                       dict(domain={"x":"integer"}), dict(alternatives=["x+y=2;x-y=1"])):
+            with self.assertRaisesRegex(ValueError, "ligne 1"):
+                self.load(dict(system, **change))
+        with self.assertRaisesRegex(ValueError, "ligne 1"):
+            self.load(dict(inequality, answer="x<3"))
+
     def test_errors(self):
         for change in (dict(answer=19), dict(equation="x=18"), dict(split="dev"), dict(group="")):
             with self.assertRaisesRegex(ValueError, "ligne 1"):
