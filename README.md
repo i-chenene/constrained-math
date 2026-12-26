@@ -101,6 +101,34 @@ All GRPO runs use a KL penalty relative to the supervised model. Following [Algo
 
 The last check is deliberately weak. It catches `x=18` but lets `x+1=19` through. This makes the separate evaluation against human annotations important.
 
+### The primal-dual algorithm
+
+Here’s how I adapt [Algorithm 1 from ConstrainedSQL](https://arxiv.org/html/2511.09693v1#S3) to equations. For a problem $q$ and a generated equation $y$, let $r(q,y)$ be 1 if SymPy finds the expected answer as the unique positive integer solution, and 0 otherwise. Each of the three checks above gives a binary indicator $c_i(q,y)$ with target $b_i=0.95$.
+
+I start from the supervised policy $\pi_{\theta_0}=\pi_{\mathrm{ref}}$ and set each multiplier to $\lambda_{0,i}=0.25$. Each training step has two parts.
+
+**1. Update the model.** At step $k$, I sample four equations per problem and score each one using the current multipliers.
+
+$$R_k(q,y)=r(q,y)+\sum_{i=1}^{3}\lambda_{k,i}\bigl(c_i(q,y)-b_i\bigr)$$
+
+With the multipliers fixed, the objective is the expected score minus a KL penalty relative to the supervised policy.
+
+$$\mathcal L(\theta,\lambda_k)=\mathbb E_{q}\left[\mathbb E_{y\sim\pi_\theta(\cdot\mid q)}[R_k(q,y)]-\beta D_{\mathrm{KL}}\bigl(\pi_\theta(\cdot\mid q)\Vert\pi_{\mathrm{ref}}(\cdot\mid q)\bigr)\right]$$
+
+GRPO compares the four scores within each group to estimate an ascent direction. I use $\beta=0.04$ and take one AdamW step, passing the negative direction because the optimizer minimizes a loss.
+
+$$\widehat g_k=\widehat{\nabla}_{\theta}^{\mathrm{GRPO}}\mathcal L(\theta_k,\lambda_k),\qquad \theta_{k+1}=\operatorname{AdamWStep}(\theta_k,-\widehat g_k)$$
+
+**2. Update the multipliers.** I draw eight training problems with replacement and generate one fresh equation for each using the **updated** policy. For each constraint, I measure how often it holds.
+
+$$\widehat c_{k+1,i}=\frac{1}{8}\sum_{j=1}^{8}c_i(q_j,y_j),\qquad y_j\sim\pi_{\theta_{k+1}}(\cdot\mid q_j)$$
+
+I then take a projected gradient step on the dual variables.
+
+$$\lambda_{k+1,i}=\max\bigl\{0,\ \lambda_{k,i}+\eta_\lambda(b_i-\widehat c_{k+1,i})\bigr\},\qquad \eta_\lambda=0.05$$
+
+For example, if only six of the eight equations have a unique positive integer solution, that multiplier goes from $0.25$ to $0.25+0.05(0.95-6/8)=0.26$. On the next step, that check carries a little more weight. The 95% target applies to the expected success rate across problems and generations.
+
 ### Running the comparison
 
 The [Slurm script](scripts/equations.sbatch) trains each adapter and evaluates it on the validation split. Run it from the repo root with uv, a CUDA 12.8 compatible driver and access to the packages and model weights, either online or cached. Adjust the GPU request to match your cluster.
