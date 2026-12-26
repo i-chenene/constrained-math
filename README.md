@@ -69,7 +69,7 @@ The fixed weights run is the key comparison. If I only compared the adaptive mod
 
 ## The dataset
 
-I collected 2,792 *brevet* papers from 1951 to 2026 and kept 841 problems that you have to turn into an equation, a system or an inequality. The statements are copied word for word from the LaTeX sources. 840 of them are annotated, and there are no splits yet.
+I collected 2,792 *brevet* papers from 1951 to 2026 and kept 841 problems that you have to turn into an equation, a system or an inequality. The statements are copied word for word from the LaTeX sources. 840 of them are annotated, and 745 are ready for training.
 
 ```
 python -m scripts.brevet                       # run every stage, from the download to the statistics
@@ -85,8 +85,21 @@ python -m unittest discover tests
 | `build` | Extract the selected questions, merge duplicates and group variants into families |
 | `solvability` | Solve draft equations with SymPy to find inconsistent statements |
 | `annotate` | Check the annotations and copy them into the dataset |
+| `splits` | Write the training file with its train, validation and test splits |
 
-The problems are in `data/processed/dataset.jsonl`. `provenance.jsonl`, next to it, gives the source file, the line numbers and the family of each problem. All the questions of a family should go in the same split.
+The problems are in `data/processed/dataset.jsonl`. `provenance.jsonl`, next to it, gives the source file, the line numbers and the family of each problem. All the questions of a family go in the same split.
+
+`training.jsonl` is the file to pass to `--data`. The test split contains the problems whose answer is confirmed by a published correction. I drew 15% of the others for validation, separately for each type of problem, and left out 42 that were too close to a test problem.
+
+| Type | Train | Validation | Test |
+| --- | ---: | ---: | ---: |
+| System | 253 | 45 | 24 |
+| Linear equation | 188 | 33 | 61 |
+| Quadratic equation or higher | 25 | 4 | 21 |
+| Inequality | 65 | 11 | 15 |
+| Total | 531 | 93 | 121 |
+
+The evaluation gives one score per type, and that’s how to read it. The test problems all date from 2008 or later, and 31 of them describe a sequence of operations on a number, against 5 in the training split.
 
 A model (Claude) selected the problems and wrote the annotations: the meaning and domain of each unknown, the equations, and the full solution set. I accepted them without checking them one by one, so they aren’t independent human labels. For 130 problems, the published corrections allow a comparison. They give the same answer in 123 cases. In the other seven, the correction contains a slip, uses a different number from the statement, or writes a strict inequality where the question allows equality.
 
