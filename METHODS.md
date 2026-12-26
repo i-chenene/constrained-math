@@ -1,6 +1,6 @@
 # From ConstrainedSQL to equations
 
-The research question is whether learning constraint weights improves agreement with human equations on held-out French word problems. The primary comparison is adaptive versus fixed weights. Execution accuracy is the task reward. Agreement with the annotated equation is a separate outcome.
+The research question is whether learning constraint weights improves agreement with reference equations on held-out French word problems. Claude produced the original references. A targeted review of the test inequalities amended three of them. The primary comparison is adaptive versus fixed weights. Execution accuracy is the task reward. Agreement with the annotated equation is a separate outcome.
 
 The starting point is [Chen et al., *ConstrainedSQL* (2025), equations (2)–(4), Algorithm 1 and Section 4](https://arxiv.org/html/2511.09693v1). This is an adaptation to a different task. The numerical results and theoretical guarantees in that paper do not establish feasibility, convergence or performance for this implementation.
 
@@ -49,7 +49,7 @@ The domain matters. Over the reals, $2x<6$ and $x\leq 2$ differ. Over the intege
 
 - For one variable, intersect the sets satisfying each relation with its declared domain, excluding poles. The numerator and denominator of a rational inequality must each have degree at most two.
 - For up to four variables, eliminate linear equalities. If one free parameter remains, solve the remaining quadratic constraints in that parameter or enumerate a bounded integer range of at most 1,024 values. Substitute candidates into the original relations and check each variable’s domain. The verifier rejects unresolved families and general multivariate inequalities.
-- A form match allows reordering the relations, swapping equality sides and reversing the direction of an inequality when swapping its sides. Variable names are fixed by the annotation. Similar systems obtained by adding equations together need a separate reference. For systems with divisors, the check conservatively compares the stored divisor expressions.
+- A form match allows reordering the relations, swapping equality sides and reversing the direction of an inequality when swapping its sides. Guided scoring fixes variable names. Similar systems obtained by adding equations together need a separate reference. For systems with divisors, the check conservatively compares the stored divisor expressions.
 
 For example, the following training row declares two unknowns. One JSON object occupies one line.
 
@@ -59,7 +59,11 @@ For example, the following training row declares two unknowns. One JSON object o
 
 Use `real`, `integer`, `positive integer` or `nonnegative integer` with optional bounds such as `integer, 0 <= x <= 20`. A missing domain defaults to the reals for extended rows. A single variable accepts a fraction as a string, a bound such as `x < 3`, or multiple solutions such as `x=-2 or x=2`. The original `equation` plus integer `answer` format keeps its positive-integer semantics.
 
-The extended prompt includes variable descriptions and domains. These are additional inputs and must be available at inference time too. Only supply information given in the question. A bound inferred by solving the problem would leak the answer. Keep subquestions separate and assign all variants of an exercise to one group and one split. Pending annotations and empty solution sets are excluded from training.
+Training and guided evaluation include variable descriptions and domains. Only supply information given in the question. A bound inferred by solving the problem would leak the answer. Keep subquestions separate and assign all variants of an exercise to one group and one split. Pending annotations and empty solution sets are excluded from training.
+
+Unguided evaluation supplies the French statement and a generic format instruction. The verifier tries all bijections between predicted and annotated variable names, at most $4!=24$. It saves one mapping, prioritizing form agreement and then solution agreement. A different number of unknowns fails. This permits consistent renaming but cannot distinguish a swap in the intended meaning of two unlabeled variables. Both modes use the annotated domains during scoring. The unguided score therefore measures the relations under those domains. It does not measure whether the model inferred the domains independently.
+
+For the two test items where the comparison holds throughout the stated domain, a prediction repeating the bounds alone can score as correct. Form agreement requires the price comparison. Both the comparison alone and its conjunction with the explicit bounds are accepted reference forms.
 
 ```sh
 uv run --locked --no-default-groups python -m cm.equations --solve "x+y=10;x-y=3"
@@ -121,6 +125,6 @@ The SFT adapter is merged into the frozen backbone before each GRPO run. A new L
 
 Keep all variants of a source exercise in one split. The corpus validator checks group IDs, duplicate question text and reference forms across splits. It cannot detect all paraphrases, shared templates or prior exposure to public exams during pretraining.
 
-Use validation for model selection. Lock the references, training settings and evaluation rules before evaluating the held-out test split. Decode one greedy prediction per question for each policy. Training constraint rates describe a sampling policy and can differ from greedy evaluation rates.
+Use validation for model selection. Lock the references, training settings and evaluation rules before evaluating the held-out test split. Decode one greedy prediction per question, policy and prompt mode. Report the two modes separately. Training constraint rates describe a sampling policy and can differ from greedy evaluation rates.
 
 For each seed and metric, count paired gains $G$ and losses $L$ of the adaptive policy relative to a comparator on the same $N$ questions. The difference in empirical rates is $(G-L)/N$. Report per-seed results and inspect changes by problem family. The [comparison script](cm/equations/compare.py) gives descriptive counts. A single seed or repeated questions from one exercise do not establish statistical significance.
