@@ -1,157 +1,68 @@
 # ConstrainedMath
 
-I started ConstrainedMath after reading Weiqin Chen et al.’s [*ConstrainedSQL*](https://arxiv.org/abs/2511.09693). They train a model to turn a question into a SQL query. I wanted to try their approach on a problem I could check with a symbolic solver. Could I give a model a maths problem in French and get back the equation I’d write down to solve it?
+I started this project after reading Weiqin Chen et al.’s [*ConstrainedSQL*](https://arxiv.org/abs/2511.09693). They train a model to turn a question into a SQL query and check the result by running it. I wanted to try the same idea with maths. Can a model read a problem in French and write the equation I’d use to solve it?
 
-To find out, we’re building our own dataset from past *brevet* papers in the APMEP archives. The *brevet* is the exam students take at the end of middle school in France. For each problem we pick, we write down the equation we’d use to solve it and the answer we expect.
-
-Here’s a made-up example to give you an idea.
+Here’s a simple example.
 
 > Un père a 42 ans et son fils a 12 ans. Dans combien d’années le père aura-t-il exactement le double de l’âge de son fils ?
 
-If $x$ is the number of years we have to wait, I want the model to give me
+Let $x$ be the number of years we have to wait. Both ages increase by $x$, so I want the model to write
 
 $$42+x=2(12+x)$$
 
-Then I can let SymPy solve it.
+SymPy solves the equation and gives $x=18$. We can check it by hand. In 18 years, the father will be 60 and his son will be 30.
 
-$$x=18$$
+## Why checking the answer isn’t enough
 
-What I like about this example is that $x$ shows up twice. Both of them get older, and it’s the son’s age **in $x$ years** that we need to double. If I only check the final answer, a model that writes `x=18` gets exactly the same reward. So how do I reward it for setting up the equation in the first place?
+Suppose the model gives me $x+1=19$. SymPy still returns 18. If I give the model one point for getting the right answer, what reason does it have to write the equation about the two ages?
 
-## What I took from ConstrainedSQL
+I use two separate checks. First, does the equation give the right answer? Second, do its two sides represent the quantities in the reference equation?
 
-In ConstrainedSQL, the model gets a reward when running its query returns the right result. The authors also track constraints, like whether the query runs at all. Each constraint has its own Lagrange multiplier. If the model keeps missing a target, that multiplier goes up.
+| Prediction | Correct answer | Same two quantities |
+| --- | :---: | :---: |
+| $42+x=2(12+x)$ | Yes | Yes |
+| $42+x=24+2x$ | Yes | Yes |
+| $x+1=19$ | Yes | No |
+| $x=18$ | Yes | No |
 
-In my [first experiment](TOKEN_BUDGET.md), I used that rule to put a budget on the average number of tokens a model spent solving arithmetic problems. Here, SymPy plays the role of the SQL engine. I can solve the equation to check the answer and compare the two sides with the quantities in a human annotation.
+The second row works because $2(12+x)=24+2x$ for **every** value of $x$. The third row has the same solution, but neither side tells me anything about the ages.
 
-## What counts as a good equation?
+This check has a limit too. Moving $x$ to the right gives $42=24+x$. It’s a valid rearrangement, but the left side now represents the father’s age today. I can include it as another accepted equation when annotating the problem.
 
-All four predictions below give $x=18$. Only two express the two ages in the same way as the reference.
+## What I borrowed from ConstrainedSQL
 
-| Prediction | Correct answer | Same two quantities | Same arithmetic tree |
-| --- | :---: | :---: | :---: |
-| $2(12+x)=x+42$ | Yes | Yes | Yes |
-| $42+x=24+2x$ | Yes | Yes | No |
-| $x+1=19$ | Yes | No | No |
-| $x=18$ | Yes | No | No |
+How much should each constraint count? I use three yes-or-no checks during training.
 
-I compare the two sides as exact rational functions, including the values where each side is undefined. They can appear in either order. This accepts expanding a product or factoring a sum. Moving a term across the equals sign changes the quantities being compared, so I can supply another reference for that case.
+1. Can the verifier read the equation?
+2. Does it have exactly one positive integer solution?
+3. After simplifying each side, does it avoid the shortcut $x=\text{constant}$?
 
-The distinction matters when interpreting the results. A mismatch can be a legitimate reformulation, and matching a reference doesn’t prove the model understood the text. The [method and limitations](METHODS.md) spell out the checks.
+I want each check to pass on at least 95% of responses on average. Each has a weight $\lambda_i$, called a Lagrange multiplier. I start all three at $0.25$ and follow the two steps in [Algorithm 1 of ConstrainedSQL](https://arxiv.org/html/2511.09693v1#S3).
 
-## CPU demo
+**1. Update the model.** For the same problem, I ask the model to generate four equations. Each gets a score
 
-You can try the example on CPU with [uv](https://docs.astral.sh/uv/) and Python 3.11 on Windows or Linux x86-64. Run these from the root of the repo.
+$$R=r+\sum_{i=1}^{3}\lambda_i(c_i-0.95)$$
 
-```sh
-uv run --locked --no-default-groups python -m cm.equations
-uv run --locked --no-default-groups python -m cm.equations "Un père a 42 ans et son fils a 12 ans. Dans combien d'années le père aura-t-il exactement le double de l'âge de son fils ?"
-```
+Here $r$ is 1 for the right answer and 0 otherwise. Each $c_i$ is 1 if the equation passes check $i$ and 0 if it fails. The training algorithm, GRPO, compares the four scores to encourage the higher-scoring responses.
 
-The CPU demo picks the closest of 12 sentence templates and plugs the numbers into the corresponding equation. It covers ages, rectangles, sharing a treasure and rental prices.
+Compare the first and last rows of the table. Both get the right answer and pass the first two checks. Only the first passes the third. Everything else cancels out, so the equation about the ages scores exactly $\lambda_3$ more than $x=18$.
 
-I tried it on 128 synthetic problems and it got every equation right. That sounds pretty good until you look at the questions. There are only four ways of phrasing them. When I tried 12 hand-written problems with things like extra numbers or the same information in a different order, it got 3 right.
+**2. Update the weights.** I use the updated model to generate eight fresh responses. For each check, I measure the fraction $p_i$ that pass and adjust its weight.
 
-| CPU demo | Matching equation | Correct answer |
-| --- | ---: | ---: |
-| Synthetic validation | 128/128 | 128/128 |
-| Hand-written problems | 3/12 | 3/12 |
+$$\lambda_i^{\text{new}}=\max\bigl(0,\lambda_i+0.05(0.95-p_i)\bigr)$$
 
-```sh
-uv run --locked --no-default-groups python -m cm.equations.evaluate
-uv run --locked --no-default-groups python -m cm.equations.evaluate --split challenge
-uv run --locked --no-default-groups python -m unittest discover -s tests
-```
+If six out of eight responses pass the third check, the gap is $0.95-0.75=0.20$. I take a small step of $0.05$ times that gap. The weight goes from $0.25$ to $0.26$. If all eight pass, the weight goes down. The maximum keeps it from going below zero.
 
-## How we’re building our dataset
+The useful thing to notice is that the 95% target cancels out when you compare two scores at the same step. It matters when you update the weights for the **next** step.
 
-We keep one problem per line in a UTF-8 file called `brevet.jsonl`. Here’s how we’d annotate the example above.
+## What I want to find out
 
-```json
-{"group":"demo-ages-01","split":"train","question":"Un père a 42 ans et son fils a 12 ans. Dans combien d’années le père aura-t-il exactement le double de l’âge de son fils ?","equation":"42+x=2*(12+x)","answer":18,"family":"ages","unknown":"années à attendre","source":"exemple personnel"}
-```
+The third check catches $x=18$, but $x+1=19$ still passes all three. That’s why I measure agreement with human annotations separately. **Does adjusting the weights help the model write equations that better reflect the problem?**
 
-Only `question` goes into the prompt, so it needs to make sense on its own. If a length is given in a diagram or a previous question, I include it in the text.
+We’re building our own dataset from past *brevet* papers in the APMEP archives. The *brevet* is the exam students take at the end of middle school in France. For each problem, we specify what $x$ represents, write a reference equation and check its solution. Variants of the same exercise stay in the same split.
 
-- `group` identifies the original exercise. All its variants stay together in one `split` (`train`, `validation` or `test`).
-- `equation` is the equation before solving it. I use `x` for the quantity the question asks for, integers and `+ - * / ( )`.
-- `answer` is a JSON number. For now I stick to equations with a single positive integer solution and degree at most two after clearing the denominators. The solver excludes values that would cause a division by zero.
-- `family`, `unknown` and `source` are optional. I use them to record the topic, what $x$ stands for and where to find the exercise (URL, exam session, page and question).
-- `alternatives` optionally lists other accepted equations for the same unknown. For example, a sharing problem annotated with `240/x-240/(x+4)=5` could also accept `240/x=240/(x+4)+5`. The first equation is the supervised target.
+I fine-tune Qwen2.5-Math-7B-Instruct on our examples, then use that same model as the starting point for three runs. One rewards only the correct answer, one keeps the weights fixed at $0.25$, and one updates them.
 
-```sh
-uv run --locked --no-default-groups python -m cm.equations.corpus brevet.jsonl
-```
+The fixed weights run is the key comparison. If I only compared the adaptive model with the one rewarded for correct answers, I couldn’t tell whether any improvement came from adding the checks or from learning their weights.
 
-This flags duplicate questions, exercises or equations that appear in more than one split, and answers that disagree with the solver. I still have to read the question to check that I wrote the right equation.
-
-## Training and evaluation
-
-Does learning the constraint weights help more than keeping them fixed? I compare five policies on the same questions. The three GRPO runs each start from the same supervised model and run for 96 optimizer steps.
-
-| Policy | Training objective |
-| --- | --- |
-| `base` | Qwen2.5-Math-7B-Instruct as released |
-| `sft` | Two epochs of LoRA supervision on the reference equation and end token |
-| `grpo` | Reward 1 for the right solution, 0 otherwise |
-| `fixed` | Same reward with three constraint weights fixed at 0.25 |
-| `adaptive` | Same initial weights, updated after each step using fresh generations |
-
-All GRPO runs use a KL penalty relative to the supervised model. Following [Algorithm 1 and Section 4 of ConstrainedSQL](https://arxiv.org/html/2511.09693v1), the adaptive run targets a 95% success rate for each indicator. I use three checks suited to short equations. Can the verifier process the equation? Does it have a unique positive integer solution? Does it avoid reducing each side directly to $x$ and a constant?
-
-The last check is deliberately weak. It catches `x=18` but lets `x+1=19` through. This makes the separate evaluation against human annotations important.
-
-### The primal-dual algorithm
-
-Here’s how I adapt [Algorithm 1 from ConstrainedSQL](https://arxiv.org/html/2511.09693v1#S3) to equations. For a problem $q$ and a generated equation $y$, let $r(q,y)$ be 1 if SymPy finds the expected answer as the unique positive integer solution, and 0 otherwise. Each of the three checks above gives a binary indicator $c_i(q,y)$ with target $b_i=0.95$.
-
-I start from the supervised policy $\pi_{\theta_0}=\pi_{\mathrm{ref}}$ and set each multiplier to $\lambda_{0,i}=0.25$. Each training step has two parts.
-
-**1. Update the model.** At step $k$, I sample four equations per problem and score each one using the current multipliers.
-
-$$R_k(q,y)=r(q,y)+\sum_{i=1}^{3}\lambda_{k,i}\bigl(c_i(q,y)-b_i\bigr)$$
-
-With the multipliers fixed, the objective is the expected score minus a KL penalty relative to the supervised policy.
-
-$$\mathcal L(\theta,\lambda_k)=\mathbb E_{q}\left[\mathbb E_{y\sim\pi_\theta(\cdot\mid q)}[R_k(q,y)]-\beta D_{\mathrm{KL}}\bigl(\pi_\theta(\cdot\mid q)\Vert\pi_{\mathrm{ref}}(\cdot\mid q)\bigr)\right]$$
-
-GRPO compares the four scores within each group to estimate an ascent direction. I use $\beta=0.04$ and take one AdamW step, passing the negative direction because the optimizer minimizes a loss.
-
-$$\widehat g_k=\widehat{\nabla}_{\theta}^{\mathrm{GRPO}}\mathcal L(\theta_k,\lambda_k),\qquad \theta_{k+1}=\operatorname{AdamWStep}(\theta_k,-\widehat g_k)$$
-
-**2. Update the multipliers.** I draw eight training problems with replacement and generate one fresh equation for each using the **updated** policy. For each constraint, I measure how often it holds.
-
-$$\widehat c_{k+1,i}=\frac{1}{8}\sum_{j=1}^{8}c_i(q_j,y_j),\qquad y_j\sim\pi_{\theta_{k+1}}(\cdot\mid q_j)$$
-
-I then take a projected gradient step on the dual variables.
-
-$$\lambda_{k+1,i}=\max\bigl\{0,\ \lambda_{k,i}+\eta_\lambda(b_i-\widehat c_{k+1,i})\bigr\},\qquad \eta_\lambda=0.05$$
-
-For example, if only six of the eight equations have a unique positive integer solution, that multiplier goes from $0.25$ to $0.25+0.05(0.95-6/8)=0.26$. On the next step, that check carries a little more weight. The 95% target applies to the expected success rate across problems and generations.
-
-### Running the comparison
-
-The [Slurm script](scripts/equations.sbatch) trains each adapter and evaluates it on the validation split. Run it from the repo root with uv, a CUDA 12.8 compatible driver and access to the packages and model weights, either online or cached. Adjust the GPU request to match your cluster.
-
-```sh
-sbatch scripts/equations.sbatch brevet.jsonl 42
-```
-
-The script needs at least two training examples and one validation example to run. Keep each seed folder intact. The GRPO adapters depend on the sibling `sft/` adapter. The report in `outputs/equations/runs/<seed>/comparison-validation.json` counts how often the adaptive model gains or loses a correct prediction against each other policy. Use a fresh seed for another run. The exam dataset and trained adapters aren’t included in this repo.
-
-### Trying an adapter
-
-The first command runs the age problem through the SFT adapter on GPU. The second evaluates it on the held-out test split. Keep that split for the final comparison after choosing the training settings on validation.
-
-```sh
-uv run --locked python -m cm.equations --adapter outputs/equations/runs/42/sft "Un père a 42 ans et son fils a 12 ans. Dans combien d'années le père aura-t-il exactement le double de l'âge de son fils ?"
-uv run --locked python -m cm.equations.evaluate --adapter outputs/equations/runs/42/sft --data brevet.jsonl --split test
-```
-
-### Checking the training code on CPU
-
-The smoke test uses the full training dependencies and a tiny randomly initialized Qwen. It gives the model a vocabulary of whole equations so even a random policy can produce different rewards. It checks gradients, parameter changes, the frozen reference and adapter reloads over two steps per stage.
-
-```sh
-uv run --locked python -m cm.equations.smoke
-```
+[Mathematical details and limitations](METHODS.md) · [Equation verifier](cm/equations/algebra.py) · [Reward update](cm/equations/rewards.py) · [Earlier experiment on token budgets](TOKEN_BUDGET.md)
