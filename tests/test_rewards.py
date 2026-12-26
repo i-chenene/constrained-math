@@ -3,9 +3,29 @@ import unittest
 from cm.equations.rewards import Rewards
 from cm.equations.evaluate import evaluate
 from cm.equations.compare import STAGES, compare
+from cm.equations.model import prompt
 
 
 class RewardTests(unittest.TestCase):
+    def test_unguided_prompt_and_scoring(self):
+        class Tokenizer:
+            def apply_chat_template(self, messages, **kwargs):
+                return messages[0]["content"]
+
+        row = dict(question="Deux tarifs", family="test", domain={"x": "positive integer", "y": "real"},
+                   variables={"x": "quantity", "y": "price"}, equation="x+y=10;x-y=2", answer="x=6,y=4")
+        args = Tokenizer(), row["question"], row["domain"], row["variables"]
+        self.assertIn("quantity", prompt(*args))
+        blind = prompt(*args, mode="unguided")
+        self.assertNotIn("quantity", blind)
+        self.assertNotIn("positive integer", blind)
+        self.assertNotIn("une seule équation", blind)
+        result = evaluate([row], lambda q: "a+b=10;b-a=2", mode="unguided")
+        self.assertEqual(result["predictions"][0]["renaming"], {"a": "y", "b": "x"})
+        self.assertTrue(result["total"]["form"])
+        self.assertFalse(evaluate([row], lambda q: "a=6", mode="unguided")["total"]["valid"])
+        self.assertFalse(evaluate([row], lambda q, **kw: "a+b=10;b-a=2")["total"]["correct"])
+
     def test_interval_reward(self):
         rewards = Rewards("fixed")
         a,b = rewards.reward(["2*x<6", "2*x<=6"], ["2x<6"]*2, ["x<3"]*2,
@@ -77,6 +97,8 @@ class RewardTests(unittest.TestCase):
         pairs = compare(reports)["adaptive_vs"]["fixed"]
         self.assertEqual(pairs["correct"], dict(gains=1, losses=1, difference=0))
         self.assertEqual(pairs["form"], dict(gains=1, losses=0, difference=0.5))
+        with self.assertRaises(ValueError):
+            compare({**reports, "fixed": dict(reports["fixed"], mode="unguided")})
         reports["fixed"]["predictions"].reverse()
         with self.assertRaises(ValueError):
             compare(reports)

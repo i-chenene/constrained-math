@@ -13,11 +13,17 @@ root="outputs/equations/runs"
 
 uv sync --locked
 uv run --no-sync python -m cm.equations.corpus "$data"
-uv run --no-sync python -m cm.equations.evaluate --base --data "$data" \
-    --output "$root/$seed/base/custom-validation.json"
+for mode in guided unguided; do
+    uv run --no-sync python -m cm.equations.evaluate --base --data "$data" --mode "$mode" \
+        --output "$root/$seed/base/custom-validation-$mode.json"
+done
 for stage in sft grpo fixed adaptive; do
     uv run --no-sync python -m cm.equations.train "$stage" --seed "$seed" --data "$data"
-    uv run --no-sync python -m cm.equations.evaluate --data "$data" \
-        --split validation --adapter "$root/$seed/$stage"
+    for mode in guided unguided; do
+        uv run --no-sync python -m cm.equations.evaluate --data "$data" --mode "$mode" \
+            --split validation --adapter "$root/$seed/$stage"
+    done
 done
-uv run --no-sync python -m cm.equations.compare "$root/$seed"
+for mode in guided unguided; do
+    uv run --no-sync python -m cm.equations.compare "$root/$seed" --mode "$mode"
+done

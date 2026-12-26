@@ -17,6 +17,7 @@ def compare(reports):
     for stage in STAGES:
         report = reports[stage]
         if (report["stage"] != stage or report["corpus"] != baseline["corpus"]
+                or report["mode"] != baseline["mode"]
                 or report["split"] != baseline["split"]
                 or [r["question"] for r in report["predictions"]] != questions):
             raise ValueError(f"Unpaired predictions for {stage}")
@@ -30,7 +31,7 @@ def compare(reports):
                        for a, b in zip(rows["adaptive"], rows[stage], strict=True)]
             pairs[stage][key] = dict(gains=changes.count(1), losses=changes.count(-1),
                                      difference=sum(changes)/len(questions))
-    return dict(n=len(questions), corpus=baseline["corpus"], split=baseline["split"],
+    return dict(n=len(questions), corpus=baseline["corpus"], split=baseline["split"], mode=baseline["mode"],
                 counts=totals, adaptive_vs=pairs)
 
 
@@ -38,10 +39,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder", type=Path)
     parser.add_argument("--split", choices=["validation", "test"], default="validation")
+    parser.add_argument("--mode", choices=["guided", "unguided"], default="guided")
     args = parser.parse_args()
-    reports = {s: read(args.folder / s / f"custom-{args.split}.json") for s in STAGES}
+    reports = {s: read(args.folder / s / f"custom-{args.split}-{args.mode}.json") for s in STAGES}
+    if any(r["mode"] != args.mode or r["split"] != args.split for r in reports.values()):
+        parser.error("Report mode or split does not match the requested comparison.")
     report = compare(reports)
-    save(args.folder / f"comparison-{args.split}.json", report)
+    save(args.folder / f"comparison-{args.split}-{args.mode}.json", report)
     print(f"Counts on {report['n']} questions")
     for stage, counts in report["counts"].items():
         print(stage, counts)

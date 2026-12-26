@@ -8,22 +8,27 @@ REVISION = "ef9926d75ab1d54532f6a30dd5e760355eb9aa4d"
 CAP = 128
 
 
-def prompt(tokenizer, question, domain=None, variables=None):
+def prompt(tokenizer, question, domain=None, variables=None, *, mode="guided"):
+    if mode not in ("guided", "unguided"):
+        raise ValueError(f"Unknown prompt mode: {mode}")
     instruction = (
         "Traduis le problème en une seule équation en x. x représente la quantité "
         "demandée, entière strictement positive. Conserve les opérations de l'énoncé. "
         "Utilise uniquement les chiffres, x, +, -, *, /, (, ) et =. "
         "Écris les multiplications avec *. Ne résous pas l'équation. Aucun commentaire.\n"
     )
-    if domain:
-        names = ", ".join(f"{key} ({(variables or {}).get(key, key)}, {domain[key]})"
-                          for key in sorted(domain))
+    if domain or mode == "unguided":
         instruction = (
             "Traduis le problème en équations ou inéquations. Sépare les relations par ; "
             "et utilise =, <, <=, >, >=, +, -, *, /, ^2 et le point décimal. "
             "Ne résous pas le problème. Aucun commentaire.\n"
-            f"Inconnues et domaines : {names}.\n"
         )
+        if mode == "guided":
+            names = ", ".join(f"{key} ({(variables or {}).get(key, key)}, {domain[key]})"
+                              for key in sorted(domain))
+            instruction += f"Inconnues et domaines : {names}.\n"
+        else:
+            instruction += "Choisis les inconnues nécessaires. Utilise une lettre par inconnue.\n"
     return tokenizer.apply_chat_template(
         [{"role": "user", "content": instruction + question}],
         tokenize=False, add_generation_prompt=True)
@@ -65,7 +70,7 @@ def load(adapter=None, *, source=MODEL, train=False, cpu=False):
     return model.to("cpu" if cpu else "cuda"), tokenizer
 
 
-def predictor(adapter, *, source=MODEL, cpu=False):
+def predictor(adapter, *, source=MODEL, cpu=False, mode="guided"):
     import torch
 
     model, tokenizer = load(adapter, source=source, cpu=cpu)
@@ -73,7 +78,7 @@ def predictor(adapter, *, source=MODEL, cpu=False):
 
     @torch.inference_mode()
     def predict(question, domain=None, variables=None):
-        inputs = tokenizer(prompt(tokenizer, question, domain, variables), add_special_tokens=False,
+        inputs = tokenizer(prompt(tokenizer, question, domain, variables, mode=mode), add_special_tokens=False,
                            return_tensors="pt").to(model.device)
         ids = model.generate(**inputs, max_new_tokens=CAP, do_sample=False)
         return tokenizer.decode(ids[0, inputs.input_ids.shape[1]:], skip_special_tokens=True).strip()

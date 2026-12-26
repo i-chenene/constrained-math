@@ -37,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description="Énoncé français → équation et solution")
     parser.add_argument("question", nargs="?")
     parser.add_argument("--adapter")
+    parser.add_argument("--unguided", action="store_true", help="Laisser Qwen choisir les inconnues.")
     parser.add_argument("--solve", help="Résoudre des relations séparées par un point-virgule.")
     parser.add_argument("--domain", action="append", metavar="NOM:DOMAINE",
                         help="Exemple : --domain 'x:integer, x>=0'. Répéter pour chaque inconnue.")
@@ -50,11 +51,15 @@ def main():
         parser.error(str(exc))
     if domain and not (args.adapter and args.question):
         parser.error("Préciser --solve ou fournir un adaptateur et un énoncé.")
-    translate = predictor(args.adapter) if args.adapter else predict
+    if args.unguided and (not args.adapter or domain):
+        parser.error("--unguided demande un adaptateur et un énoncé sans domaine.")
+    translate = predictor(args.adapter, mode="unguided" if args.unguided else "guided") if args.adapter else predict
     questions = [args.question] if args.question else [r["question"] for r in dataset()["demo"]]
     for question in questions:
         try:
-            if domain:
+            if args.unguided:
+                display_model(translate(question), None)
+            elif domain:
                 display_model(translate(question, domain=domain), domain)
             else:
                 display(question, translate(question))
