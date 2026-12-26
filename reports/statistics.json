@@ -1,0 +1,202 @@
+{
+  "collection": {
+    "exams": 2792,
+    "years": [
+      1951,
+      2026
+    ],
+    "exams_by_decade": {
+      "1950": 501,
+      "1960": 506,
+      "1970": 564,
+      "1980": 382,
+      "1990": 333,
+      "2000": 254,
+      "2010": 155,
+      "2020": 97
+    },
+    "locations": 297,
+    "exams_without_latex": 3,
+    "exams_with_correction": 225,
+    "files": 3012,
+    "failures": 0,
+    "bytes": 57970310,
+    "files_by_type": {
+      "sujet tex": 2713,
+      "corrige tex": 219,
+      "sujet zip": 70,
+      "corrige zip": 7,
+      "sujet pdf": 3
+    }
+  },
+  "parsing": {
+    "status": {
+      "ok": 3009
+    },
+    "exercises": {
+      "sujet": 10622,
+      "corrige": 1583,
+      "annexe": 487
+    }
+  },
+  "filtering": {
+    "no word problem": 5164,
+    "no question about a quantity": 2881,
+    "correction": 1707,
+    "candidate A": 1346,
+    "candidate B": 735,
+    "annex": 363,
+    "needs a figure or a table": 250,
+    "empty": 246
+  },
+  "reading": {
+    "stages": {
+      "recall audit": 4081,
+      "candidate": 2081,
+      "second reading": 1453
+    },
+    "subject_exercises": 10622,
+    "never_read": 4463,
+    "read_without_a_recorded_reason": 4406,
+    "questions_kept": 863,
+    "exercises_kept": 824,
+    "exercises_kept_outside_the_filter": 130,
+    "rejections": {
+      "needs a figure, a table or a graph": 282,
+      "direct computation": 258,
+      "formal algebra or geometry, no statement to translate": 203,
+      "equation or formula already given": 104,
+      "probability or statistics": 31,
+      "arithmetic (gcd, divisibility), not an equation": 25,
+      "incomplete or inconsistent statement": 24,
+      "multiple choice": 5
+    }
+  },
+  "deduplication": {
+    "merged": {
+      "reworded": 16,
+      "exact": 3,
+      "near": 3
+    },
+    "reviewed_pairs": {
+      "same problem in other words": 16,
+      "different problems": 1
+    },
+    "families": 781,
+    "family_sizes": {
+      "1": 729,
+      "2": 46,
+      "3": 4,
+      "4": 2
+    },
+    "entries_reprinted_in_other_exams": 24
+  },
+  "dataset": {
+    "entries": 841,
+    "status": {
+      "annotated": 840,
+      "pending": 1
+    },
+    "by_decade": {
+      "1950": 116,
+      "1960": 59,
+      "1970": 28,
+      "1980": 107,
+      "1990": 251,
+      "2000": 156,
+      "2010": 82,
+      "2020": 42
+    },
+    "by_session_month": {
+      "juin": 532,
+      "septembre": 225,
+      "novembre": 27,
+      "decembre": 20,
+      "mars": 9,
+      "avril": 7,
+      "fevrier": 7,
+      "mai": 7,
+      "octobre": 4,
+      "juillet": 3
+    },
+    "locations": 162,
+    "without_exercise_number": 380,
+    "words": {
+      "min": 11,
+      "median": 64,
+      "max": 184
+    },
+    "suggested_types": {
+      "eq1": 337,
+      "sys": 325,
+      "ineq": 116,
+      "eq2": 63
+    },
+    "suggested_themes": {
+      "prix": 316,
+      "geometrie": 206,
+      "nombre": 104,
+      "denombrement": 84,
+      "mouvement": 44,
+      "partage": 37,
+      "proportion": 20,
+      "masse": 7,
+      "duree": 7,
+      "age": 6,
+      "melange": 4,
+      "conversion": 3,
+      "formule": 3
+    },
+    "excerpts": 666,
+    "with_table": 16,
+    "mentioning_a_figure": 45,
+    "with_source_notes": 28,
+    "with_metadata_note": 13,
+    "with_correction": 132
+  },
+  "metadata_checks": {
+    "corrected": 17,
+    "unresolved, site label kept": 6
+  },
+  "solvability": {
+    "entries": 841,
+    "solved_by_hand": 2,
+    "with_an_impossible_question": 8,
+    "with_remark": 18,
+    "formulations": {
+      "system": 346,
+      "one equation, outside the current verifier": 136,
+      "one equation, accepted by the current verifier": 131,
+      "inequality": 103,
+      "one equation, no single positive integer solution": 82,
+      "several questions": 43
+    }
+  },
+  "annotations": {
+    "entries": 840,
+    "annotators": {
+      "claude-opus-5-6": 840
+    },
+    "categories": {
+      "équation": 369,
+      "système": 356,
+      "inéquation": 115
+    },
+    "several_questions": 45,
+    "with_an_impossible_question": 11,
+    "with_an_integer_unknown": 234,
+    "loader": {
+      "accepted": 787,
+      "refused, several questions": 45,
+      "refused, Aucune solution admissible. Vérification humaine nécessaire.": 3,
+      "refused, Système sans équation linéaire.": 2,
+      "refused, Système sous-déterminé.": 2,
+      "refused, Système de degré supérieur à deux.": 1
+    },
+    "against_corrections": {
+      "same": 123,
+      "differs": 7,
+      "not covered": 2
+    }
+  }
+}
