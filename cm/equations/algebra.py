@@ -140,13 +140,14 @@ def score(prediction, equation, answer, alternatives=()):
     try:
         eq = parse(prediction.strip())
     except ValueError:
-        return dict(valid=False, unique=False, correct=False, structure=False, form=False,
-                    answer_only=False)
+        return dict(valid=False, unique=False, setup=False, correct=False, structure=False,
+                    form=False, answer_only=False)
     references = [parse(text) for text in (equation, *alternatives)]
     correct = eq.answer == answer
     structure = any(eq.structure == ref.structure for ref in references)
     # For a reference such as x=6+12, simplifying the sides erases the entire
     # calculation. In that case require the original arithmetic tree.
     match = structure or (not eq.isolated and any(eq.form == ref.form for ref in references))
-    return dict(valid=True, unique=eq.answer is not None, correct=correct, structure=structure,
-                form=correct and match, answer_only=correct and not match)
+    return dict(valid=True, unique=eq.answer is not None, setup=not eq.isolated,
+                correct=correct, structure=structure, form=correct and match,
+                answer_only=correct and not match)

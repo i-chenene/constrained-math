@@ -2,7 +2,7 @@ import argparse
 from pathlib import Path
 from statistics import mean
 
-from cm.common import OUT, save
+from cm.common import OUT, fingerprint, save
 from .algebra import score
 from .baseline import predict
 from .corpus import load_corpus
@@ -19,7 +19,7 @@ def evaluate(rows, translate):
             if translate is not predict:
                 raise
             prediction = ""
-        metrics = score(prediction, row["equation"], row["answer"])
+        metrics = score(prediction, row["equation"], row["answer"], row.get("alternatives", ()))
         results.append(dict(**row, prediction=prediction, metrics=metrics))
 
     def summarize(group):
@@ -35,16 +35,21 @@ def evaluate(rows, translate):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["demo", "validation", "challenge", "test"], default="validation")
-    parser.add_argument("--adapter", type=Path)
+    model = parser.add_mutually_exclusive_group()
+    model.add_argument("--adapter", type=Path)
+    model.add_argument("--base", action="store_true", help="Evaluate Qwen before fine-tuning")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--data", type=Path)
     args = parser.parse_args()
-    folder = args.adapter or OUT / "equations/baseline"
+    folder = args.adapter or OUT / "equations" / ("base" if args.base else "baseline")
     rows = (load_corpus(args.data) if args.data else dataset()).get(args.split)
     if not rows:
         parser.error(f"Aucun exemple dans {args.split}.")
-    report = evaluate(rows, predictor(args.adapter) if args.adapter else predict)
+    report = evaluate(rows, predictor(args.adapter) if args.adapter or args.base else predict)
     corpus = "custom" if args.data else "synthetic"
-    save(folder / f"{corpus}-{args.split}.json", report)
+    report.update(split=args.split, corpus=fingerprint(args.data) if args.data else corpus,
+                  stage=folder.name)
+    save(args.output or folder / f"{corpus}-{args.split}.json", report)
     print(report["total"])
     for family, metrics in report["families"].items():
         print(family, metrics)

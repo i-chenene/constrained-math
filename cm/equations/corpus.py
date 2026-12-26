@@ -72,4 +72,5 @@ if __name__ == "__main__":
     parser.add_argument("path", type=Path)
     args = parser.parse_args()
     for split, rows in load_corpus(args.path).items():
-        print(split, len(rows))
+        isolated = sum(parse(r["equation"]).isolated for r in rows)
+        print(f"{split}: {len(rows)} examples, {isolated} isolated references fail setup")

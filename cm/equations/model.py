@@ -26,7 +26,9 @@ def load(adapter=None, *, source=MODEL, train=False, cpu=False):
     from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
     if adapter:
-        source = read(Path(adapter) / "run.json")["source"]
+        adapter = Path(adapter)
+        run = read(adapter / "run.json")
+        source = run["source"]
     if not cpu and (not torch.cuda.is_available() or not torch.cuda.is_bf16_supported()):
         raise RuntimeError("CUDA BF16 requis pour le modèle. La démo sans adaptateur utilise le CPU.")
     revision = REVISION if source == MODEL else None
@@ -41,14 +43,23 @@ def load(adapter=None, *, source=MODEL, train=False, cpu=False):
     model.generation_config = GenerationConfig(
         eos_token_id=tokenizer.eos_token_id, pad_token_id=tokenizer.pad_token_id)
     if adapter:
-        model = PeftModel.from_pretrained(model, str(adapter), is_trainable=train)
+        # TRL disables the active LoRA to compute reference log-probabilities.
+        # Merge SFT first so that disabling LoRA recovers the *SFT* policy.
+        if run["stage"] == "sft" or run.get("reference") == "sft":
+            parent = adapter if run["stage"] == "sft" else adapter.parent / "sft"
+            model = PeftModel.from_pretrained(model, str(parent)).merge_and_unload()
+            # PEFT 0.17 leaves metadata behind after removing all LoRA layers.
+            if "peft_config" in vars(model):
+                del model.peft_config
+        if run["stage"] != "sft":
+            model = PeftModel.from_pretrained(model, str(adapter), is_trainable=train)
     return model.to("cpu" if cpu else "cuda"), tokenizer
 
 
-def predictor(adapter):
+def predictor(adapter, *, source=MODEL, cpu=False):
     import torch
 
-    model, tokenizer = load(adapter)
+    model, tokenizer = load(adapter, source=source, cpu=cpu)
     model.eval()
 
     @torch.inference_mode()
