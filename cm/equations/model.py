@@ -31,6 +31,7 @@ def load(adapter=None, *, source=MODEL, train=False, cpu=False):
         raise RuntimeError("CUDA BF16 requis pour le modèle. La démo sans adaptateur utilise le CPU.")
     revision = REVISION if source == MODEL else None
     tokenizer = AutoTokenizer.from_pretrained(source, revision=revision)
+    tokenizer.model_input_names = ["input_ids", "attention_mask"]
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "right" if train and not adapter else "left"
