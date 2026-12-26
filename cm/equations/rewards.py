@@ -1,4 +1,5 @@
 """ConstrainedSQL, Eq. (3) and Algorithm 1. One primal batch, then a fresh dual sample."""
+import json
 from math import isfinite
 from statistics import mean
 
@@ -15,7 +16,7 @@ class Rewards:
         # A form match implies a correct answer. Keep it out of the default
         # constraints to avoid imposing a 95% accuracy floor by construction.
         third = "form" if supervise_form else "setup"
-        self.targets = dict.fromkeys(("valid", "unique", third), 0.95)
+        self.targets = dict.fromkeys(("valid", "solved", third), 0.95)
         self.weights = dict.fromkeys(self.targets, initial)
         self.eta = eta if mode == "adaptive" else 0.0
         self.group_size = group_size
@@ -24,11 +25,13 @@ class Rewards:
         self.batch = []
         self.history = []
 
-    def reward(self, completions, equation, answer, alternatives=None, **kwargs):
+    def reward(self, completions, equation, answer, alternatives=None, domain_json=None, **kwargs):
         if alternatives is None:
             alternatives = [()] * len(completions)
-        self.batch = [score(text, gold, target, refs) for text, gold, target, refs in
-                      zip(completions, equation, answer, alternatives, strict=True)]
+        domains = [None] * len(completions) if domain_json is None else list(map(json.loads, domain_json))
+        self.batch = [score(text, gold, int(target) if domain is None else target, refs, domain)
+                      for text, gold, target, refs, domain in
+                      zip(completions, equation, answer, alternatives, domains, strict=True)]
         # Combine the raw signals before TRL standardizes within prompt groups.
         self.scores = [float(row["correct"]) + sum(self.weights[k] * (row[k] - target)
                                                    for k, target in self.targets.items())

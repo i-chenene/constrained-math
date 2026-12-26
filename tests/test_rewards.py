@@ -6,6 +6,14 @@ from cm.equations.compare import STAGES, compare
 
 
 class RewardTests(unittest.TestCase):
+    def test_interval_reward(self):
+        rewards = Rewards("fixed")
+        a,b = rewards.reward(["2*x<6", "2*x<=6"], ["2x<6"]*2, ["x<3"]*2,
+                             domain_json=['{"x":"real"}']*2)
+        self.assertAlmostEqual(a-b, 1)
+        self.assertTrue(rewards.batch[0]["solved"])
+        self.assertFalse(rewards.batch[0]["unique"])
+
     batch = (["x=18", "42+x=2(12+x)", "42+x=24+2*x", "?"], ["42+x=2*(12+x)"]*4, [18]*4)
 
     def test_ablation(self):

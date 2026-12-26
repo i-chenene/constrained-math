@@ -14,12 +14,16 @@ def evaluate(rows, translate):
     results = []
     for row in rows:
         try:
-            prediction = translate(row["question"])
+            if row.get("domain") and translate is not predict:
+                prediction = translate(row["question"], domain=row["domain"], variables=row.get("variables"))
+            else:
+                prediction = translate(row["question"])
         except ValueError:
             if translate is not predict:
                 raise
             prediction = ""
-        metrics = score(prediction, row["equation"], row["answer"], row.get("alternatives", ()))
+        metrics = score(prediction, row["equation"], row["answer"], row.get("alternatives", ()),
+                        row.get("domain"))
         results.append(dict(**row, prediction=prediction, metrics=metrics))
 
     def summarize(group):

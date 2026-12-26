@@ -43,9 +43,11 @@ def main():
     with TemporaryDirectory() as tmp:
         source = str(Path(tmp) / "tiny")
         tok = tiny_model(source)
-        rows = [dict(question=f"Quel nombre augmenté de {k} donne {18+k} ?",
-                     equation=EQUATIONS[k-1], answer=18, split="train", group=str(k))
-                for k in (1, 2)]
+        rows = [dict(question="Quel nombre augmenté de 1 donne 19 ?",
+                     equation=EQUATIONS[0], answer=18, split="train", group="1"),
+                dict(question="Quel nombre augmenté de 2 donne 20 ?",
+                     equations=[EQUATIONS[1]], answer="x=18", domain={"x": "real"},
+                     variables={"x": "nombre cherché"}, split="train", group="2")]
         example = encode(tok, rows[0])
         assert example["labels"][0] == -100 and example["labels"][-2:] == [3, tok.eos_token_id]
         data = Path(tmp) / "smoke.jsonl"
@@ -76,7 +78,7 @@ def main():
             print(f"{stage} OK")
 
         validation = [dict(question="Je triple un nombre et trouve 54. Quel est ce nombre ?",
-                           equation="3*x=54", answer=18, family="test")]
+                           equation="3*x=54", answer="x=18", family="test", domain={"x": "real"})]
         reports = {}
         for stage in STAGES:
             path = None if stage == "base" else Path(tmp) / "42" / stage

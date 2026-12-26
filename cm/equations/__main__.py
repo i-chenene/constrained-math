@@ -1,9 +1,27 @@
 import argparse
 
+from sympy import FiniteSet, latex
+
 from .algebra import parse
 from .baseline import predict
 from .data import dataset
 from .model import predictor
+from .relations import solve_model
+
+
+def display_model(equation, domain):
+    model = solve_model(equation, domain)
+    names = ", ".join(model.names)
+    values = model.solutions
+    print(equation)
+    if model.unique and isinstance(values, FiniteSet):
+        point, = values
+        point = (point,) if len(model.names) == 1 else point
+        assignment = r",\quad ".join(f"{name}={latex(v)}" for name, v in zip(model.names, point))
+        print(rf"\[{assignment}\]")
+    else:
+        lhs = f"({names})" if len(model.names) > 1 else names
+        print(rf"\[{lhs}\in {latex(values)}\]")
 
 
 def display(question, equation):
@@ -19,12 +37,27 @@ def main():
     parser = argparse.ArgumentParser(description="Énoncé français → équation et solution")
     parser.add_argument("question", nargs="?")
     parser.add_argument("--adapter")
+    parser.add_argument("--solve", help="Résoudre des relations séparées par un point-virgule.")
+    parser.add_argument("--domain", action="append", metavar="NOM:DOMAINE",
+                        help="Exemple : --domain 'x:integer, x>=0'. Répéter pour chaque inconnue.")
     args = parser.parse_args()
+    try:
+        domain = dict(v.split(":", 1) for v in args.domain) if args.domain else None
+        if args.solve:
+            display_model(args.solve, domain)
+            return
+    except ValueError as exc:
+        parser.error(str(exc))
+    if domain and not (args.adapter and args.question):
+        parser.error("Préciser --solve ou fournir un adaptateur et un énoncé.")
     translate = predictor(args.adapter) if args.adapter else predict
     questions = [args.question] if args.question else [r["question"] for r in dataset()["demo"]]
     for question in questions:
         try:
-            display(question, translate(question))
+            if domain:
+                display_model(translate(question, domain=domain), domain)
+            else:
+                display(question, translate(question))
         except ValueError as exc:
             parser.error(str(exc))
 

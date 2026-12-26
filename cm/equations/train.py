@@ -1,5 +1,6 @@
 """Completion-only LoRA SFT followed by independent GRPO runs."""
 import argparse
+import json
 import math
 import random
 from pathlib import Path
@@ -19,8 +20,12 @@ from .model import CAP, MODEL, REVISION, load, prompt
 from .rewards import Rewards
 
 
+def training_prompt(tok, row):
+    return prompt(tok, row["question"], row.get("domain"), row.get("variables"))
+
+
 def encode(tokenizer, row):
-    prefix = tokenizer.encode(prompt(tokenizer, row["question"]), add_special_tokens=False)
+    prefix = tokenizer.encode(training_prompt(tokenizer, row), add_special_tokens=False)
     suffix = tokenizer.encode(row["equation"], add_special_tokens=False) + [tokenizer.eos_token_id]
     if len(suffix) > CAP:
         raise ValueError("Reference exceeds the generation budget.")
@@ -32,7 +37,7 @@ def encode(tokenizer, row):
 def constraint_sample(model, tok, rows, config, size, seed):
     """Estimate c under the updated policy on fresh, uniformly sampled prompts."""
     examples = random.Random(seed).choices(rows, k=size)
-    prompts = [prompt(tok, r["question"]) for r in examples]
+    prompts = [training_prompt(tok, r) for r in examples]
     inputs = tok(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to(model.device)
     training = model.training
     try:
@@ -46,7 +51,7 @@ def constraint_sample(model, tok, rows, config, size, seed):
     finally:
         model.train(training)
     texts = tok.batch_decode(ids[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)
-    return [score(text, r["equation"], r["answer"], r["alternatives"])
+    return [score(text, r["equation"], r["answer"], r["alternatives"], r.get("domain"))
             for text, r in zip(texts, examples, strict=True)]
 
 
@@ -105,9 +110,10 @@ def train(stage, root, seed=42, steps=None, *, data, source=MODEL, cpu=False,
                             beta=beta, loss_type="grpo", scale_rewards="group",
                             temperature=1.0, top_p=1.0, top_k=0,
                             remove_unused_columns=False),
-            train_dataset=Dataset.from_list([dict(equation=row["equation"], answer=row["answer"],
+            train_dataset=Dataset.from_list([dict(equation=row["equation"], answer=str(row["answer"]),
+                                                  domain_json=json.dumps(row.get("domain")),
                                                   alternatives=row["alternatives"],
-                                                  prompt=prompt(tok, row["question"]))
+                                                  prompt=training_prompt(tok, row))
                                              for row in rows]), callbacks=[DualUpdate()])
     if trainer.accelerator.num_processes != 1:
         raise RuntimeError("Launch one process on one device.")

@@ -5,16 +5,25 @@ from cm.common import read
 
 MODEL = "Qwen/Qwen2.5-Math-7B-Instruct"
 REVISION = "ef9926d75ab1d54532f6a30dd5e760355eb9aa4d"
-CAP = 48
+CAP = 128
 
 
-def prompt(tokenizer, question):
+def prompt(tokenizer, question, domain=None, variables=None):
     instruction = (
         "Traduis le problème en une seule équation en x. x représente la quantité "
         "demandée, entière strictement positive. Conserve les opérations de l'énoncé. "
         "Utilise uniquement les chiffres, x, +, -, *, /, (, ) et =. "
         "Écris les multiplications avec *. Ne résous pas l'équation. Aucun commentaire.\n"
     )
+    if domain:
+        names = ", ".join(f"{key} ({(variables or {}).get(key, key)}, {domain[key]})"
+                          for key in sorted(domain))
+        instruction = (
+            "Traduis le problème en équations ou inéquations. Sépare les relations par ; "
+            "et utilise =, <, <=, >, >=, +, -, *, /, ^2 et le point décimal. "
+            "Ne résous pas le problème. Aucun commentaire.\n"
+            f"Inconnues et domaines : {names}.\n"
+        )
     return tokenizer.apply_chat_template(
         [{"role": "user", "content": instruction + question}],
         tokenize=False, add_generation_prompt=True)
@@ -63,8 +72,8 @@ def predictor(adapter, *, source=MODEL, cpu=False):
     model.eval()
 
     @torch.inference_mode()
-    def predict(question):
-        inputs = tokenizer(prompt(tokenizer, question), add_special_tokens=False,
+    def predict(question, domain=None, variables=None):
+        inputs = tokenizer(prompt(tokenizer, question, domain, variables), add_special_tokens=False,
                            return_tensors="pt").to(model.device)
         ids = model.generate(**inputs, max_new_tokens=CAP, do_sample=False)
         return tokenizer.decode(ids[0, inputs.input_ids.shape[1]:], skip_special_tokens=True).strip()
