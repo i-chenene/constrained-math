@@ -1,89 +1,102 @@
 # ConstrainedMath
 
-ConstrainedMath vise à traduire un problème de maths rédigé en français en une équation à une inconnue. Le modèle propose l’équation. SymPy calcule ensuite la solution exacte.
+I started ConstrainedMath after reading Weiqin Chen et al.’s paper [*ConstrainedSQL: Training LLMs for Text2SQL via Constrained Reinforcement Learning*](https://arxiv.org/abs/2511.09693). They train a model to turn a question into a SQL query. What I wanted to try was pretty similar. Could I give a model a maths problem in French and get back the equation I’d write down to solve it?
+
+Take the kind of problem you might get on the *brevet*, the exam at the end of middle school in France.
 
 > Un père a 42 ans et son fils a 12 ans. Dans combien d’années le père aura-t-il exactement le double de l’âge de son fils ?
 
+If $x$ is the number of years we have to wait, I want the model to give me
+
 $$42+x=2(12+x)$$
+
+Then I can let SymPy solve it.
 
 $$x=18$$
 
-Ici, $x$ désigne le nombre d’années à attendre. La réponse seule ne suffit pas pour vérifier la mise en équation.
+What I like about this example is that $x$ shows up twice. Both of them get older, and it’s the son’s age **in $x$ years** that we need to double. If I only check the final answer, a model that writes `x=18` gets exactly the same reward. So how do I reward it for setting up the equation in the first place?
 
-## Essayer sur CPU
+## What I took from ConstrainedSQL
 
-Avec [uv](https://docs.astral.sh/uv/) depuis la racine du dépôt, sous Windows ou Linux x86-64, Python 3.11.
+In ConstrainedSQL, the model gets a reward when running its query returns the right result. The authors also track constraints, like whether the query runs at all. Each constraint has its own Lagrange multiplier. If the model keeps missing a target, that multiplier goes up.
+
+That’s the training rule I borrowed from ConstrainedSQL. In my [first experiment](TOKEN_BUDGET.md), I used it to put a budget on the average number of tokens a model spent solving arithmetic problems. Here, SymPy plays the role of the SQL engine. I can check the answer by solving the equation, then separately check whether the model kept the operations in the original problem.
+
+## What works so far
+
+You can try the example on CPU with [uv](https://docs.astral.sh/uv/) and Python 3.11 on Windows or Linux x86-64. Run these from the root of the repo.
 
 ```sh
 uv run --locked --no-default-groups python -m cm.equations
 uv run --locked --no-default-groups python -m cm.equations "Un père a 42 ans et son fils a 12 ans. Dans combien d'années le père aura-t-il exactement le double de l'âge de son fils ?"
+```
+
+I haven’t trained Qwen on the *brevet* problems yet. The CPU demo picks the closest of 12 sentence templates and plugs the numbers into the corresponding equation. It covers ages, rectangles, sharing a treasure and rental prices.
+
+I tried it on 128 synthetic problems and it got every equation right. That sounds pretty good until you look at the questions. There are only four ways of phrasing them. When I tried 12 hand-written problems with things like extra numbers or the same information in a different order, it got 3 right.
+
+| CPU demo | Matching equation | Correct answer |
+| --- | ---: | ---: |
+| Synthetic validation | 128/128 | 128/128 |
+| Hand-written problems | 3/12 | 3/12 |
+
+```sh
+uv run --locked --no-default-groups python -m cm.equations.evaluate
+uv run --locked --no-default-groups python -m cm.equations.evaluate --split challenge
 uv run --locked --no-default-groups python -m unittest discover -s tests
 ```
 
-Sans adaptateur, la démo cherche la formulation la plus proche parmi 12 modèles de phrases et y remplace les nombres. Elle couvre les âges, les rectangles, les partages et les locations. Une formulation différente peut produire une erreur ou une équation plausible mais fausse.
+I track whether I can parse the equation, whether it has a unique positive integer solution, whether that solution is right and whether the equation matches the structure of the reference.
 
-## Préparer ses propres annotations
+For example, `2*(x+12)=x+42` counts as a match. You can swap sides or change the order of the operands in a sum or product. Expanding the right side to get `42+x=24+2*x` is perfectly fine mathematically, but the current check will reject it. That’s one limitation I’ll have to keep in mind when I look at the model’s mistakes.
 
-Créer un fichier UTF-8, par exemple `brevet.jsonl`, avec un objet JSON par ligne. Cette ligne illustre le format avec l’exemple des âges inventé pour le projet.
+## Building the dataset
+
+I’m putting together my own dataset from past *brevet* papers in the APMEP archives. I keep one problem per line in a UTF-8 file called `brevet.jsonl`. Here’s how I’d annotate the example above.
 
 ```json
-{"group":"demo-ages-01","split":"train","question":"Un père a 42 ans et son fils a 12 ans. Dans combien d’années le père aura-t-il le double de l’âge de son fils ?","equation":"42+x=2*(12+x)","answer":18,"family":"ages","unknown":"années à attendre","source":"exemple personnel"}
+{"group":"demo-ages-01","split":"train","question":"Un père a 42 ans et son fils a 12 ans. Dans combien d’années le père aura-t-il exactement le double de l’âge de son fils ?","equation":"42+x=2*(12+x)","answer":18,"family":"ages","unknown":"années à attendre","source":"exemple personnel"}
 ```
 
-| Champ | Contenu |
-| --- | --- |
-| `group` | Identifiant stable de l’exercice. Garder le même pour toutes ses variantes, par exemple `dnb-annee-centre-exercice`. |
-| `split` | `train`, `validation` ou `test`. Réserver le test pour l’évaluation finale. |
-| `question` | Énoncé autonome. Inclure les données indispensables d’une figure ou d’une question précédente. |
-| `equation` | Égalité avant résolution, en texte brut. Utiliser `x` pour la quantité demandée et `+ - * / ( )` avec des entiers. |
-| `answer` | Solution entière strictement positive, en nombre JSON. |
-| `family`, `unknown`, `source` | Facultatifs. Indiquer le thème, la définition de x avec son unité et la provenance précise (URL, session, page et question). |
+Only `question` goes into the prompt, so it needs to make sense on its own. If a length is given in a diagram or a previous question, I include it in the text.
+
+- `group` identifies the original exercise. All its variants stay together in one `split` (`train`, `validation` or `test`).
+- `equation` is the equation before solving it. I use `x` for the quantity the question asks for, integers and `+ - * / ( )`.
+- `answer` is a JSON number. For now I stick to equations with a single positive integer solution and degree at most two after clearing the denominators. The solver excludes values that would cause a division by zero.
+- `family`, `unknown` and `source` are optional. I use them to record the topic, what $x$ stands for and where to find the exercise (URL, exam session, page and question).
 
 ```sh
 uv run --locked --no-default-groups python -m cm.equations.corpus brevet.jsonl
 ```
 
-Le contrôle signale la ligne en erreur, les questions en double, les exercices et équations répartis entre plusieurs ensembles et les réponses incompatibles avec l’équation. Seul l’énoncé entre dans le prompt. Il faut relire les annotations pour juger de leur fidélité au texte.
+This flags duplicate questions, exercises or equations that appear in more than one split, and answers that disagree with the solver. I still have to read the question to check that I wrote the right equation.
 
-Cette première version accepte une seule inconnue, une solution unique dans les entiers positifs et un degré maximal de deux après élimination des dénominateurs. Les valeurs interdites sont exclues. Les systèmes, les inéquations, les décimaux et les solutions négatives restent hors périmètre.
+## What I plan to run on an A100
 
-## Entraîner sur une A100
+I’ll start by fine-tuning Qwen2.5-Math-7B-Instruct with LoRA for two epochs (`sft`). The loss only covers the equation and the end of the response. Then I’ll start two separate 96-step runs from that same adapter.
 
-Le script attend un fichier personnel avec au moins deux exemples d’entraînement et un exemple de validation. Ces minima servent à exécuter le code. Pour comparer les méthodes, il faut un corpus plus varié. Aucun sujet du brevet ni poids entraîné sur ces sujets n’est inclus.
+- `grpo` gets a reward of 1 if solving the generated equation gives the right answer and 0 otherwise.
+- `adaptive` gets the same reward plus three constraints. I’m starting with targets of 95% valid equations, 90% with a unique positive integer solution and 85% matching the reference structure. Each time the batch falls short of a target, its weight goes up. When it exceeds the target, the weight goes down, with a lower bound of zero.
+
+The question I want to answer is whether the second run gets more equations right on problems it hasn’t seen, and how often that changes the final answer.
 
 ```sh
 sbatch scripts/equations.sbatch brevet.jsonl 42
 ```
 
-Lancer depuis la racine du dépôt avec uv, un pilote compatible CUDA 12.8 et un accès aux dépendances et aux poids, ou des caches déjà remplis. Adapter les paramètres Slurm au cluster. Le script demande une A100 et exécute trois entraînements puis évalue chacun sur la validation.
+The [Slurm script](scripts/equations.sbatch) requests one A100 and evaluates each stage on the validation split. It needs at least two training examples and one validation example just to run. The exam dataset and trained adapters aren’t included in this repo.
 
-1. `sft` ajuste Qwen2.5-Math-7B-Instruct avec LoRA pendant deux époques. La perte porte sur l’équation et la fin de réponse.
-2. `grpo` repart de cet adaptateur pour 96 étapes et récompense la solution correcte.
-3. `adaptive` repart du même adaptateur pour 96 étapes. Les poids augmentent lorsque les taux observés sont sous les cibles et diminuent sinon, avec un plancher à zéro. Les cibles initiales sont 95 % d’équations valides, 90 % de solutions uniques et 85 % de structures conformes. Ce sont des paramètres expérimentaux.
+Run it from the repo root with uv, a CUDA 12.8 compatible driver and access to the packages and model weights, either online or cached. Adjust the Slurm options for your cluster. The adapters and reports go to `outputs/equations/runs/<seed>/<stage>`. Use a fresh seed for another run.
 
-Les adaptateurs et les rapports sont dans `outputs/equations/runs/<seed>/<stage>`. Utiliser une nouvelle graine ou un nouveau dossier pour un autre essai. Pour interroger un adaptateur sur GPU ou évaluer le jeu de test après avoir fixé le protocole, utiliser par exemple
+Once I’ve settled on the training settings, I’ll use the held-out test split. Here’s how to try the SFT adapter on GPU and evaluate it.
 
 ```sh
-uv run --locked python -m cm.equations --adapter outputs/equations/runs/42/sft "Un père a 42 ans et son fils a 12 ans. Dans combien d'années aura-t-il le double de son âge ?"
+uv run --locked python -m cm.equations --adapter outputs/equations/runs/42/sft "Un père a 42 ans et son fils a 12 ans. Dans combien d'années le père aura-t-il exactement le double de l'âge de son fils ?"
 uv run --locked python -m cm.equations.evaluate --adapter outputs/equations/runs/42/sft --data brevet.jsonl --split test
 ```
 
-Le test technique `uv run --locked python -m cm.equations.smoke` utilise le groupe de dépendances GPU mais force le calcul sur CPU. Il crée un Qwen miniature aléatoire, exécute deux étapes par méthode et recharge chaque adaptateur. Il vérifie le fonctionnement du code sans mesurer la qualité du modèle.
-
-## Mesurer la mise en équation
-
-Les rapports distinguent la validité, l’unicité, la solution correcte et la structure. La comparaison structurelle accepte l’inversion des membres et la permutation des opérandes de chaque addition ou multiplication. Elle distingue `x=18` de `42+x=2*(12+x)`. Une transformation mathématiquement légitime comme un développement peut donc être refusée.
+I’ve tested the training code on CPU with a tiny randomly initialized Qwen. The smoke test uses the full training dependencies, runs two steps per stage and reloads each adapter.
 
 ```sh
-uv run --locked --no-default-groups python -m cm.equations.evaluate
-uv run --locked --no-default-groups python -m cm.equations.evaluate --split challenge
+uv run --locked python -m cm.equations.smoke
 ```
-
-| Démo par similarité | Équation conforme | Solution correcte |
-| --- | ---: | ---: |
-| Validation synthétique, quatre formulations | 128/128 | 128/128 |
-| Cas écrits à la main pour éprouver la démo | 3/12 | 3/12 |
-
-Ces petits jeux servent au développement. Ils sont indépendants du corpus personnel et ne mesurent pas la performance sur le brevet.
-
-L’[expérience initiale sur le budget de tokens](TOKEN_BUDGET.md) et ses résultats restent disponibles.
