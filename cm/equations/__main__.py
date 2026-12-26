@@ -3,6 +3,7 @@ import argparse
 from .algebra import parse
 from .baseline import predict
 from .data import dataset
+from .model import predictor
 
 
 def display(question, equation):
@@ -17,11 +18,13 @@ def display(question, equation):
 def main():
     parser = argparse.ArgumentParser(description="Énoncé français → équation et solution")
     parser.add_argument("question", nargs="?")
+    parser.add_argument("--adapter")
     args = parser.parse_args()
+    translate = predictor(args.adapter) if args.adapter else predict
     questions = [args.question] if args.question else [r["question"] for r in dataset()["demo"]]
     for question in questions:
         try:
-            display(question, predict(question))
+            display(question, translate(question))
         except ValueError as exc:
             parser.error(str(exc))
 

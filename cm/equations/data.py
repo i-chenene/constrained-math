@@ -1,7 +1,9 @@
 """Synthetic problems. Each wording and numeric instance belongs to one split."""
 from dataclasses import dataclass
+from pathlib import Path
 from random import Random
 
+from cm.common import read
 from .algebra import parse
 
 
@@ -73,8 +75,14 @@ def instances(name):
 def dataset():
     rng = Random(2026)
     splits = {key: [] for key in ("train", "validation", "test", "demo")}
+    splits["challenge"] = read(Path(__file__).with_name("challenge.json"))
+    reserved = {r["equation"] for r in splits["challenge"]}
+    for row in splits["challenge"]:
+        if parse(row["equation"]).answer != row["answer"]:
+            raise ValueError(f"Inconsistent challenge label: {row}")
     for name, family in FAMILIES.items():
-        pool = sorted(set(instances(name)) - {family.demo})
+        pool = sorted(v for v in set(instances(name)) - {family.demo}
+                      if family.formula.format(*v) not in reserved)
         rng.shuffle(pool)
         for split, count in (("train", 192), ("validation", 32), ("test", 32), ("demo", 1)):
             for i in range(count):

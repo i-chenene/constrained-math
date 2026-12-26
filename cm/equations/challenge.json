@@ -1,0 +1,74 @@
+[
+  {
+    "family": "ages",
+    "question": "Hugo vient de fêter ses dix ans. Sa mère en a trente-sept. Dans combien d’années aura-t-elle le double de son âge ?",
+    "equation": "37+x=2*(10+x)",
+    "answer": 17
+  },
+  {
+    "family": "ages",
+    "question": "J'ai 14 ans. Mon père, qui a 2 frères, a 50 ans. Dans combien d'années aura-t-il deux fois mon âge ?",
+    "equation": "50+x=2*(14+x)",
+    "answer": 22
+  },
+  {
+    "family": "ages",
+    "question": "Une mère a 39 ans et sa fille a 11 ans. Dans combien d'années l’âge de la mère sera-t-il le double de celui de sa fille ?",
+    "equation": "39+x=2*(11+x)",
+    "answer": 17
+  },
+  {
+    "family": "rectangle",
+    "question": "On utilise 74 m de grillage pour clôturer entièrement un potager rectangulaire. Un grand côté dépasse un petit côté de 5 m. Combien mesure un petit côté en mètres ?",
+    "equation": "2*x+2*(x+5)=74",
+    "answer": 16
+  },
+  {
+    "family": "rectangle",
+    "question": "La largeur d'un rectangle est inférieure de 7 cm à sa longueur. Quel est le plus petit côté en cm si le périmètre mesure 62 cm ?",
+    "equation": "2*x+2*(x+7)=62",
+    "answer": 12
+  },
+  {
+    "family": "rectangle",
+    "question": "Un rectangle a un périmètre de 108 cm. Sa longueur mesure huit centimètres de plus que sa largeur. Quelle est sa largeur en cm ?",
+    "equation": "2*x+2*(x+8)=108",
+    "answer": 23
+  },
+  {
+    "family": "pirates",
+    "question": "Chaque pirate aurait 3 pièces de moins si 4 nouveaux venus participaient au partage des 144 pièces. Quel est le nombre actuel de pirates ?",
+    "equation": "144/x-144/(x+4)=3",
+    "answer": 12
+  },
+  {
+    "family": "pirates",
+    "question": "Les pirates ont 2 coffres qui contiennent en tout 360 pièces d'or. S'ils étaient 5 de plus, chacun aurait 6 pièces de moins. Combien sont-ils ?",
+    "equation": "360/x-360/(x+5)=6",
+    "answer": 15
+  },
+  {
+    "family": "pirates",
+    "question": "Des pirates se partagent également 120 pièces d’or. S’ils étaient 2 de plus, chacun recevrait 2 pièces de moins. Combien sont-ils ?",
+    "equation": "120/x-120/(x+2)=2",
+    "answer": 10
+  },
+  {
+    "family": "location",
+    "question": "Un loueur demande 6 euros par heure de canoë. Au tarif horaire s'ajoutent 9 euros d'assurance fixe. Combien d'heures correspondent à une facture de 51 euros ?",
+    "equation": "9+6*x=51",
+    "answer": 7
+  },
+  {
+    "family": "location",
+    "question": "Le ticket de stationnement indique 43 euros. L'accès au parking coûte 3 euros et chaque heure est facturée 5 euros. Combien d'heures a duré le stationnement ?",
+    "equation": "3+5*x=43",
+    "answer": 8
+  },
+  {
+    "family": "location",
+    "question": "Je paie 4 euros de frais fixes puis 11 euros par heure pour louer un bateau. J'ai dépensé 70 euros en tout. Combien d'heures ai-je navigué ?",
+    "equation": "4+11*x=70",
+    "answer": 6
+  }
+]

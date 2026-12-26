@@ -1,0 +1,60 @@
+"""Shared prompt, model loading and greedy decoding for SFT and GRPO."""
+from pathlib import Path
+
+from cm.common import read
+
+MODEL = "Qwen/Qwen2.5-Math-7B-Instruct"
+REVISION = "ef9926d75ab1d54532f6a30dd5e760355eb9aa4d"
+CAP = 48
+
+
+def prompt(tokenizer, question):
+    instruction = (
+        "Traduis le problème en une seule équation en x. x représente la quantité "
+        "demandée, entière strictement positive. Conserve les opérations de l'énoncé. "
+        "Utilise uniquement les chiffres, x, +, -, *, /, (, ) et =. "
+        "Écris les multiplications avec *. Ne résous pas l'équation. Aucun commentaire.\n"
+    )
+    return tokenizer.apply_chat_template(
+        [{"role": "user", "content": instruction + question}],
+        tokenize=False, add_generation_prompt=True)
+
+
+def load(adapter=None, *, source=MODEL, train=False, cpu=False):
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
+
+    if adapter:
+        source = read(Path(adapter) / "run.json")["source"]
+    if not cpu and (not torch.cuda.is_available() or not torch.cuda.is_bf16_supported()):
+        raise RuntimeError("CUDA BF16 requis pour le modèle. La démo sans adaptateur utilise le CPU.")
+    revision = REVISION if source == MODEL else None
+    tokenizer = AutoTokenizer.from_pretrained(source, revision=revision)
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "right" if train and not adapter else "left"
+    model = AutoModelForCausalLM.from_pretrained(
+        source, revision=revision, dtype=torch.float32 if cpu else torch.bfloat16,
+        attn_implementation="sdpa")
+    model.generation_config = GenerationConfig(
+        eos_token_id=tokenizer.eos_token_id, pad_token_id=tokenizer.pad_token_id)
+    if adapter:
+        model = PeftModel.from_pretrained(model, str(adapter), is_trainable=train)
+    return model.to("cpu" if cpu else "cuda"), tokenizer
+
+
+def predictor(adapter):
+    import torch
+
+    model, tokenizer = load(adapter)
+    model.eval()
+
+    @torch.inference_mode()
+    def predict(question):
+        inputs = tokenizer(prompt(tokenizer, question), add_special_tokens=False,
+                           return_tensors="pt").to(model.device)
+        ids = model.generate(**inputs, max_new_tokens=CAP, do_sample=False)
+        return tokenizer.decode(ids[0, inputs.input_ids.shape[1]:], skip_special_tokens=True).strip()
+
+    return predict
