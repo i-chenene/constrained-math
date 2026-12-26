@@ -32,3 +32,14 @@ class CorpusTests(unittest.TestCase):
                        dict(group="other", equation="x+1=19")):
             with self.assertRaisesRegex(ValueError, "ligne 2"):
                 self.load(self.example, dict(self.example, split="test", **change))
+
+    def test_expanded_leak_and_reference_alternatives(self):
+        other = dict(self.example, split="test", question="Variante", group="other")
+        with self.assertRaisesRegex(ValueError, "ligne 2"):
+            self.load(self.example, dict(other, equation="x+42=24+2x"))
+        with self.assertRaisesRegex(ValueError, "ligne 2"):
+            self.load(dict(self.example, alternatives=["42-2*12=2*x-x"]),
+                      dict(other, equation="42-2*12=2*x-x"))
+        for bad in (["x=18"], ["18=(x)"], ["x+2=21"], ["42+x=24+2*x"], "42-x=24"):
+            with self.assertRaisesRegex(ValueError, "ligne 1"):
+                self.load(dict(self.example, alternatives=bad))
