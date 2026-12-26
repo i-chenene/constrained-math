@@ -11,7 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 from cm.equations import algebra as verifier
 from cm.equations.corpus import validate_models
 
-from .annotate import FILE
+from .annotate import ERRATA, FILE, reviewed
 from .build import DATASET, DUPLICATES, METADATA, PROVENANCE
 from .common import ANNOTATIONS, PROCESSED, RAW, REPORTS, read_jsonl
 from .crawl import CATALOG, MONTHS, ascii_fold
@@ -20,7 +20,7 @@ from .exercises import EXERCISES
 from .filtering import FILTER_LOG
 from .selection import load
 from .solvability import SOLVABILITY, letters
-from .splits import TRAINING
+from .splits import TRAINING, alternatives
 
 OUT = REPORTS / "statistics.json"
 CORRECTIONS = ANNOTATIONS / "corrections.jsonl"  # annotated answers against the published corrections
@@ -63,7 +63,7 @@ def loadable(row):
     if isinstance(row["answer"], list):
         return "refused, several questions"
     try:
-        validate_models({**row, "alternatives": []}, "train", {})
+        validate_models({**row, "alternatives": alternatives(row)}, "train", {})
     except ValueError as exc:
         return f"refused, {exc}"
     return "accepted"
@@ -146,7 +146,9 @@ def collect():
             "with_an_impossible_question": sum("none" in r["solutions"] for r in solved),
             "with_remark": sum(bool(r["remark"]) for r in solved),
             "formulations": ranked(map(formulation, solved))},
-        "annotations": annotated([r for r in read_jsonl(FILE) if r.get("answer")]),
+        "annotations": annotated([reviewed(r) for r in read_jsonl(FILE) if r.get("answer")]),
+        "reviewed_inequalities": [d["id"] for d in dataset
+                                  if d["id"] in ERRATA and d["annotation_status"] == "annotated"],
         "splits": {name: {"problems": len(rows), "groups": len({r["group"] for r in rows}),
                           "types": ranked(r["family"] for r in rows),
                           "years": [min(r["source"]["year"] for r in rows), max(r["source"]["year"] for r in rows)]}

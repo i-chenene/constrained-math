@@ -1,6 +1,6 @@
 """Stage 7: write the dataset, one entry per distinct problem, and its provenance.
 
-data/processed/dataset.jsonl     the published schema, annotation fields left empty
+data/processed/dataset.jsonl     the published schema, with saved annotations restored
 data/processed/provenance.jsonl  for each entry: file, lines, corrections, duplicates, family, flags
 data/processed/duplicates.jsonl  full text of the wordings merged into another entry
 """
@@ -141,7 +141,10 @@ def build():
 
 
 def main():
+    from .annotate import FILE, restore
+
     dataset, provenance, merged = build()
+    restore(dataset, read_jsonl(FILE))
     write_jsonl(DATASET, dataset)
     write_jsonl(PROVENANCE, provenance)
     write_jsonl(DUPLICATES, merged)

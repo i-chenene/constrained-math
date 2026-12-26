@@ -33,13 +33,24 @@ SHARE = 0.15
 SEED = 42
 
 
+def alternatives(row):
+    """Accept an explicit restatement of the given bounds in these comparisons."""
+    bounds = {
+        "2023-brevet-metro-pro-sept-23-fh-ex3": "35<=x<=50",
+        "2025-brevet-metropole-pro-26-06-2025-dv-ex3": "x>8",
+    }
+    if row["id"] in bounds:
+        return [";".join([*row["equations"], bounds[row["id"]]])]
+    return []
+
+
 def forms(row):
     """The keys the loader uses to recognise an equation, or None if it refuses the row."""
     if row["annotation_status"] != "annotated" or isinstance(row["answer"], list):
         return None
     keys = {}
     try:
-        validate_models({**row, "alternatives": []}, "train", keys)
+        validate_models({**row, "alternatives": alternatives(row)}, "train", keys)
     except ValueError:
         return None
     return list(keys)
@@ -99,10 +110,17 @@ def main():
     same = {c["id"] for c in read_jsonl(CORRECTIONS) if c["result"] == "same"}
     names, kinds = groups([family[r["id"]] for r in rows], keys), [kind(r) for r in rows]
     split = assign(names, kinds, [r["id"] in same for r in rows])
-    write_jsonl(TRAINING, [{"id": r["id"], "split": s, "group": g, "family": k, "question": r["question"],
-                            **{f: r[f] for f in ANNOTATED}, "source": r["source"]}
-                           for r, s, g, k in zip(rows, split, names, kinds) if s])
-    corpus = load_corpus(TRAINING)
+    output = [{"id": r["id"], "split": s, "group": g, "family": k, "question": r["question"],
+               **{f: r[f] for f in ANNOTATED}, "source": r["source"],
+               **({"alternatives": variants} if (variants := alternatives(r)) else {})}
+              for r, s, g, k in zip(rows, split, names, kinds) if s]
+    staging = TRAINING.with_suffix(".pending.jsonl")
+    write_jsonl(staging, output)
+    try:
+        corpus = load_corpus(staging)
+        staging.replace(TRAINING)
+    finally:
+        staging.unlink(missing_ok=True)
     print(", ".join(f"{name}: {len(part)}" for name, part in corpus.items()) + f", left out: {split.count(None)}")
 
 

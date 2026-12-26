@@ -29,6 +29,35 @@ from .selection import checksum
 
 FILE = ANNOTATIONS / "annotations.jsonl"
 
+# Errata for the original Claude rows. Keep the unedited annotations and
+# the historical comparisons against published corrections on disk.
+ERRATA = {
+    # Membership must beat both alternatives strictly. Premium ties at 20.
+    "2015-brevet-caledonie-8dec-2015-ex8": (
+        "967225ad62bb", ["10+2*x<4*x"], "x >= 6",
+        dict(equations=["10+2*x<4*x", "10+2*x<50"], answer="6 <= x <= 19")),
+    # The question restricts the order size before comparing the two quotes.
+    "2023-brevet-metro-pro-sept-23-fh-ex3": (
+        "4ff0fff7ae41", ["900+50*x<80*x"], "x >= 31",
+        dict(domain={"x": "integer, 35 <= x <= 50"}, answer="35 <= x <= 50")),
+    # Elsa explicitly buys more than eight tickets.
+    "2025-brevet-metropole-pro-26-06-2025-dv-ex3": (
+        "9881ad24495b", ["49+0.7*80*x<80*x"], "x >= 3",
+        dict(domain={"x": "integer, x > 8"}, answer="x >= 9")),
+}
+
+
+def reviewed(row):
+    if row["id"] not in ERRATA or not row.get("answer"):
+        return row
+    sha, equations, answer_text, changes = ERRATA[row["id"]]
+    original = dict(sha1=sha, equations=equations, answer=answer_text, domain={"x": "nonnegative integer"})
+    if all(row.get(k) == v for k, v in original.items()):
+        return {**row, **changes}
+    if all(row.get(k) == v for k, v in {**original, **changes}.items()):
+        return row
+    raise ValueError(f"{row['id']}: annotation changed, review the erratum")
+
 
 def systems(row):
     """Pairs (equations, answer), one per question of the entry."""
@@ -94,6 +123,18 @@ def blank(dataset, rows, count):
              **dict.fromkeys(ANNOTATED), "annotator": None} for d in todo]
 
 
+def restore(dataset, rows):
+    """Validate before replacing an existing dataset, including after a rebuild."""
+    for d in dataset:
+        d.update(dict.fromkeys(ANNOTATED), annotation_status="pending")
+    errors = merge(dataset, map(reviewed, rows))
+    if errors:
+        raise ValueError("\n".join(f"{name}: {message}" for name, message in errors.items()))
+    if not any(d["annotation_status"] == "annotated" for d in dataset):
+        if any(d["annotation_status"] == "annotated" for d in read_jsonl(DATASET)):
+            raise ValueError("No annotations found. Refusing to clear the existing dataset.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Check and merge the annotations.")
     parser.add_argument("--blank", type=int, metavar="N", help="append N empty rows and stop")
@@ -104,14 +145,10 @@ def main():
             for row in blank(dataset, rows, args.blank):
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
         return
-    for d in dataset:
-        d.update(dict.fromkeys(ANNOTATED), annotation_status="pending")
-    errors = merge(dataset, rows)
+    restore(dataset, rows)
     write_jsonl(DATASET, dataset)
     print(f"{sum(d['annotation_status'] == 'annotated' for d in dataset)} annotated,",
-          f"{sum(d['annotation_status'] == 'pending' for d in dataset)} pending, {len(errors)} errors")
-    for name, message in errors.items():
-        print(f"  {name}: {message}")
+          f"{sum(d['annotation_status'] == 'pending' for d in dataset)} pending")
 
 
 if __name__ == "__main__":
