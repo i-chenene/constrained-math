@@ -24,7 +24,7 @@ In ConstrainedSQL, the model gets a reward when running its query returns the ri
 
 That’s the training rule I borrowed from ConstrainedSQL. In my [first experiment](TOKEN_BUDGET.md), I used it to put a budget on the average number of tokens a model spent solving arithmetic problems. Here, SymPy plays the role of the SQL engine. I can check the answer by solving the equation, then separately check whether the model kept the operations in the original problem.
 
-## What works so far
+## CPU demo
 
 You can try the example on CPU with [uv](https://docs.astral.sh/uv/) and Python 3.11 on Windows or Linux x86-64. Run these from the root of the repo.
 
@@ -33,7 +33,7 @@ uv run --locked --no-default-groups python -m cm.equations
 uv run --locked --no-default-groups python -m cm.equations "Un père a 42 ans et son fils a 12 ans. Dans combien d'années le père aura-t-il exactement le double de l'âge de son fils ?"
 ```
 
-I haven’t trained Qwen on the *brevet* problems yet. The CPU demo picks the closest of 12 sentence templates and plugs the numbers into the corresponding equation. It covers ages, rectangles, sharing a treasure and rental prices.
+The CPU demo picks the closest of 12 sentence templates and plugs the numbers into the corresponding equation. It covers ages, rectangles, sharing a treasure and rental prices.
 
 I tried it on 128 synthetic problems and it got every equation right. That sounds pretty good until you look at the questions. There are only four ways of phrasing them. When I tried 12 hand-written problems with things like extra numbers or the same information in a different order, it got 3 right.
 
@@ -73,31 +73,36 @@ uv run --locked --no-default-groups python -m cm.equations.corpus brevet.jsonl
 
 This flags duplicate questions, exercises or equations that appear in more than one split, and answers that disagree with the solver. I still have to read the question to check that I wrote the right equation.
 
-## What I plan to run on an A100
+## Training and evaluation
 
-I’ll start by fine-tuning Qwen2.5-Math-7B-Instruct with LoRA for two epochs (`sft`). The loss only covers the equation and the end of the response. Then I’ll start two separate 96-step runs from that same adapter.
+The idea is to see whether adding constraints helps the model write better equations on problems it hasn’t seen. Both GRPO runs start from the same LoRA adapter so we can compare them on the same questions.
 
-- `grpo` gets a reward of 1 if solving the generated equation gives the right answer and 0 otherwise.
-- `adaptive` gets the same reward plus three constraints. I’m starting with targets of 95% valid equations, 90% with a unique positive integer solution and 85% matching the reference structure. Each time the batch falls short of a target, its weight goes up. When it exceeds the target, the weight goes down, with a lower bound of zero.
+- `sft` fine-tunes Qwen2.5-Math-7B-Instruct with LoRA for two epochs. The loss covers only the equation and the end of the response.
+- `grpo` trains for 96 steps. It gets a reward of 1 if solving the generated equation gives the right answer and 0 otherwise.
+- `adaptive` runs for the same 96 steps with three extra constraints. The targets are 95% valid equations, 90% with a unique positive integer solution and 85% matching the reference structure. Each weight goes up when the batch falls short of its target and down when it exceeds it, with a lower bound of zero.
 
-The question I want to answer is whether the second run gets more equations right on problems it hasn’t seen, and how often that changes the final answer.
+### Running the comparison
+
+The [Slurm script](scripts/equations.sbatch) trains each adapter and evaluates it on the validation split. Run it from the repo root with uv, a CUDA 12.8 compatible driver and access to the packages and model weights, either online or cached. Adjust the GPU request to match your cluster.
 
 ```sh
 sbatch scripts/equations.sbatch brevet.jsonl 42
 ```
 
-The [Slurm script](scripts/equations.sbatch) requests one A100 and evaluates each stage on the validation split. It needs at least two training examples and one validation example just to run. The exam dataset and trained adapters aren’t included in this repo.
+The script needs at least two training examples and one validation example to run. The adapters and reports go to `outputs/equations/runs/<seed>/<stage>`. Use a fresh seed for another run. The exam dataset and trained adapters aren’t included in this repo.
 
-Run it from the repo root with uv, a CUDA 12.8 compatible driver and access to the packages and model weights, either online or cached. Adjust the Slurm options for your cluster. The adapters and reports go to `outputs/equations/runs/<seed>/<stage>`. Use a fresh seed for another run.
+### Trying an adapter
 
-Once I’ve settled on the training settings, I’ll use the held-out test split. Here’s how to try the SFT adapter on GPU and evaluate it.
+The first command runs the age problem through the SFT adapter on GPU. The second evaluates it on the held-out test split. Keep that split for the final comparison after choosing the training settings on validation.
 
 ```sh
 uv run --locked python -m cm.equations --adapter outputs/equations/runs/42/sft "Un père a 42 ans et son fils a 12 ans. Dans combien d'années le père aura-t-il exactement le double de l'âge de son fils ?"
 uv run --locked python -m cm.equations.evaluate --adapter outputs/equations/runs/42/sft --data brevet.jsonl --split test
 ```
 
-I’ve tested the training code on CPU with a tiny randomly initialized Qwen. The smoke test uses the full training dependencies, runs two steps per stage and reloads each adapter.
+### Checking the training code on CPU
+
+The smoke test uses the full training dependencies and a tiny randomly initialized Qwen. It runs two steps per stage and reloads each adapter.
 
 ```sh
 uv run --locked python -m cm.equations.smoke
