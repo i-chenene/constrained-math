@@ -43,10 +43,9 @@ def constraint_sample(model, tok, rows, config, size, seed):
     try:
         model.eval()
         # Keep the extra generations off the primal RNG stream.
-        with torch.random.fork_rng(devices=[] if model.device.type == "cpu" else [model.device]):
+        with torch.random.fork_rng(devices=[model.device]):
             torch.random.default_generator.manual_seed(seed)
-            if model.device.type == "cuda":
-                torch.cuda.manual_seed(seed)
+            torch.cuda.manual_seed(seed)
             ids = model.generate(**inputs, generation_config=config, disable_compile=True)
     finally:
         model.train(training)
@@ -55,7 +54,7 @@ def constraint_sample(model, tok, rows, config, size, seed):
             for text, r in zip(texts, examples, strict=True)]
 
 
-def train(stage, root, seed=42, steps=None, *, data, source=MODEL, cpu=False,
+def train(stage, root, seed=42, steps=None, *, data, source=MODEL,
           weight=0.25, eta=0.05, beta=0.04, supervise_form=False):
     folder = Path(root) / str(seed) / stage
     if not math.isfinite(beta) or beta < 0:
@@ -74,11 +73,11 @@ def train(stage, root, seed=42, steps=None, *, data, source=MODEL, cpu=False,
         if supervised["corpus"] != corpus:
             raise ValueError("Le corpus diffère de celui du SFT.")
         source = supervised["source"]
-    model, tok = load(parent, source=source, train=True, cpu=cpu)
+    model, tok = load(parent, source=source, train=True)
     common = dict(
         output_dir=str(folder), seed=seed, data_seed=seed, report_to="none",
-        logging_steps=1, save_strategy="no", bf16=not cpu, use_cpu=cpu,
-        gradient_checkpointing=not cpu, gradient_checkpointing_kwargs={"use_reentrant": False},
+        logging_steps=1, save_strategy="no", bf16=True,
+        gradient_checkpointing=True, gradient_checkpointing_kwargs={"use_reentrant": False},
         optim="adamw_torch", per_device_train_batch_size=2, gradient_accumulation_steps=4,
         learning_rate=1e-4 if sft else 5e-6, lr_scheduler_type="constant",
         max_steps=steps or (-1 if sft else 96))

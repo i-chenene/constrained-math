@@ -123,13 +123,13 @@ A second pass over the 15 test inequalities led to [three corrections](scripts/b
 
 ## Running the experiment
 
-Upload `scripts/colab.ipynb` to Google Colab, choose an A100 GPU and run every cell. The notebook asks for an archive with the committed code and training file. Create the `data/colab` directory first if needed.
+I use [a Slurm job](scripts/equations.sbatch) with one NVIDIA A30 per run. From the repository root, with `uv` installed and `training.jsonl` available on the cluster, submit one run per seed.
 
-```
-git -c core.autocrlf=false archive --format=zip --prefix=data/processed/ --add-file=data/processed/training.jsonl --prefix= -o data/colab/constrained-math.zip HEAD cm experiment.toml pyproject.toml uv.lock
+```sh
+sbatch --array=42-44%1 scripts/equations.sbatch data/processed/training.jsonl
 ```
 
-The notebook uses seeds 42, 43 and 44. It saves each completed stage to Drive and keeps separate results for each combination of code, data and training settings. Set `REIMPORTER = True` once to upload a new archive. Keep `TEST = False` until you have chosen your settings on validation.
+This runs seeds 42, 43 and 44 one at a time. Each job checks the corpus, evaluates the base model, trains the four variants and compares their validation scores in both prompt modes. Results go to `outputs/equations/runs/<seed>/`. I keep the test set for the final evaluation.
 
 For a single evaluation, use `python -m cm.equations.evaluate --base --data data/processed/training.jsonl --split validation --mode unguided`. Change `unguided` to `guided` for the other prompt, or replace `--base` with `--adapter PATH` for a trained model.
 

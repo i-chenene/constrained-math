@@ -2,13 +2,13 @@
 #SBATCH --job-name=cm-equations
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --gres=gpu:a100:1
+#SBATCH --gres=gpu:a30:1
 #SBATCH --cpus-per-task=4
 
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$PWD}"
 data=${1:?Pass the JSONL file as the first argument}
-seed=${2:-42}
+seed=${2:-${SLURM_ARRAY_TASK_ID:-42}}
 root="outputs/equations/runs"
 
 uv sync --locked

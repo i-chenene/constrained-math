@@ -6,7 +6,6 @@ from statistics import mean
 
 from cm.common import OUT, fingerprint, save
 from .algebra import score
-from .baseline import predict
 from .corpus import load_corpus
 from .data import dataset
 from .model import predictor
@@ -44,15 +43,10 @@ def evaluate(rows, translate, *, mode="guided"):
         raise ValueError(f"Unknown evaluation mode: {mode}")
     results = []
     for row in rows:
-        try:
-            if mode == "guided" and row.get("domain") and translate is not predict:
-                prediction = translate(row["question"], domain=row["domain"], variables=row.get("variables"))
-            else:
-                prediction = translate(row["question"])
-        except ValueError:
-            if translate is not predict:
-                raise
-            prediction = ""
+        if mode == "guided" and row.get("domain"):
+            prediction = translate(row["question"], domain=row["domain"], variables=row.get("variables"))
+        else:
+            prediction = translate(row["question"])
         metrics, mapping = grade(row, prediction, mode)
         results.append(dict(**row, prediction=prediction, renaming=mapping, metrics=metrics))
 
@@ -69,18 +63,18 @@ def evaluate(rows, translate, *, mode="guided"):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["demo", "validation", "challenge", "test"], default="validation")
-    model = parser.add_mutually_exclusive_group()
+    model = parser.add_mutually_exclusive_group(required=True)
     model.add_argument("--adapter", type=Path)
     model.add_argument("--base", action="store_true", help="Evaluate Qwen before fine-tuning")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--data", type=Path)
     parser.add_argument("--mode", choices=["guided", "unguided"], default="guided")
     args = parser.parse_args()
-    folder = args.adapter or OUT / "equations" / ("base" if args.base else "baseline")
+    folder = args.adapter or OUT / "equations" / "base"
     rows = (load_corpus(args.data) if args.data else dataset()).get(args.split)
     if not rows:
         parser.error(f"Aucun exemple dans {args.split}.")
-    translate = predictor(args.adapter, mode=args.mode) if args.adapter or args.base else predict
+    translate = predictor(args.adapter, mode=args.mode)
     report = evaluate(rows, translate, mode=args.mode)
     corpus = "custom" if args.data else "synthetic"
     report.update(split=args.split, corpus=fingerprint(args.data) if args.data else corpus,

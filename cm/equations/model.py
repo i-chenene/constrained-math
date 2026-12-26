@@ -34,7 +34,7 @@ def prompt(tokenizer, question, domain=None, variables=None, *, mode="guided"):
         tokenize=False, add_generation_prompt=True)
 
 
-def load(adapter=None, *, source=MODEL, train=False, cpu=False):
+def load(adapter=None, *, source=MODEL, train=False):
     import torch
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
@@ -43,8 +43,8 @@ def load(adapter=None, *, source=MODEL, train=False, cpu=False):
         adapter = Path(adapter)
         run = read(adapter / "run.json")
         source = run["source"]
-    if not cpu and (not torch.cuda.is_available() or not torch.cuda.is_bf16_supported()):
-        raise RuntimeError("CUDA BF16 requis pour le modèle. La démo sans adaptateur utilise le CPU.")
+    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
+        raise RuntimeError("Qwen nécessite un GPU CUDA compatible BF16.")
     revision = REVISION if source == MODEL else None
     tokenizer = AutoTokenizer.from_pretrained(source, revision=revision)
     tokenizer.model_input_names = ["input_ids", "attention_mask"]
@@ -52,7 +52,7 @@ def load(adapter=None, *, source=MODEL, train=False, cpu=False):
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "right" if train and not adapter else "left"
     model = AutoModelForCausalLM.from_pretrained(
-        source, revision=revision, dtype=torch.float32 if cpu else torch.bfloat16,
+        source, revision=revision, dtype=torch.bfloat16,
         attn_implementation="sdpa")
     model.generation_config = GenerationConfig(
         eos_token_id=tokenizer.eos_token_id, pad_token_id=tokenizer.pad_token_id)
@@ -67,13 +67,13 @@ def load(adapter=None, *, source=MODEL, train=False, cpu=False):
                 del model.peft_config
         if run["stage"] != "sft":
             model = PeftModel.from_pretrained(model, str(adapter), is_trainable=train)
-    return model.to("cpu" if cpu else "cuda"), tokenizer
+    return model.to("cuda"), tokenizer
 
 
-def predictor(adapter, *, source=MODEL, cpu=False, mode="guided"):
+def predictor(adapter, *, source=MODEL, mode="guided"):
     import torch
 
-    model, tokenizer = load(adapter, source=source, cpu=cpu)
+    model, tokenizer = load(adapter, source=source)
     model.eval()
 
     @torch.inference_mode()
