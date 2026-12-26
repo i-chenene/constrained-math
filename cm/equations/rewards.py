@@ -3,6 +3,7 @@ import json
 from math import isfinite
 from statistics import mean
 
+from cm.rewards import varying_groups
 from .algebra import score
 
 
@@ -13,10 +14,9 @@ class Rewards:
         if not all(isfinite(x) and x >= 0 for x in (weight, eta)) or group_size < 2:
             raise ValueError("Invalid weight, dual learning rate or group size.")
         initial = 0.0 if mode == "grpo" else weight
-        # A form match implies a correct answer. Keep it out of the default
-        # constraints to avoid imposing a 95% accuracy floor by construction.
-        third = "form" if supervise_form else "setup"
-        self.targets = dict.fromkeys(("valid", "solved", third), 0.95)
+        # Requiring 95% form agreement also requires at least 95% accuracy.
+        constraint = "form" if supervise_form else "setup"
+        self.targets = dict.fromkeys(("valid", "solved", constraint), 0.95)
         self.weights = dict.fromkeys(self.targets, initial)
         self.eta = eta if mode == "adaptive" else 0.0
         self.group_size = group_size
@@ -50,11 +50,9 @@ class Rewards:
             post_rates = {k: mean(float(row[k]) for row in post_step) for k in rates}
             gaps = {k: target - post_rates[k] for k, target in self.targets.items()}
             updated = {k: max(0.0, w + self.eta * gaps[k]) for k, w in self.weights.items()}
-        g = self.group_size
-        varying = [len(set(self.scores[i:i+g])) > 1 for i in range(0, expected, g)]
-        self.history.append(dict(step=len(self.history)+1, rates=rates, weights=self.weights,
+        self.history.append(dict(step=len(self.history) + 1, rates=rates, weights=self.weights,
                                  next_weights=updated, post_rates=post_rates, gaps=gaps,
                                  mean_reward=mean(self.scores),
-                                 varying_groups=mean(varying)))
+                                 varying_groups=varying_groups(self.scores, self.group_size)))
         self.weights = updated
         self.batch = []

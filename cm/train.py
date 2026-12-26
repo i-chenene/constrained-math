@@ -1,4 +1,3 @@
-"""Single-GPU GRPO. TRL handles the policy loss. StepLog owns the dual update."""
 import argparse
 from fractions import Fraction
 from pathlib import Path
@@ -13,7 +12,7 @@ from trl import GRPOConfig, GRPOTrainer
 from .common import CFG, CONFIG, OUT, fingerprint, read, save, selection
 from .model import chat, decoding, load, lora
 from .rewards import answer as parse
-from .rewards import lagrangian_score, next_price, record, summarize
+from .rewards import lagrangian_score, next_price, record, summarize, varying_groups
 
 
 class StepLog(TrainerCallback):
@@ -49,12 +48,12 @@ class StepLog(TrainerCallback):
         row = self.batch
         self.batch = None
         if self.adaptive:
-            # Group centering removes the mean. The dual needs the raw rollout mean.
+            # Update once per optimizer step, even if TRL scores a rollout twice.
             self.price = next_price(self.price, row["length"], self.budget, CFG["eta"])
         torch.cuda.synchronize()
-        row.update(step=state.global_step, next_price=self.price, seconds=perf_counter()-self.started,
-                   allocated_mib=torch.cuda.max_memory_allocated()/2**20,
-                   reserved_mib=torch.cuda.max_memory_reserved()/2**20)
+        row.update(step=state.global_step, next_price=self.price, seconds=perf_counter() - self.started,
+                   allocated_mib=torch.cuda.max_memory_allocated() / 2**20,
+                   reserved_mib=torch.cuda.max_memory_reserved() / 2**20)
         self.steps.append(row)
         save(self.folder / "steps.json", self.steps)
 
@@ -69,22 +68,24 @@ class StepLog(TrainerCallback):
 class MathTrainer(GRPOTrainer):
     def _calculate_rewards(self, inputs, prompts, completions, completion_ids_list):
         scores = super()._calculate_rewards(inputs, prompts, completions, completion_ids_list)
-        if self.model.training:
-            rows = [record(ex, completion[0]["content"], ids, self.eos_token_id)
-                    for ex, completion, ids in zip(inputs, completions, completion_ids_list, strict=True)]
-            if len(rows) != self.args.gradient_accumulation_steps or any(
-                r["length"] != len(ids) for r, ids in zip(rows, completion_ids_list)
-            ):
-                raise RuntimeError("Expected one complete EOS-masked rollout per optimizer step.")
-            values = scores[:, 0].tolist()
-            g = self.num_generations
-            varying = [len(set(values[i:i+g])) > 1 for i in range(0, len(rows), g)]
-            metrics = summarize(rows)
-            gap = metrics["length"] - self.logbook.budget
-            # Replacement makes repeated scoring idempotent. Only on_step_end changes price.
-            self.logbook.batch = dict(**metrics, price=self.logbook.price, gap=gap,
-                                      violation=max(0, gap), score=mean(values),
-                                      varying_groups=mean(varying), prompts=[r["id"] for r in rows[::g]])
+        if not self.model.training:
+            return scores
+
+        rows = [record(ex, completion[0]["content"], ids, self.eos_token_id)
+                for ex, completion, ids in zip(inputs, completions, completion_ids_list, strict=True)]
+        if len(rows) != self.args.gradient_accumulation_steps or any(
+            r["length"] != len(ids) for r, ids in zip(rows, completion_ids_list)
+        ):
+            raise RuntimeError("Expected one complete EOS-masked rollout per optimizer step.")
+
+        values = scores[:, 0].tolist()
+        metrics = summarize(rows)
+        gap = metrics["length"] - self.logbook.budget
+        self.logbook.batch = dict(
+            **metrics, price=self.logbook.price, gap=gap, violation=max(0, gap), score=mean(values),
+            varying_groups=varying_groups(values, self.num_generations),
+            prompts=[r["id"] for r in rows[::self.num_generations]],
+        )
         return scores
 
 
@@ -130,8 +131,8 @@ def train(args):
     trainer.logbook = log
     if trainer.accelerator.num_processes != 1:
         raise ValueError("The protocol uses one GPU.")
-    # A smoke run can pause for a real checkpoint reload while keeping the same scheduler horizon.
     if args.pause_after_one:
+        # Stop without shortening the learning rate schedule.
         class Pause(TrainerCallback):
             def on_step_end(self, args, state, control, **kwargs):
                 control.should_training_stop = True

@@ -1,5 +1,6 @@
 """Synthetic problems. Each wording and numeric instance belongs to one split."""
 from dataclasses import dataclass
+from itertools import product
 from pathlib import Path
 from random import Random
 
@@ -16,8 +17,7 @@ class Family:
     demo: tuple[int, ...]
 
 
-# Numeric placeholders follow the roles in the formula, even when the prose
-# mentions them in a different order. The last demo value is the answer.
+# Placeholders follow formula order. The last demo value is the answer.
 FAMILIES = {
     "ages": Family(
         "{0}+x=2*({1}+x)",
@@ -55,21 +55,21 @@ FAMILIES = {
 
 
 def instances(name):
-    for x in range(2, 33):
-        for k in range(2, 16):
-            if name == "ages":
-                if 18 <= x + k <= 42:
-                    yield 2*k + x, k, x
-            elif name == "rectangle":
-                yield 4*x + 2*k, k, x
-            elif name == "location":
-                for rate in range(2, 11):
-                    yield k, rate, k + rate*x, x
-            elif name == "pirates":
-                for drop in range(2, 12):
-                    # Old share = drop * (x+k)/k, both shares must be integral.
-                    if x*drop % k == 0:
-                        yield x * ((x+k)*drop // k), k, drop, x
+    for x, k in product(range(2, 33), range(2, 16)):
+        if name == "ages":
+            if 18 <= x + k <= 42:
+                yield 2 * k + x, k, x
+        elif name == "rectangle":
+            yield 4 * x + 2 * k, k, x
+        elif name == "location":
+            for rate in range(2, 11):
+                yield k, rate, k + rate * x, x
+        elif name == "pirates":
+            for drop in range(2, 12):
+                # Both shares must be whole numbers of coins.
+                share, remainder = divmod((x + k) * drop, k)
+                if not remainder:
+                    yield x * share, k, drop, x
 
 
 def dataset():
@@ -84,11 +84,13 @@ def dataset():
         pool = sorted(v for v in set(instances(name)) - {family.demo}
                       if family.formula.format(*v) not in reserved)
         rng.shuffle(pool)
-        for split, count in (("train", 192), ("validation", 32), ("test", 32), ("demo", 1)):
+        for split, count, templates in (("train", 192, family.train),
+                                        ("validation", 32, (family.validation,)),
+                                        ("test", 32, (family.test,)),
+                                        ("demo", 1, family.train)):
             for i in range(count):
                 *numbers, answer = family.demo if split == "demo" else pool.pop()
-                wording = (family.train[i % len(family.train)] if split in ("train", "demo")
-                           else getattr(family, split))
+                wording = templates[i % len(templates)]
                 equation = family.formula.format(*numbers)
                 if parse(equation).answer != answer:
                     raise ValueError(f"Inconsistent label for {equation}")

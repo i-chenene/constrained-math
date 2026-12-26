@@ -1,10 +1,9 @@
-"""Stage 9: check the annotations and copy them into the dataset.
+"""Validate annotations against their solution sets and update the dataset.
 
-    python -m scripts.brevet.annotate --blank 20    add 20 empty rows to annotations.jsonl
-    python -m scripts.brevet.annotate               check the completed rows and fill the dataset
+    python -m scripts.brevet.annotate --blank 20    append 20 blank rows
+    python -m scripts.brevet.annotate               validate completed rows
 
-data/annotations/annotations.jsonl is never overwritten by the pipeline. "annotator" says who, or
-which model, wrote the row. A row reads
+Example row in data/annotations/annotations.jsonl (preserved across runs)
 
     {"id": "...", "sha1": "...", "category": "système",
      "variables": {"x": "prix d'un cahier en francs", "y": "prix d'un stylo en francs"},
@@ -12,12 +11,13 @@ which model, wrote the row. A row reads
      "domain": {"x": "0 <= x", "y": "0 <= y"},
      "answer": "x = 18, y = 8", "annotator": "..."}
 
-An entry with several questions has a list of systems and a list of answers. A domain combines
-"real", "integer", "positive integer" or "nonnegative integer" with bounds: "integer, x <= 15".
-Several solutions are separated by " or ", an impossible problem is answered "none".
+For multiple questions, supply a list of systems and a list of answers.
+Domains combine "real", "integer", "positive integer" or "nonnegative integer"
+with optional bounds, e.g. "integer, x <= 15". Separate solutions with " or "
+and use "none" for an empty solution set.
 
-The equations are the target and the answer is their whole solution set in the domain. The check
-compares the two. It cannot tell whether the equations fit the French text.
+Check the equations against the French text by hand. Validation only checks
+the solution set within the stated domain.
 """
 import argparse
 import json

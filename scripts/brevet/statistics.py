@@ -1,7 +1,3 @@
-"""Stage 11: every figure quoted in the report, recomputed from the data files.
-
-Writes reports/statistics.json.
-"""
 import json
 import os
 import re
@@ -40,7 +36,6 @@ def month(session):
 
 
 def formulation(row):
-    """What the proposed equations look like, and whether cm/equations accepts them as they are."""
     if len(row["systems"]) > 1:
         return "several questions"
     system = row["systems"][0]
@@ -59,7 +54,6 @@ def formulation(row):
 
 
 def loadable(row):
-    """Would cm/equations/corpus.py accept this annotation, once it has a split and a group?"""
     if isinstance(row["answer"], list):
         return "refused, several questions"
     try:

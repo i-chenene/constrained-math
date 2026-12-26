@@ -4,6 +4,8 @@ __pycache__/
 /data/
 /tests/
 /styles/
+/reports/
+/outputs/ 
 outputs/model/
 outputs/equations/
 slurm-*.out

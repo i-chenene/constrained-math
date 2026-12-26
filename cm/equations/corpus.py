@@ -1,4 +1,3 @@
-"""Validate user-authored JSONL before loading any GPU dependencies."""
 import argparse
 import json
 from pathlib import Path
@@ -8,7 +7,6 @@ from .relations import S, expected_set, same_set, solve_model
 
 
 def validate_models(row, split, forms):
-    """Validate a conjunction against the complete annotated solution set."""
     texts = row.get("equations", [row.get("equation")])
     if not isinstance(texts, list) or not texts or not all(isinstance(s, str) for s in texts):
         raise ValueError("Une liste de relations est attendue. Séparer les sous-questions.")
@@ -26,7 +24,7 @@ def validate_models(row, split, forms):
         raise ValueError(f"Réponse incompatible avec {model.solutions}.")
     seen = set()
     for candidate in [text, *row["alternatives"]]:
-        parsed = solve_model(candidate, domain)
+        parsed = model if candidate == text else solve_model(candidate, domain)
         if parsed.literal_answer:
             raise ValueError("Indiquer les relations avant résolution.")
         if not same_set(model.solutions, parsed.solutions):
@@ -43,7 +41,7 @@ def validate_references(row, split, forms):
     if not isinstance(alternatives, list) or not all(isinstance(s, str) for s in alternatives):
         raise ValueError("alternatives doit être une liste d'équations")
     row["alternatives"] = alternatives
-    if ("equations" in row or "domain" in row or isinstance(row.get("answer"), str)):
+    if "equations" in row or "domain" in row or isinstance(row.get("answer"), str):
         validate_models(row, split, forms)
         return
     normalized = []

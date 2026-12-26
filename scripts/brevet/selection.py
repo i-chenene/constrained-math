@@ -1,8 +1,7 @@
-"""Stage 6: turn reviewed exercises into dataset questions.
+"""Extract verbatim questions from data/annotations/selection.jsonl.
 
-data/annotations/selection.jsonl holds one row per reading decision. A kept row names
-the pieces to extract ("0-2,4" or "0-1,5:0,5:2" for single lines of a piece). The text
-is always copied from the source, and a checksum detects any later change in parsing.
+Selections name whole pieces ("0-2,4") or individual lines ("0-1,5:0,5:2").
+Checksums detect changes to the extracted text.
 """
 import hashlib
 import re

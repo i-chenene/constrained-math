@@ -1,8 +1,5 @@
-"""Stage 2: download the source files listed in the catalog.
-
-LaTeX is preferred, then ZIP (LaTeX with figures), then PDF. Files are kept
-byte for byte. data/raw/manifest.jsonl records URL, checksum and dates, so an
-interrupted run resumes where it stopped.
+"""Download exam sources in order of preference (LaTeX, ZIP, PDF).
+Skip files whose checksums match data/raw/manifest.jsonl.
 """
 import argparse
 import json

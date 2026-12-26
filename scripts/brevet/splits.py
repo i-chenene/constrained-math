@@ -1,17 +1,10 @@
-"""Stage 10: the training file, with its train, validation and test splits.
+"""Keep exercise variants and shared equations in the same split.
 
-    python -m cm.equations.corpus data/processed/training.jsonl     check it with the training loader
+Published corrections confirm test answers. Drop unconfirmed members of test
+groups. Target 15% validation per problem type among the remaining groups.
+The evaluator uses "family" to report scores by problem type.
 
-Only the annotations that cm/equations/corpus.py accepts are used: one question, a nonempty answer.
-
-test         the answer is confirmed by a published correction
-validation   15 % of the other problems, for each type of problem
-train        the rest
-
-A group holds the variants of one exercise and the problems that share an equation. It never spans
-two splits. An unconfirmed problem in the same group as a test problem is therefore left out.
-
-"family" is the type of the problem, because evaluate.py reports one score per "family".
+    python -m cm.equations.corpus data/processed/training.jsonl
 """
 import hashlib
 import os
@@ -67,7 +60,6 @@ def kind(row):
 
 
 def groups(families, keys):
-    """One group per problem: same family, or same equation."""
     joined, first = Groups(len(families)), {}
     for i, (family, own) in enumerate(zip(families, keys)):
         for key in [("family", family), *(("form", k) for k in own)]:
@@ -89,7 +81,7 @@ def assign(names, kinds, confirmed, share=SHARE, seed=SEED):
         else:
             free.append(name)
     quota = {k: round(share * n) for k, n in Counter(kinds[i] for g in free for i in members[g]).items()}
-    # The order depends on the group name and the seed only, not on the other problems.
+    # Adding groups must preserve the relative order of existing groups.
     for name in sorted(free, key=lambda g: hashlib.sha256(f"{seed} {g}".encode()).hexdigest()):
         count = Counter(kinds[i] for i in members[name])
         chosen = all(n <= quota[k] for k, n in count.items())

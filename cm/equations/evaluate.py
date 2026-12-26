@@ -1,5 +1,6 @@
 import argparse
 import re
+from collections import defaultdict
 from itertools import permutations
 from pathlib import Path
 from statistics import mean
@@ -13,7 +14,6 @@ from .relations import NAME, TOKEN
 
 
 def grade(row, prediction, mode):
-    """Keep arbitrary letter choices out of the unguided score."""
     domain = row.get("domain")
 
     def assess(text):
@@ -22,41 +22,45 @@ def grade(row, prediction, mode):
     if mode == "guided" or len(prediction) > 256:
         return assess(prediction), {}
     letters = sorted({t for t in TOKEN.findall(prediction) if re.fullmatch(NAME, t)})
-    targets = sorted(domain or {"x": "positive integer"})
+    targets = sorted(domain) if domain else ["x"]
     if len(letters) != len(targets) or len(letters) > 4:
         return assess(""), {}
-    best = None
+    # Unguided predictions can use different names for the same unknowns.
+    best_rank = ()
     for order in permutations(targets):
         mapping = dict(zip(letters, order))
         renamed = TOKEN.sub(lambda m: mapping.get(m[0], m[0]), prediction)
         metrics = assess(renamed)
         rank = tuple(metrics[k] for k in ("form", "correct", "valid", "solved", "setup"))
-        if best is None or rank > best[0]:
-            best = rank, metrics, mapping
+        if rank > best_rank:
+            best_rank = rank
+            best = metrics, mapping
         if metrics["form"]:
             break
-    return best[1], best[2]
+    return best
 
 
 def evaluate(rows, translate, *, mode="guided"):
     if mode not in ("guided", "unguided"):
         raise ValueError(f"Unknown evaluation mode: {mode}")
     results = []
+    families = defaultdict(list)
     for row in rows:
         if mode == "guided" and row.get("domain"):
             prediction = translate(row["question"], domain=row["domain"], variables=row.get("variables"))
         else:
             prediction = translate(row["question"])
         metrics, mapping = grade(row, prediction, mode)
-        results.append(dict(**row, prediction=prediction, renaming=mapping, metrics=metrics))
+        result = dict(**row, prediction=prediction, renaming=mapping, metrics=metrics)
+        results.append(result)
+        families[row["family"]].append(result)
 
     def summarize(group):
         return dict(n=len(group), **{k: mean(r["metrics"][k] for r in group)
                                      for k in group[0]["metrics"]})
 
-    families = sorted({r["family"] for r in results})
     return dict(mode=mode, total=summarize(results),
-                families={f: summarize([r for r in results if r["family"] == f]) for f in families},
+                families={f: summarize(families[f]) for f in sorted(families)},
                 predictions=results)
 
 

@@ -1,8 +1,4 @@
-"""Stage 3a: turn a LaTeX exam into text blocks without rewriting its wording.
-
-Only markup is removed. Formulas stay in LaTeX between dollars, layout commands
-disappear, custom macros are expanded, and each block remembers its source lines.
-"""
+"""Extract text blocks with source lines, expanding macros and preserving inline LaTeX formulas."""
 import re
 import unicodedata
 from bisect import bisect_right

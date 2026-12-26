@@ -29,20 +29,19 @@ def encode(tokenizer, row):
     suffix = tokenizer.encode(row["equation"], add_special_tokens=False) + [tokenizer.eos_token_id]
     if len(suffix) > CAP:
         raise ValueError("Reference exceeds the generation budget.")
-    return dict(input_ids=prefix + suffix, attention_mask=[1]*(len(prefix)+len(suffix)),
-                labels=[-100]*len(prefix) + suffix)
+    ids = prefix + suffix
+    return dict(input_ids=ids, attention_mask=[1] * len(ids), labels=[-100] * len(prefix) + suffix)
 
 
 @torch.inference_mode()
 def constraint_sample(model, tok, rows, config, size, seed):
-    """Estimate c under the updated policy on fresh, uniformly sampled prompts."""
     examples = random.Random(seed).choices(rows, k=size)
     prompts = [training_prompt(tok, r) for r in examples]
     inputs = tok(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to(model.device)
     training = model.training
     try:
         model.eval()
-        # Keep the extra generations off the primal RNG stream.
+        # Sampling for the dual update must leave training randomness unchanged.
         with torch.random.fork_rng(devices=[model.device]):
             torch.random.default_generator.manual_seed(seed)
             torch.cuda.manual_seed(seed)
@@ -102,6 +101,12 @@ def train(stage, root, seed=42, steps=None, *, data, source=MODEL,
                 rewards.update(batch, post_step=post)
                 save(folder / "rollouts.json", rewards.history)
 
+        examples = [
+            dict(equation=row["equation"], answer=str(row["answer"]),
+                 domain_json=json.dumps(row.get("domain")), alternatives=row["alternatives"],
+                 prompt=training_prompt(tok, row))
+            for row in rows
+        ]
         trainer = GRPOTrainer(
             model=model, processing_class=tok, reward_funcs=rewards.reward, peft_config=lora(),
             args=GRPOConfig(**common, generation_batch_size=batch, num_generations=rewards.group_size,
@@ -109,11 +114,7 @@ def train(stage, root, seed=42, steps=None, *, data, source=MODEL,
                             beta=beta, loss_type="grpo", scale_rewards="group",
                             temperature=1.0, top_p=1.0, top_k=0,
                             remove_unused_columns=False),
-            train_dataset=Dataset.from_list([dict(equation=row["equation"], answer=str(row["answer"]),
-                                                  domain_json=json.dumps(row.get("domain")),
-                                                  alternatives=row["alternatives"],
-                                                  prompt=training_prompt(tok, row))
-                                             for row in rows]), callbacks=[DualUpdate()])
+            train_dataset=Dataset.from_list(examples), callbacks=[DualUpdate()])
     if trainer.accelerator.num_processes != 1:
         raise RuntimeError("Launch one process on one device.")
     result = trainer.train()

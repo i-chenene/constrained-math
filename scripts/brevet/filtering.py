@@ -1,8 +1,4 @@
-"""Stage 4: high-recall search for word problems that need an equation.
-
-The rules only discard exercises that clearly cannot qualify, and give a reason
-for each. What remains is read one by one (see selection.py).
-"""
+"""Select potential equation word problems for manual review and log rejection reasons."""
 import os
 import re
 from collections import Counter
@@ -148,7 +144,6 @@ def plain(text):
 
 
 def features(text):
-    """Cues found in one piece. They are combined with those of the introduction."""
     folded = plain(text)
     prose = MATH.sub(" ", folded)
     return {"ask": bool(ASK.search(folded)), "domain": bool(DOMAIN.search(prose)),
@@ -228,7 +223,6 @@ def assess(exercise):
     for i, p in enumerate(parts):
         own = features(p["text"])
         visual = is_visual(p)
-        # A question is read alone and after the text that precedes it.
         with_text = [tier(own), tier(merge(readable, own))]
         read += " " + own["texts"][0]
         if PROGRAM.search(read) and STEPS.search(read) and REVERSE.search(own["texts"][0]):
@@ -251,7 +245,7 @@ def assess(exercise):
     if not found:
         return [], "no word problem"
     strong = [f for f in found if f["tier"] == "A"]
-    # Without any support in the paper, the reader draws the graph: the data are all in the text.
+    # If students draw the graph themselves, the text supplies the data.
     if strong and all(f["visual"] for f in strong) and any(map(has_support, parts)):
         return [], "needs a figure or a table"
     return found, ""

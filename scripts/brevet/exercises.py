@@ -1,8 +1,5 @@
-"""Stage 3b: cut every downloaded exam into exercises.
-
-An exercise is a list of pieces: an introductory paragraph, or a first-level
-question with its sub-questions. Selection later picks whole pieces, so an
-extracted problem is always a verbatim part of the source.
+"""Split exams into exercises. Keep introductory paragraphs and first-level
+questions with their subquestions intact for verbatim extraction.
 """
 import argparse
 import io

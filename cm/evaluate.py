@@ -1,7 +1,6 @@
-"""Sample the base model for calibration or evaluate a saved LoRA adapter."""
 import argparse
+from collections import defaultdict
 from itertools import combinations
-from statistics import mean
 from time import perf_counter
 
 import torch
@@ -34,17 +33,25 @@ def sample(model, tok, problems, cap, seed):
 
 
 def reports(rows):
-    return {"all": summarize(rows), **{str(d): summarize([r for r in rows if r["difficulty"] == d])
-                                      for d in sorted({r["difficulty"] for r in rows})}}
+    levels = defaultdict(list)
+    for row in rows:
+        levels[row["difficulty"]].append(row)
+    metrics = {"all": summarize(rows)}
+    for level in sorted(levels):
+        metrics[str(level)] = summarize(levels[level])
+    return metrics
 
 
-def run_sample(model, tok, problems, cap, seed, folder):
+def run_sample(model, tok, problems, cap, seed, folder, *, chosen=None):
     torch.cuda.reset_peak_memory_stats()
     start = perf_counter()
     rows = sample(model, tok, problems, cap, seed)
     metrics = reports(rows)
-    metrics.update(seconds=perf_counter()-start, allocated_mib=torch.cuda.max_memory_allocated()/2**20,
-                   reserved_mib=torch.cuda.max_memory_reserved()/2**20)
+    metrics.update(seconds=perf_counter() - start, allocated_mib=torch.cuda.max_memory_allocated() / 2**20,
+                   reserved_mib=torch.cuda.max_memory_reserved() / 2**20)
+    if chosen is not None:
+        gap = metrics["all"]["length"] - chosen["budget"]
+        metrics.update(gap=gap, violation=max(0, gap), selection=chosen)
     save(folder / "draws.json", rows)
     save(folder / "metrics.json", metrics)
     print(folder, metrics["all"], flush=True)
@@ -85,11 +92,7 @@ def evaluate(args, model, tok):
             raise ValueError("Run and current protocol differ.")
         model = PeftModel.from_pretrained(model, run / "adapter")
     folder = OUT / ("smoke-evaluation" if args.smoke else "evaluation") / str(args.seed) / args.split / args.arm
-    rows = run_sample(model, tok, problems, chosen["cap"], args.seed, folder)
-    result = read(folder / "metrics.json")
-    gap = mean(r["length"] for r in rows) - chosen["budget"]
-    result.update(gap=gap, violation=max(0, gap), selection=chosen)
-    save(folder / "metrics.json", result)
+    run_sample(model, tok, problems, chosen["cap"], args.seed, folder, chosen=chosen)
 
 
 if __name__ == "__main__":

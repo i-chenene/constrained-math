@@ -1,14 +1,11 @@
-"""Stage 5: exact duplicates, near-duplicates and families of similar problems.
+"""Group duplicate questions and related variants.
 
-The same problem is often printed by several académies. Four relations are kept apart:
-exact     same wording and numbers once case, accents, spaces and LaTeX layout are ignored
-near      word 3-gram Jaccard similarity of at least NEAR, with the same numbers
-reworded  same data and same question in other words, confirmed by reading (see REVIEWED)
-family    same scenario (similarity of at least FAMILY once numbers are masked), same exercise, or
-          same situation and calculation with other numbers, confirmed by reading (see REVIEWED)
+Exact matches ignore case, accents, spacing and LaTeX layout. Near matches
+require the same numbers and word trigram Jaccard similarity of at least NEAR.
+Manual review identifies rewordings and variants.
 
-Two questions of one exercise share their statement but ask different things. They always
-belong to one family and are never duplicates.
+Families also include questions with similarity of at least FAMILY after
+masking numbers. Questions from one exercise share a family but stay distinct.
 """
 import hashlib
 import re

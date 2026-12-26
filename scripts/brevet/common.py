@@ -1,4 +1,3 @@
-"""Paths, JSONL helpers and a polite HTTP client shared by every stage."""
 import hashlib
 import json
 import time
@@ -41,7 +40,7 @@ def sha256(data):
 
 
 class Client:
-    """Sequential client: one request at a time, robots.txt respected, backoff on errors."""
+    """Respect robots.txt and back off on transient errors."""
 
     def __init__(self, delay=MIN_DELAY, retries=4, opener=urllib.request.urlopen, sleep=time.sleep):
         self.retries, self.opener, self.sleep = retries, opener, sleep

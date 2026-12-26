@@ -1,8 +1,7 @@
-"""Stage 7: write the dataset, one entry per distinct problem, and its provenance.
+"""Keep one entry per problem and restore saved annotations.
 
-data/processed/dataset.jsonl     the published schema, with saved annotations restored
-data/processed/provenance.jsonl  for each entry: file, lines, corrections, duplicates, family, flags
-data/processed/duplicates.jsonl  full text of the wordings merged into another entry
+provenance.jsonl records source lines, corrections, duplicates, families and flags.
+duplicates.jsonl keeps the full text of merged questions.
 """
 import re
 from collections import Counter, defaultdict

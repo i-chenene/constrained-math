@@ -1,8 +1,4 @@
-"""Stage 1: list every exam of the APMEP archive.
-
-Reads the index and the yearly pages, and writes data/raw/catalog.jsonl with one
-row per exam (year, series, location, session, links to subject and correction).
-"""
+"""Index APMEP exams in data/raw/catalog.jsonl, one row per exam."""
 import argparse
 import re
 import unicodedata

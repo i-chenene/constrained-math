@@ -1,9 +1,11 @@
-"""Deduplicate canonical expression trees before assigning splits."""
+import operator
 from fractions import Fraction
 from random import Random
+
 from .common import CFG, OUT, save
 
 SIZES = {"calibration": 128, "train": 512, "validation": 128, "test": 256}
+OPS = {"+": operator.add, "-": operator.sub, "*": operator.mul, "/": operator.truediv}
 
 
 def expression(rng, depth):
@@ -14,20 +16,15 @@ def expression(rng, depth):
     left, a, left_key = expression(rng, split)
     right, b, right_key = expression(rng, depth - 1 - split)
     op = rng.choice("+-*/")
-    children = [left_key, right_key]
+    result = OPS[op](a, b)
     if op in "+*":
-        # Flatten associative chains before sorting their commutative operands.
-        children = sorted(term for key in children for term in
-                          (key[1:] if key[0] == op else [key]))
-    if op == "+":
-        result = a + b
-    elif op == "-":
-        result = a - b
-    elif op == "*":
-        result = a * b
+        # Ignore grouping and operand order when checking for duplicates.
+        lhs = left_key[1:] if left_key[0] == op else (left_key,)
+        rhs = right_key[1:] if right_key[0] == op else (right_key,)
+        key = (op, *sorted(lhs + rhs))
     else:
-        result = a / b
-    return f"({left} {op} {right})", result, (op, *children)
+        key = (op, left_key, right_key)
+    return f"({left} {op} {right})", result, key
 
 
 def generate():
@@ -44,9 +41,9 @@ def generate():
             if key in seen:
                 continue
             seen.add(key)
-            rows.append(dict(id=repr(key), difficulty=depth, answer=str(result),
-                             prompt=f"Compute {expr}. Give one exact number (integer, fraction or decimal). "
-                                    "Keep any working brief. End with 'Final answer: <number>', or give just the number."))
+            prompt = (f"Compute {expr}. Give one exact number (integer, fraction or decimal). "
+                      "Keep any working brief. End with 'Final answer: <number>', or give just the number.")
+            rows.append(dict(id=repr(key), difficulty=depth, answer=str(result), prompt=prompt))
         rng.shuffle(rows)
         save(OUT / "data" / f"{name}.json", rows)
 

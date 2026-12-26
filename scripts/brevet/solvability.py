@@ -1,10 +1,7 @@
-"""Stage 8: is every statement consistent? Solve the equations proposed for it.
+"""Solve model proposals separately from the reviewed annotations.
 
-data/annotations/proposals.jsonl     equations written by a model while reading each statement
-data/processed/solvability.jsonl     their solutions, computed here
-
-A proposal shows that the statement has a solution. It is a draft and never reaches the dataset.
-The annotations (stage 9) add the meaning and domain of each unknown.
+A solution only establishes that the proposed equations are consistent.
+The proposal may still misrepresent the question.
 """
 import os
 import re

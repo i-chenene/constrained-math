@@ -1,5 +1,5 @@
-"""Plot observed data. Select a fixed price on validation and compare the arms."""
 import argparse
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -53,35 +53,32 @@ def compare(seed, split, smoke):
     target = directory / split
     runs = OUT / ("smoke" if smoke else "runs") / str(seed)
     arms = ["adaptive"] if smoke else list(CFG["prices"])
-    val = {}
-    for arm in arms:
-        metrics = read(directory / "validation" / arm / "metrics.json")
+
+    def load_metrics(folder, arm):
+        metrics = read(folder / arm / "metrics.json")
         if metrics["selection"] != chosen:
-            raise ValueError("Validation protocol mismatch.")
-        val[arm] = metrics["all"]
-    feasible = [arm for arm in arms if arm.startswith("fixed") and val[arm]["length"] <= budget]
+            raise ValueError(f"Protocol mismatch for {folder.name}/{arm}.")
+        return metrics
+
+    validation = {arm: load_metrics(directory / "validation", arm) for arm in arms}
     if not smoke and (seed != CFG["seed"] or split == "test"):
         pilot = read(OUT / "evaluation" / str(CFG["seed"]) / "validation/comparison.json")
         if pilot["selection"] != chosen:
             raise ValueError("Pilot validation decision uses a different calibration.")
         winner = pilot["validation_fixed_choice"]
     else:
-        winner = max(feasible, key=lambda a: (val[a]["accuracy"], -val[a]["length"])) if feasible else None
+        feasible = {arm: report["all"] for arm, report in validation.items()
+                    if arm.startswith("fixed") and report["all"]["length"] <= budget}
+        winner = max(feasible, key=lambda a: (feasible[a]["accuracy"], -feasible[a]["length"]), default=None)
     result = dict(seed=seed, validation_fixed_choice=winner, budget=budget, selection=chosen, arms={})
+    result["arms"]["base"] = dict(metrics=load_metrics(target, "base"))
     traces = {}
-    for arm in ["base", *arms]:
-        folder = target / arm
-        metrics = read(folder / "metrics.json")
-        if metrics["selection"] != chosen:
-            raise ValueError("Evaluation protocol mismatch.")
-        result["arms"][arm] = dict(metrics=metrics)
-        if arm != "base":
-            steps = read(runs / arm / "steps.json")
-            run = read(runs / arm / "result.json")
-            result["arms"][arm]["training"] = {
-                key: run[key] for key in ("seconds", "peak_allocated_mib", "peak_reserved_mib")
-            }
-            traces[arm] = steps
+    for arm in arms:
+        metrics = validation[arm] if split == "validation" else load_metrics(target, arm)
+        traces[arm] = read(runs / arm / "steps.json")
+        run = read(runs / arm / "result.json")
+        training = {key: run[key] for key in ("seconds", "peak_allocated_mib", "peak_reserved_mib")}
+        result["arms"][arm] = dict(metrics=metrics, training=training)
     save(target / "comparison.json", result)
     plot_comparison(result["arms"], budget, target)
     plot_training(traces, budget, target)

@@ -1,4 +1,4 @@
-"""Audit proposal solvability, without promoting any proposal to an annotation."""
+"""Compare proposed solutions with the stored solvability results."""
 import argparse
 import json
 from collections import Counter
@@ -58,7 +58,6 @@ def audit(folder):
         counts[status] += 1
         entry = dict(id=key, status=status, parts=results)
         if status == "matched" and len(results) == 1:
-            # Test only the math fields in memory. A proposal remains unlabelled.
             proposal = dict(equations=row["systems"][0], answer=old["solutions"][0])
             try:
                 validate_references(proposal, "audit", {})

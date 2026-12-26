@@ -1,9 +1,6 @@
-"""Exact, bounded systems and inequalities for the brevet corpus.
-
-Never pass a generated string to a symbolic evaluator. Only the syntax nodes
-below can construct expressions. Keep divisors separately before cancellation.
-"""
+"""Build SymPy expressions from a restricted set of Python syntax nodes."""
 import ast
+import operator
 import re
 from dataclasses import dataclass
 from functools import lru_cache
@@ -17,6 +14,13 @@ NAME = r"[A-Za-z](?:_[0-9]{1,2})?"
 TOKEN = re.compile(rf"sqrt|{NAME}|[0-9]+(?:\.[0-9]+)?|[-+*/^()]")
 COMPARE = re.compile(r"(<=|>=|=|<|>)")
 OPS = {"=": Eq, "<": Lt, "<=": Le, ">": Gt, ">=": Ge}
+ARITHMETIC = {
+    ast.Add: ("+", operator.add),
+    ast.Sub: ("-", operator.sub),
+    ast.Mult: ("*", operator.mul),
+    ast.Div: ("/", operator.truediv),
+    ast.Pow: ("^", operator.pow),
+}
 DOMAINS = {"real": S.Reals, "integer": S.Integers, "positive integer": S.Naturals,
            "nonnegative integer": S.Naturals0}
 
@@ -54,7 +58,7 @@ def expression(text):
         if isinstance(node, ast.Name) and re.fullmatch(NAME, node.id):
             return Expression(Symbol(node.id, real=True), node.id, (), 1)
         if isinstance(node, ast.Constant) and type(node.value) in (int, float):
-            # Parse the original decimal digits, never the rounded Python float.
+            # Use the source digits to avoid float rounding.
             value = Rational(source[node.col_offset:node.end_col_offset])
             return Expression(value, str(value))
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
@@ -69,12 +73,14 @@ def expression(text):
         if not isinstance(node, ast.BinOp):
             raise ValueError("Syntaxe non prise en charge.")
         a, b = visit(node.left), visit(node.right)
-        op = {ast.Add: "+", ast.Sub: "-", ast.Mult: "*", ast.Div: "/", ast.Pow: "^"}.get(type(node.op))
+        if type(node.op) not in ARITHMETIC:
+            raise ValueError("Expression trop complexe.")
+        op, apply = ARITHMETIC[type(node.op)]
         if op == "^" and not (isinstance(node.right, ast.Constant)
                               and (b.value == 2 or (b.value == 3 and not a.degree))):
             raise ValueError("Exposant interdit.")
-        degree = 2*a.degree if op == "^" else a.degree + b.degree
-        if degree > 12 or op is None:
+        degree = 2 * a.degree if op == "^" else a.degree + b.degree
+        if degree > 12:
             raise ValueError("Expression trop complexe.")
         keys = [a.tree, b.tree]
         if op in ("+", "*"):
@@ -85,10 +91,7 @@ def expression(text):
                 raise ValueError("Division par zéro.")
             if b.value.free_symbols:
                 divisors += (b.value.as_numer_denom()[0],)
-        result = {"+": lambda: a.value+b.value, "-": lambda: a.value-b.value,
-                  "*": lambda: a.value*b.value, "/": lambda: a.value/b.value,
-                  "^": lambda: a.value**b.value}[op]()
-        return Expression(result, f"({keys[0]}{op}{keys[1]})", divisors, degree)
+        return Expression(apply(a.value, b.value), f"({keys[0]}{op}{keys[1]})", divisors, degree)
 
     try:
         return visit(ast.parse(source, mode="eval").body)
@@ -165,20 +168,18 @@ def system(items, variables, domains):
         if op != "=":
             continue
         num = cancel(a.value - b.value).as_numer_denom()[0]
-        degree = Poly(num, *variables).total_degree()
+        poly = Poly(num, *variables)
+        degree = poly.total_degree()
         if degree > 2:
             raise ValueError("Système de degré supérieur à deux.")
         if degree <= 1:
             linear.append(num)
         else:
-            # Clearing decimal denominators can scale two otherwise identical
-            # quadratic parts differently. Normalize before subtracting them.
-            quadratic.append(Poly(num, *variables).monic().as_expr())
-    # Cancelling a shared quadratic part may reveal a linear constraint.
-    # Keep the original equations for substitution and verification.
+            quadratic.append(poly.monic().as_expr())
+    # Subtract normalized equations to cancel shared quadratic terms.
     for i, p in enumerate(quadratic):
         for q in quadratic[:i]:
-            diff = Poly(p-q, *variables)
+            diff = Poly(p - q, *variables)
             if diff.total_degree() == 1:
                 linear.append(diff.as_expr())
     if not linear:
@@ -193,11 +194,11 @@ def system(items, variables, domains):
     elif len(free) == 1:
         t, = free
         remaining = S.Reals
+        values = dict(zip(variables, point))
         for equation in quadratic:
-            remaining = Intersection(remaining, zeros(equation.subs(dict(zip(variables, point))), t))
+            remaining = Intersection(remaining, zeros(equation.subs(values), t))
         if remaining is S.Reals:
-            # A single equation can determine a finite set on an integer lattice.
-            # Bound the free coordinate first. Never enumerate an unbounded set.
+            # Integer bounds can still leave a finite set of solutions.
             remaining = domains[variables.index(t)]
             for value, domain in zip(point, domains):
                 if domain in (S.Naturals, S.Naturals0) and value.has(t):
@@ -258,32 +259,37 @@ def solve_model(text, domain=None):
 @lru_cache(maxsize=2048)
 def _solve(text, spec):
     items = list(relations(text))
-    variables = sorted(set().union(*(p.free_symbols for a, _, b in items
-                                     for p in (a.value, b.value, *a.divisors, *b.divisors))), key=str)
+    symbols = set()
+    for a, _, b in items:
+        for expr in (a.value, b.value, *a.divisors, *b.divisors):
+            symbols.update(expr.free_symbols)
+    variables = sorted(symbols, key=str)
     names = tuple(map(str, variables))
     if not 1 <= len(variables) <= 4 or (spec is not None and names != tuple(k for k, _ in spec)):
         raise ValueError("Inconnues absentes, inattendues ou trop nombreuses.")
-    domains = [allowed_values(x, dict(spec or ()).get(str(x), "real")) for x in variables]
+    domain = dict(spec or ())
+    domains = [allowed_values(x, domain.get(str(x), "real")) for x in variables]
     trees, forms, tex = [], [], []
     isolated = True
     for a, op, b in items:
-        if cancel(a.value-b.value) == 0:
+        if cancel(a.value - b.value) == 0:
             raise ValueError("Relation triviale.")
         keys = []
-        for side in (a, b):
+        left, right = cancel(a.value), cancel(b.value)
+        for side, value in ((a, left), (b, right)):
             if len(variables) == 1:
                 holes = Intersection(domains[0], Union(*(zeros(d, variables[0]) for d in side.divisors)))
             else:
                 holes = tuple(sorted({str(cancel(d)) for d in side.divisors}))
-            keys.append((str(cancel(side.value)), str(holes)))
+            keys.append((str(value), str(holes)))
         tree = [a.tree, b.tree]
         if op == "=":
             tree.sort()
             keys.sort()
         trees.append((op, *tree))
         forms.append((op, *keys))
-        isolated &= ((cancel(a.value).is_Symbol and not b.value.free_symbols)
-                     or (cancel(b.value).is_Symbol and not a.value.free_symbols))
+        isolated &= ((left.is_Symbol and not b.value.free_symbols)
+                     or (right.is_Symbol and not a.value.free_symbols))
         tex.append(latex(OPS[op](a.value, b.value, evaluate=False)))
     if len(variables) == 1:
         result = one_variable(items, variables[0], domains[0])

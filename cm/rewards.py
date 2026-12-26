@@ -7,11 +7,10 @@ FIELD = re.compile(r"\bfinal\s+answer\s*:", re.I)
 
 
 def answer(text):
-    fields = list(FIELD.finditer(text))
-    if len(fields) > 1:
+    parts = FIELD.split(text, maxsplit=2)
+    if len(parts) > 2:
         return None
-    tail = text[fields[0].end():] if fields else text
-    tail = tail.strip()
+    tail = parts[-1].strip()
     if not NUMBER.fullmatch(tail):
         return None
     try:
@@ -21,7 +20,7 @@ def answer(text):
 
 
 def tokens(ids, eos):
-    """Trim a generated suffix at its first sampled stop, including that ID."""
+    """Count the first EOS token, excluding any padding after it."""
     for i, token in enumerate(ids):
         if token == eos:
             return i + 1, False
@@ -39,29 +38,31 @@ def record(row, text, ids, eos):
 def summarize(rows):
     groups = {}
     for row in rows:
-        groups.setdefault(row["id"], []).append(row["correct"])
+        groups.setdefault(row["id"], set()).add(row["correct"])
     correct = [r["length"] for r in rows if r["correct"]]
     lengths = [r["length"] for r in rows]
     return dict(draws=len(rows), accuracy=mean(r["correct"] for r in rows),
                 median_length=median(lengths), p90_length=quantiles(lengths, n=10, method="inclusive")[8],
-                length=mean(r["length"] for r in rows), correct_count=len(correct),
+                length=mean(lengths), correct_count=len(correct),
                 length_correct=mean(correct) if correct else None,
                 cap_rate=mean(r["capped"] for r in rows),
                 parse_failure=mean(not r["parsed"] for r in rows),
-                mixed=mean(min(g) != max(g) for g in groups.values()))
+                mixed=mean(len(outcomes) > 1 for outcomes in groups.values()))
+
+
+def varying_groups(scores, size):
+    return mean(len(set(scores[i:i + size])) > 1 for i in range(0, len(scores), size))
 
 
 def relative_excess(tokens, budget):
-    """Signed constraint residual, measured in multiples of the mean token budget."""
     return tokens / budget - 1.0
 
 
 def lagrangian_score(correct, length, budget, price):
-    """One draw of r - λc. One extra generated token costs λ/B reward units."""
+    """Each extra token costs price / budget reward units."""
     return correct - price * relative_excess(length, budget)
 
 
 def next_price(price, mean_tokens, budget, eta):
-    """Projected dual descent: dL/dλ = -E[c], so overspending increases λ."""
     return max(0.0, price + eta * relative_excess(mean_tokens, budget))
 

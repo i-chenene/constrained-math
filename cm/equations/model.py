@@ -1,4 +1,3 @@
-"""Shared prompt, model loading and greedy decoding for SFT and GRPO."""
 from pathlib import Path
 
 from cm.common import read
@@ -11,13 +10,14 @@ CAP = 128
 def prompt(tokenizer, question, domain=None, variables=None, *, mode="guided"):
     if mode not in ("guided", "unguided"):
         raise ValueError(f"Unknown prompt mode: {mode}")
-    instruction = (
-        "Traduis le problème en une seule équation en x. x représente la quantité "
-        "demandée, entière strictement positive. Conserve les opérations de l'énoncé. "
-        "Utilise uniquement les chiffres, x, +, -, *, /, (, ) et =. "
-        "Écris les multiplications avec *. Ne résous pas l'équation. Aucun commentaire.\n"
-    )
-    if domain or mode == "unguided":
+    if mode == "guided" and not domain:
+        instruction = (
+            "Traduis le problème en une seule équation en x. x représente la quantité "
+            "demandée, entière strictement positive. Conserve les opérations de l'énoncé. "
+            "Utilise uniquement les chiffres, x, +, -, *, /, (, ) et =. "
+            "Écris les multiplications avec *. Ne résous pas l'équation. Aucun commentaire.\n"
+        )
+    else:
         instruction = (
             "Traduis le problème en équations ou inéquations. Sépare les relations par ; "
             "et utilise =, <, <=, >, >=, +, -, *, /, ^2 et le point décimal. "
@@ -57,8 +57,7 @@ def load(adapter=None, *, source=MODEL, train=False):
     model.generation_config = GenerationConfig(
         eos_token_id=tokenizer.eos_token_id, pad_token_id=tokenizer.pad_token_id)
     if adapter:
-        # TRL disables the active LoRA to compute reference log-probabilities.
-        # Merge SFT first so that disabling LoRA recovers the *SFT* policy.
+        # Merge SFT so TRL gets the SFT reference when it disables the active adapter.
         if run["stage"] == "sft" or run.get("reference") == "sft":
             parent = adapter if run["stage"] == "sft" else adapter.parent / "sft"
             model = PeftModel.from_pretrained(model, str(parent)).merge_and_unload()
@@ -78,8 +77,8 @@ def predictor(adapter, *, source=MODEL, mode="guided"):
 
     @torch.inference_mode()
     def predict(question, domain=None, variables=None):
-        inputs = tokenizer(prompt(tokenizer, question, domain, variables, mode=mode), add_special_tokens=False,
-                           return_tensors="pt").to(model.device)
+        text = prompt(tokenizer, question, domain, variables, mode=mode)
+        inputs = tokenizer(text, add_special_tokens=False, return_tensors="pt").to(model.device)
         ids = model.generate(**inputs, max_new_tokens=CAP, do_sample=False)
         return tokenizer.decode(ids[0, inputs.input_ids.shape[1]:], skip_special_tokens=True).strip()
 

@@ -1,4 +1,4 @@
-"""Nearest training wording, with numeric slots. No language model required."""
+"""Fill the closest training template with numbers from the question."""
 import re
 import unicodedata
 from difflib import SequenceMatcher
@@ -28,6 +28,7 @@ def predict(question):
             similarity = SequenceMatcher(None, reference, masked, autojunk=False).ratio()
             values = [n for _, n in sorted(zip(slots, numbers))]
             matches.append((similarity, family.formula.format(*values)))
-    if not matches or max(matches)[0] < 0.55:
+    similarity, equation = max(matches, default=(0, ""))
+    if similarity < 0.55:
         raise ValueError("Aucune formulation d'entraînement assez proche.")
-    return max(matches)[1]
+    return equation

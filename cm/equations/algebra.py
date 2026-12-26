@@ -1,4 +1,4 @@
-"""A bounded equation language. Never evaluate text returned by a model."""
+"""Single-variable equations over the positive integers."""
 import ast
 import re
 from dataclasses import dataclass
@@ -28,7 +28,6 @@ class Term:
 
 
 def positive_roots(poly):
-    """All positive integer roots of a nonzero polynomial in ZZ[x]."""
     if poly.degree() <= 0:
         return ()
     return tuple(sorted(int(r) for r in poly.ground_roots() if r.is_Integer and r > 0))
@@ -136,7 +135,6 @@ def parse(text):
 
 
 def score(prediction, equation, answer, alternatives=(), domain=None):
-    """Compare with annotated models, never infer fidelity from a shared root."""
     if domain is not None or type(answer) is not int:
         from .relations import score_model
         return score_model(prediction, equation, answer, alternatives, domain)
@@ -148,10 +146,9 @@ def score(prediction, equation, answer, alternatives=(), domain=None):
     references = [parse(text) for text in (equation, *alternatives)]
     correct = eq.answer == answer
     structure = any(eq.structure == ref.structure for ref in references)
-    # For a reference such as x=6+12, simplifying the sides erases the entire
-    # calculation. In that case require the original arithmetic tree.
-    match = structure or (not eq.isolated and any(eq.form == ref.form for ref in references))
-    return dict(valid=True, unique=eq.answer is not None, solved=eq.answer is not None,
-                setup=not eq.isolated,
-                correct=correct, structure=structure, form=correct and match,
-                answer_only=correct and not match)
+    # Simplification alone would accept x=18 for x=6+12.
+    setup = not eq.isolated
+    match = structure or (setup and any(eq.form == ref.form for ref in references))
+    solved = eq.answer is not None
+    return dict(valid=True, unique=solved, solved=solved, setup=setup, correct=correct,
+                structure=structure, form=correct and match, answer_only=correct and not match)
