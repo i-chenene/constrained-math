@@ -1,4 +1,5 @@
 """Exercise the actual trainers and reload each adapter on CPU, without downloads."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -35,8 +36,11 @@ def main():
     with TemporaryDirectory() as tmp:
         source = str(Path(tmp) / "tiny")
         tiny_model(source)
+        data = Path(tmp) / "smoke.jsonl"
+        data.write_text("\n".join(json.dumps(dict(row, split="train", group=str(i)))
+                                  for i, row in enumerate(dataset()["train"][:16])), encoding="utf8")
         for stage in ("sft", "grpo", "adaptive"):
-            folder = train(stage, tmp, steps=2, source=source, cpu=True)
+            folder = train(stage, tmp, steps=2, data=data, source=source, cpu=True)
             model, _ = load(folder, cpu=True)
             assert model.peft_config and read(folder / "run.json")["steps"] == 2
             if stage != "sft":

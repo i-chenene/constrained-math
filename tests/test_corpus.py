@@ -1,0 +1,34 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from cm.equations.corpus import load_corpus
+
+
+class CorpusTests(unittest.TestCase):
+    example = dict(question="Exemple des âges", equation="42+x=2(12+x)",
+                   answer=18, split="train", group="demo-1")
+
+    def load(self, *rows):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "data.jsonl"
+            path.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8-sig")
+            return load_corpus(path)
+
+    def test_import(self):
+        splits = self.load(self.example)
+        self.assertEqual(splits["train"][0]["equation"], "42+x=2*(12+x)")
+        self.assertFalse(splits["test"])
+
+    def test_errors(self):
+        for change in (dict(answer=19), dict(equation="x=18"), dict(split="dev"), dict(group="")):
+            with self.assertRaisesRegex(ValueError, "ligne 1"):
+                self.load(dict(self.example, **change))
+
+    def test_leaks(self):
+        for change in (dict(question="Variante", equation="x+1=19"),
+                       dict(question="Variante", group="other", equation="2*(x+12)=x+42"),
+                       dict(group="other", equation="x+1=19")):
+            with self.assertRaisesRegex(ValueError, "ligne 2"):
+                self.load(self.example, dict(self.example, split="test", **change))

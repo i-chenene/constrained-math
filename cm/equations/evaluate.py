@@ -5,6 +5,7 @@ from statistics import mean
 from cm.common import OUT, save
 from .algebra import score
 from .baseline import predict
+from .corpus import load_corpus
 from .data import dataset
 from .model import predictor
 
@@ -35,10 +36,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["demo", "validation", "challenge", "test"], default="validation")
     parser.add_argument("--adapter", type=Path)
+    parser.add_argument("--data", type=Path)
     args = parser.parse_args()
     folder = args.adapter or OUT / "equations/baseline"
-    report = evaluate(dataset()[args.split], predictor(args.adapter) if args.adapter else predict)
-    save(folder / f"{args.split}.json", report)
+    rows = (load_corpus(args.data) if args.data else dataset()).get(args.split)
+    if not rows:
+        parser.error(f"Aucun exemple dans {args.split}.")
+    report = evaluate(rows, predictor(args.adapter) if args.adapter else predict)
+    corpus = "custom" if args.data else "synthetic"
+    save(folder / f"{corpus}-{args.split}.json", report)
     print(report["total"])
     for family, metrics in report["families"].items():
         print(family, metrics)

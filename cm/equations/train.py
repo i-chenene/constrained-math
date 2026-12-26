@@ -8,9 +8,9 @@ from transformers import (DataCollatorForSeq2Seq, Trainer, TrainerCallback,
                           TrainingArguments, set_seed)
 from trl import GRPOConfig, GRPOTrainer
 
-from cm.common import OUT, save
+from cm.common import OUT, fingerprint, read, save
 from cm.model import lora
-from .data import dataset
+from .corpus import load_corpus
 from .model import CAP, MODEL, REVISION, load, prompt
 from .rewards import Rewards
 
@@ -24,17 +24,20 @@ def encode(tokenizer, row):
                 labels=[-100]*len(prefix) + suffix)
 
 
-def train(stage, root, seed=42, steps=None, *, source=MODEL, cpu=False):
+def train(stage, root, seed=42, steps=None, *, data, source=MODEL, cpu=False):
     folder = Path(root) / str(seed) / stage
     if folder.exists() and any(folder.iterdir()):
         raise FileExistsError(f"Existing run in {folder}. Choose another root or seed.")
     set_seed(seed)
     sft = stage == "sft"
     parent = None if sft else folder.parent / "sft"
+    rows = load_corpus(data)["train"]
+    if not rows or (not sft and len(rows) < 2):
+        raise ValueError("Il faut un exemple train pour le SFT et au moins deux pour GRPO.")
+    corpus = fingerprint(data)
+    if parent and read(parent / "run.json")["corpus"] != corpus:
+        raise ValueError("Le corpus diffère de celui du SFT.")
     model, tok = load(parent, source=source, train=True, cpu=cpu)
-    rows = dataset()["train"]
-    if cpu:
-        rows = rows[:16]
     common = dict(
         output_dir=str(folder), seed=seed, data_seed=seed, report_to="none",
         logging_steps=1, save_strategy="no", bf16=not cpu, use_cpu=cpu,
@@ -63,13 +66,14 @@ def train(stage, root, seed=42, steps=None, *, source=MODEL, cpu=False):
                             num_iterations=1, max_prompt_length=None, max_completion_length=CAP,
                             beta=0.0, loss_type="grpo", scale_rewards="group",
                             remove_unused_columns=False),
-            train_dataset=Dataset.from_list([dict(row, prompt=prompt(tok, row["question"]))
+            train_dataset=Dataset.from_list([dict(equation=row["equation"], answer=row["answer"],
+                                                  prompt=prompt(tok, row["question"]))
                                              for row in rows]), callbacks=[DualUpdate()])
     if trainer.accelerator.num_processes != 1:
         raise RuntimeError("Launch one process on one device.")
     result = trainer.train()
     trainer.save_model(str(folder))
-    save(folder / "run.json", dict(stage=stage, seed=seed, source=source,
+    save(folder / "run.json", dict(stage=stage, seed=seed, source=source, corpus=corpus,
                                     revision=REVISION if source == MODEL else None,
                                     steps=result.global_step, metrics=result.metrics,
                                     history=trainer.state.log_history))
@@ -82,5 +86,6 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, default=OUT / "equations/runs")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--steps", type=int)
+    parser.add_argument("--data", type=Path, required=True)
     args = parser.parse_args()
     train(**vars(args))
