@@ -1,6 +1,6 @@
 # ConstrainedMath
 
-I started ConstrainedMath after reading Weiqin Chen et al.’s paper [*ConstrainedSQL: Training LLMs for Text2SQL via Constrained Reinforcement Learning*](https://arxiv.org/abs/2511.09693). They train a model to turn a question into a SQL query. What I wanted to try was pretty similar. Could I give a model a maths problem in French and get back the equation I’d write down to solve it?
+I started ConstrainedMath after reading Weiqin Chen et al.’s [*ConstrainedSQL*](https://arxiv.org/abs/2511.09693). They train a model to turn a question into a SQL query. I wanted to try their approach on a problem I could check with a symbolic solver. Could I give a model a maths problem in French and get back the equation I’d write down to solve it?
 
 To find out, we’re building our own dataset from past *brevet* papers in the APMEP archives. The *brevet* is the exam students take at the end of middle school in France. For each problem we pick, we write down the equation we’d use to solve it and the answer we expect.
 
@@ -22,7 +22,22 @@ What I like about this example is that $x$ shows up twice. Both of them get olde
 
 In ConstrainedSQL, the model gets a reward when running its query returns the right result. The authors also track constraints, like whether the query runs at all. Each constraint has its own Lagrange multiplier. If the model keeps missing a target, that multiplier goes up.
 
-That’s the training rule I borrowed from ConstrainedSQL. In my [first experiment](TOKEN_BUDGET.md), I used it to put a budget on the average number of tokens a model spent solving arithmetic problems. Here, SymPy plays the role of the SQL engine. I can check the answer by solving the equation, then separately check whether the model kept the operations in the original problem.
+In my [first experiment](TOKEN_BUDGET.md), I used that rule to put a budget on the average number of tokens a model spent solving arithmetic problems. Here, SymPy plays the role of the SQL engine. I can solve the equation to check the answer and compare the two sides with the quantities in a human annotation.
+
+## What counts as a good equation?
+
+All four predictions below give $x=18$. Only two express the two ages in the same way as the reference.
+
+| Prediction | Correct answer | Same two quantities | Same arithmetic tree |
+| --- | :---: | :---: | :---: |
+| $2(12+x)=x+42$ | Yes | Yes | Yes |
+| $42+x=24+2x$ | Yes | Yes | No |
+| $x+1=19$ | Yes | No | No |
+| $x=18$ | Yes | No | No |
+
+I compare the two sides as exact rational functions, including the values where each side is undefined. They can appear in either order. This accepts expanding a product or factoring a sum. Moving a term across the equals sign changes the quantities being compared, so I can supply another reference for that case.
+
+The distinction matters when interpreting the results. A mismatch can be a legitimate reformulation, and matching a reference doesn’t prove the model understood the text. The [method and limitations](METHODS.md) spell out the checks.
 
 ## CPU demo
 
@@ -48,10 +63,6 @@ uv run --locked --no-default-groups python -m cm.equations.evaluate --split chal
 uv run --locked --no-default-groups python -m unittest discover -s tests
 ```
 
-I track whether I can parse the equation, whether it has a unique positive integer solution, whether that solution is right and whether the equation matches the structure of the reference.
-
-For example, `2*(x+12)=x+42` counts as a match. You can swap sides or change the order of the operands in a sum or product. Expanding the right side to get `42+x=24+2*x` is perfectly fine mathematically, but the current check will reject it. That’s one limitation I’ll have to keep in mind when I look at the model’s mistakes.
-
 ## How we’re building our dataset
 
 We keep one problem per line in a UTF-8 file called `brevet.jsonl`. Here’s how we’d annotate the example above.
@@ -66,6 +77,7 @@ Only `question` goes into the prompt, so it needs to make sense on its own. If a
 - `equation` is the equation before solving it. I use `x` for the quantity the question asks for, integers and `+ - * / ( )`.
 - `answer` is a JSON number. For now I stick to equations with a single positive integer solution and degree at most two after clearing the denominators. The solver excludes values that would cause a division by zero.
 - `family`, `unknown` and `source` are optional. I use them to record the topic, what $x$ stands for and where to find the exercise (URL, exam session, page and question).
+- `alternatives` optionally lists other accepted equations for the same unknown. For example, a sharing problem annotated with `240/x-240/(x+4)=5` could also accept `240/x=240/(x+4)+5`. The first equation is the supervised target.
 
 ```sh
 uv run --locked --no-default-groups python -m cm.equations.corpus brevet.jsonl
@@ -75,11 +87,19 @@ This flags duplicate questions, exercises or equations that appear in more than 
 
 ## Training and evaluation
 
-The idea is to see whether adding constraints helps the model write better equations on problems it hasn’t seen. Both GRPO runs start from the same LoRA adapter so we can compare them on the same questions.
+Does learning the constraint weights help more than keeping them fixed? I compare five policies on the same questions. The three GRPO runs each start from the same supervised model and run for 96 optimizer steps.
 
-- `sft` fine-tunes Qwen2.5-Math-7B-Instruct with LoRA for two epochs. The loss covers only the equation and the end of the response.
-- `grpo` trains for 96 steps. It gets a reward of 1 if solving the generated equation gives the right answer and 0 otherwise.
-- `adaptive` runs for the same 96 steps with three extra constraints. The targets are 95% valid equations, 90% with a unique positive integer solution and 85% matching the reference structure. Each weight goes up when the batch falls short of its target and down when it exceeds it, with a lower bound of zero.
+| Policy | Training objective |
+| --- | --- |
+| `base` | Qwen2.5-Math-7B-Instruct as released |
+| `sft` | Two epochs of LoRA supervision on the reference equation and end token |
+| `grpo` | Reward 1 for the right solution, 0 otherwise |
+| `fixed` | Same reward with three constraint weights fixed at 0.25 |
+| `adaptive` | Same initial weights, updated after each step using fresh generations |
+
+All GRPO runs use a KL penalty relative to the supervised model. Following [Algorithm 1 and Section 4 of ConstrainedSQL](https://arxiv.org/html/2511.09693v1), the adaptive run targets a 95% success rate for each indicator. I use three checks suited to short equations. Can the verifier process the equation? Does it have a unique positive integer solution? Does it avoid reducing each side directly to $x$ and a constant?
+
+The last check is deliberately weak. It catches `x=18` but lets `x+1=19` through. This makes the separate evaluation against human annotations important.
 
 ### Running the comparison
 
@@ -89,7 +109,7 @@ The [Slurm script](scripts/equations.sbatch) trains each adapter and evaluates i
 sbatch scripts/equations.sbatch brevet.jsonl 42
 ```
 
-The script needs at least two training examples and one validation example to run. The adapters and reports go to `outputs/equations/runs/<seed>/<stage>`. Use a fresh seed for another run. The exam dataset and trained adapters aren’t included in this repo.
+The script needs at least two training examples and one validation example to run. Keep each seed folder intact. The GRPO adapters depend on the sibling `sft/` adapter. The report in `outputs/equations/runs/<seed>/comparison-validation.json` counts how often the adaptive model gains or loses a correct prediction against each other policy. Use a fresh seed for another run. The exam dataset and trained adapters aren’t included in this repo.
 
 ### Trying an adapter
 
@@ -102,7 +122,7 @@ uv run --locked python -m cm.equations.evaluate --adapter outputs/equations/runs
 
 ### Checking the training code on CPU
 
-The smoke test uses the full training dependencies and a tiny randomly initialized Qwen. It runs two steps per stage and reloads each adapter.
+The smoke test uses the full training dependencies and a tiny randomly initialized Qwen. It gives the model a vocabulary of whole equations so even a random policy can produce different rewards. It checks gradients, parameter changes, the frozen reference and adapter reloads over two steps per stage.
 
 ```sh
 uv run --locked python -m cm.equations.smoke
