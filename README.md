@@ -2,7 +2,9 @@
 
 I started ConstrainedMath after reading Weiqin Chen et al.’s paper [*ConstrainedSQL: Training LLMs for Text2SQL via Constrained Reinforcement Learning*](https://arxiv.org/abs/2511.09693). They train a model to turn a question into a SQL query. What I wanted to try was pretty similar. Could I give a model a maths problem in French and get back the equation I’d write down to solve it?
 
-Take the kind of problem you might get on the *brevet*, the exam at the end of middle school in France.
+To find out, we’re building our own dataset from past *brevet* papers in the APMEP archives. The *brevet* is the exam students take at the end of middle school in France. For each problem we pick, we write down the equation we’d use to solve it and the answer we expect.
+
+Here’s a made-up example to give you an idea.
 
 > Un père a 42 ans et son fils a 12 ans. Dans combien d’années le père aura-t-il exactement le double de l’âge de son fils ?
 
@@ -50,9 +52,9 @@ I track whether I can parse the equation, whether it has a unique positive integ
 
 For example, `2*(x+12)=x+42` counts as a match. You can swap sides or change the order of the operands in a sum or product. Expanding the right side to get `42+x=24+2*x` is perfectly fine mathematically, but the current check will reject it. That’s one limitation I’ll have to keep in mind when I look at the model’s mistakes.
 
-## Building the dataset
+## How we’re building our dataset
 
-I’m putting together my own dataset from past *brevet* papers in the APMEP archives. I keep one problem per line in a UTF-8 file called `brevet.jsonl`. Here’s how I’d annotate the example above.
+We keep one problem per line in a UTF-8 file called `brevet.jsonl`. Here’s how we’d annotate the example above.
 
 ```json
 {"group":"demo-ages-01","split":"train","question":"Un père a 42 ans et son fils a 12 ans. Dans combien d’années le père aura-t-il exactement le double de l’âge de son fils ?","equation":"42+x=2*(12+x)","answer":18,"family":"ages","unknown":"années à attendre","source":"exemple personnel"}
