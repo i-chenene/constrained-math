@@ -120,6 +120,8 @@ def train(stage, root, seed=42, steps=None, *, data, source=MODEL, cpu=False,
     result = trainer.train()
     trainer.save_model(str(folder))
     save(folder / "run.json", dict(stage=stage, seed=seed, source=source, corpus=corpus,
+                                    options=dict(weight=weight, eta=eta, beta=beta, steps=steps,
+                                                 supervise_form=supervise_form),
                                     reference=None if sft else "sft", beta=None if sft else beta,
                                     reward=None if sft else rewards.config,
                                     revision=REVISION if source == MODEL else None,

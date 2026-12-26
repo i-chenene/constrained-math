@@ -4,9 +4,63 @@ import unittest
 from pathlib import Path
 
 from cm.equations.corpus import load_corpus
+from cm.equations.resume import evaluated, experiment, trained
+from scripts.brevet.annotate import ERRATA, reviewed
+from scripts.brevet.splits import alternatives
 
 
 class CorpusTests(unittest.TestCase):
+    def test_reviewed_inequalities(self):
+        from cm.equations.evaluate import grade
+
+        for name, (sha, equations, answer, _) in ERRATA.items():
+            raw = dict(id=name, sha1=sha, equations=equations, answer=answer,
+                       domain={"x": "nonnegative integer"}, split="test", group=name, question=name)
+            row = reviewed(raw)
+            self.assertEqual(raw["answer"], answer)
+            self.assertEqual(reviewed(row), row)
+            with self.assertRaises(ValueError):
+                reviewed(dict(raw, sha1="changed"))
+            loaded = self.load(dict(row, alternatives=alternatives(row)))["test"][0]
+            self.assertTrue(grade(loaded, loaded["equation"], "guided")[0]["form"])
+            if name.startswith("2015"):
+                self.assertFalse(grade(loaded, equations[0], "guided")[0]["correct"])
+                self.assertFalse(grade(loaded, "10+2*x<4*x;10+2*x<=50", "guided")[0]["correct"])
+            else:
+                self.assertTrue(grade(loaded, loaded["alternatives"][0], "guided")[0]["form"])
+
+    def test_resume_requires_matching_inputs_and_outputs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "cm").mkdir()
+            for name in ("cm/train.py", "uv.lock", "experiment.toml", "pyproject.toml", "data.jsonl"):
+                (root / name).write_text("v1")
+            options = {"beta": 0.04}
+            key = experiment(root, "data.jsonl", options)
+            self.assertNotEqual(key, experiment(root, "data.jsonl", {"beta": 0.1}))
+            for name in ("cm/train.py", "data.jsonl"):
+                (root / name).write_text("v2")
+                self.assertNotEqual(key, experiment(root, "data.jsonl", options))
+                (root / name).write_text("v1")
+            folder = root / "sft"
+            folder.mkdir()
+            self.assertFalse(trained(folder, 42, "a", options))
+            meta = dict(stage="sft", seed=42, corpus="a", options=options)
+            (folder / "run.json").write_text(json.dumps(meta))
+            with self.assertRaises(ValueError):
+                trained(folder, 42, "a", options)
+            for name in ("adapter_model.safetensors", "adapter_config.json"):
+                (folder / name).write_text("ok")
+            self.assertTrue(trained(folder, 42, "a", options))
+            for seed, corpus, config in [(43, "a", options), (42, "b", options), (42, "a", {})]:
+                with self.assertRaises(ValueError):
+                    trained(folder, seed, corpus, config)
+            report = folder / "evaluation.json"
+            report.write_text(json.dumps(dict(meta, mode="guided", split="test", predictions=[{}], total={"n": 1})))
+            self.assertTrue(evaluated(report, "a", "test", "guided"))
+            with self.assertRaises(ValueError):
+                evaluated(report, "a", "test", "unguided")
+
     example = dict(question="Exemple des âges", equation="42+x=2(12+x)",
                    answer=18, split="train", group="demo-1")
 
