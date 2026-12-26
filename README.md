@@ -67,4 +67,29 @@ I fine-tune Qwen2.5-Math-7B-Instruct on our examples, then use that same model a
 
 The fixed weights run is the key comparison. If I only compared the adaptive model with the one rewarded for correct answers, I couldn’t tell whether any improvement came from adding the checks or from learning their weights.
 
+## The dataset
+
+I collected 2,792 *brevet* papers from 1951 to 2026 and kept 841 problems that you have to turn into an equation, a system or an inequality. The statements are copied word for word from the LaTeX sources. 840 of them are annotated, and there are no splits yet.
+
+```
+python -m scripts.brevet                       # run every stage, from the download to the statistics
+python -m scripts.brevet build statistics      # or only some of them
+python -m unittest discover tests
+```
+
+| Stage | What it does |
+| --- | --- |
+| `crawl`, `download` | List the papers and fetch the missing files, one request at a time |
+| `exercises` | Read the LaTeX and cut each paper into exercises and questions |
+| `filtering` | Suggest which exercises to read |
+| `build` | Extract the selected questions, merge duplicates and group variants into families |
+| `solvability` | Solve draft equations with SymPy to find inconsistent statements |
+| `annotate` | Check the annotations and copy them into the dataset |
+
+The problems are in `data/processed/dataset.jsonl`. `provenance.jsonl`, next to it, gives the source file, the line numbers and the family of each problem. All the questions of a family should go in the same split.
+
+A model (Claude) selected the problems and wrote the annotations: the meaning and domain of each unknown, the equations, and the full solution set. I accepted them without checking them one by one, so they aren’t independent human labels. For 130 problems, the published corrections allow a comparison. They give the same answer in 123 cases. In the other seven, the correction contains a slip, uses a different number from the statement, or writes a strict inequality where the question allows equality.
+
+The `data` folder isn’t in this repository. APMEP asks for the authors’ permission before anyone redistributes their LaTeX files, and commercial use isn’t allowed. The checks and limitations are in `reports/rapport_dataset.md`, in French, which stays local too because Git ignores it.
+
 [Mathematical details and limitations](METHODS.md) · [Equation verifier](cm/equations/algebra.py) · [Reward update](cm/equations/rewards.py) · [Earlier experiment on token budgets](TOKEN_BUDGET.md)
