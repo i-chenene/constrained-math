@@ -33,9 +33,11 @@ This check has a limit too. Moving $x$ to the right gives $42=24+x$. It’s a va
 
 How much should each constraint count? I use three yes-or-no checks during training.
 
-1. Can the verifier read the equation?
-2. Does it have exactly one positive integer solution?
-3. After simplifying each side, does it avoid the shortcut $x=\text{constant}$?
+1. Can the verifier read the equations or inequalities?
+2. Do they give an admissible solution? For the age problem I require one positive integer. An inequality can give a whole interval.
+3. Does the model do more than state the answer directly?
+
+For example, $2x<6$ gives $x<3$ over the reals. If $x$ counts people, the possible values are 0, 1 and 2, assuming zero is allowed. I check the whole solution set in the stated domain.
 
 I want each check to pass on at least 95% of responses on average. Each has a weight $\lambda_i$, called a Lagrange multiplier. I start all three at $0.25$ and follow the two steps in [Algorithm 1 of ConstrainedSQL](https://arxiv.org/html/2511.09693v1#S3).
 

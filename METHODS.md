@@ -6,6 +6,8 @@ The starting point is [Chen et al., *ConstrainedSQL* (2025), equations (2)–(4)
 
 ## What the verifier can establish
 
+### Single equations with a positive integer answer
+
 Let $D=\mathbb Z_{>0}$. A prediction is a single equation in $x$ with integer literals, parentheses and the four elementary operations. The [parser](cm/equations/algebra.py) walks an allowlist of syntax nodes. It limits the input to 96 characters, four occurrences of $x$ and integer literals up to 99999. A divisor must have a polynomial representation with denominator one. The verifier rejects division by the zero polynomial and identities.
 
 For each side $s$, the parser constructs an **unreduced** pair $(A_s,B_s)$ in $\mathbb Z[x]^2$. Before cancellation it records the excluded inputs
@@ -39,6 +41,34 @@ If one side reduces to $x$ and the other to a constant, comparing the reduced fu
 
 The form check is conservative. Transposing a term can require a second annotation. Adding a redundant zero can pass the check. Neither a match nor a mismatch settles whether the equation faithfully represents the text. A manual audit should include both classes, especially cases where the policies disagree.
 
+### Systems, inequalities and exact fractions
+
+The [extended verifier](cm/equations/relations.py) accepts a conjunction of relations, separated by semicolons. It parses decimal digits as exact rationals. For example, `0.3x=1` has the exact solution $10/3$. A divisor that vanishes excludes a candidate even if it cancels algebraically.
+
+The domain matters. Over the reals, $2x<6$ and $x\leq 2$ differ. Over the integers they define the same set. The execution reward requires equality of the **entire solution set** in the declared domain. An equation picking just one member of an interval fails this test.
+
+- For one variable, intersect the sets satisfying each relation with its declared domain, excluding poles. The numerator and denominator of a rational inequality must each have degree at most two.
+- For up to four variables, eliminate linear equalities. If one free parameter remains, solve the remaining quadratic constraints in that parameter or enumerate a bounded integer range of at most 1,024 values. Substitute candidates into the original relations and check each variable’s domain. The verifier rejects unresolved families and general multivariate inequalities.
+- A form match allows reordering the relations, swapping equality sides and reversing the direction of an inequality when swapping its sides. Variable names are fixed by the annotation. Similar systems obtained by adding equations together need a separate reference. For systems with divisors, the check conservatively compares the stored divisor expressions.
+
+For example, the following training row declares two unknowns. One JSON object occupies one line.
+
+```json
+{"group":"example-1","split":"train","question":"Deux nombres ont pour somme 10 et pour différence 3. Quels sont-ils ?","variables":{"x":"le plus grand","y":"le plus petit"},"domain":{"x":"real","y":"real"},"equations":["x+y=10","x-y=3"],"answer":"x=13/2, y=7/2"}
+```
+
+Use `real`, `integer`, `positive integer` or `nonnegative integer` with optional bounds such as `integer, 0 <= x <= 20`. A missing domain defaults to the reals for extended rows. A single variable accepts a fraction as a string, a bound such as `x < 3`, or multiple solutions such as `x=-2 or x=2`. The original `equation` plus integer `answer` format keeps its positive-integer semantics.
+
+The extended prompt includes variable descriptions and domains. These are additional inputs and must be available at inference time too. Only supply information given in the question. A bound inferred by solving the problem would leak the answer. Keep subquestions separate and assign all variants of an exercise to one group and one split. Pending annotations and empty solution sets are excluded from training.
+
+```sh
+uv run --locked --no-default-groups python -m cm.equations --solve "x+y=10;x-y=3"
+uv run --locked --no-default-groups python -m cm.equations --solve "2x<6" --domain "x:nonnegative integer"
+uv run --locked --no-default-groups python -m cm.equations.coverage
+```
+
+The last command checks the draft systems against the local solvability report using real variables and the bounds written in the drafts. It records disagreements and unsupported cases in `outputs/equations/coverage.json`. Both calculations use SymPy. Agreement measures consistency between the two implementations and says nothing about the fit to the French text. The audit never creates training labels.
+
 ## Training objective
 
 Let $q$ denote a problem, $y$ a generated equation, $r$ the correct-answer indicator and $c_i$ binary constraint indicators. The reference $\pi_{\rm ref}$ is the supervised model. The intended optimization problem is
@@ -47,15 +77,15 @@ $$\max_\theta\ \mathbb E_{q,y}[r(q,y)]-\beta\,\mathbb E_q[D_{\rm KL}(\pi_\theta(
 
 $$\text{subject to}\quad \mathbb E_{q,y}[c_i(q,y)]\ge b_i,\qquad y\sim\pi_\theta(\cdot\mid q).$$
 
-The paper uses five indicators covering format, execution, length and proportions of the response devoted to the answer and SQL. Here the output is a single short equation. We replace the length and proportion requirements with a check for direct answer shortcuts. Each target is $b_i=0.95$, following the paper.
+The paper uses five indicators covering format, execution, length and proportions of the response devoted to the answer and SQL. Here the output is a short mathematical model. We replace the length and proportion requirements with a check for direct answer shortcuts. Each target is $b_i=0.95$, following the paper.
 
 | Indicator | Event |
 | --- | --- |
 | `valid` | The equation passes the bounded parser and solver checks. |
-| `unique` | It has exactly one solution in $D$, irrespective of the reference answer. |
-| `setup` | It passes the verifier and the reduced members are not simply $x$ and a constant in either order. |
+| `solved` | A unique positive integer solution in the original task, or a nonempty solution set in the extended task. The report retains `unique` as a separate diagnostic. |
+| `setup` | At least one relation requires more than comparing an isolated variable with a constant. |
 
-These indicators use no reference equation. A unique solution implies validity, so the validity constraint is redundant at equal thresholds. Its separate multiplier can still change training by distinguishing an invalid response from a valid equation with no admissible root.
+These indicators use no reference equation. Solvability implies validity, so the validity constraint is redundant at equal thresholds. Its separate multiplier can still change training by distinguishing an invalid response from a valid equation with no admissible root.
 
 The setup check also rejects a legitimate isolated calculation such as $x=6+12$, and accepts unrelated equations like $x+1=19$. The corpus validator counts isolated references in each split. The optional `--supervise-form` ablation replaces the setup indicator with form agreement. That changes the problem substantially because a 95% form target implies at least 95% accuracy whenever the constraint is satisfied.
 
@@ -80,7 +110,7 @@ The following values belong to this implementation. Chen et al. use VERL and Qwe
 | Setting | Value |
 | --- | --- |
 | SFT | 2 epochs, learning rate $10^{-4}$, equation and end-token loss |
-| GRPO | 96 steps, learning rate $5\times10^{-6}$, temperature 1, 48 new tokens |
+| GRPO | 96 steps, learning rate $5\times10^{-6}$, temperature 1, at most 128 new tokens |
 | KL coefficient | $\beta=0.04$ |
 | Initial weights | 0 for ordinary GRPO, 0.25 each for fixed and adaptive |
 | Dual learning rate | $\eta_\lambda=0.05$ for adaptive, 0 otherwise |
