@@ -1,8 +1,6 @@
 # ConstrainedMath
 
-![A curve starts near the answer x = 18 and spirals into a 95% target for the equation 42 + x = 2(12 + x).](assets/constrained-math.png)
-
-*Phase portrait of a toy model with only two answers, x = 18 and the equation. The weight λ grows while fewer than 95% of the answers contain the equation, then relaxes, and training spirals into the target. This is a simulation, not a training result.*
+![A sheet of paper asks the age problem in French. The words 42, 12, combien and double are highlighted, and each highlight runs to its place in the equation 42 + x = 2(12 + x).](assets/constrained-math.png)
 
 I started this project after reading Weiqin Chen et al.’s [*ConstrainedSQL*](https://arxiv.org/abs/2511.09693). They train a model to turn a question into a SQL query and check the result by running it. I wanted to try the same idea with maths. Can a model read a problem in French and write the equation I’d use to solve it?
 
